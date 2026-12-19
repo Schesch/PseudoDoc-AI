@@ -22,6 +22,8 @@ pnpm build
 
 For tests, generate synthetic inputs with `node scripts/generate-fixtures.mjs`, run `pnpm typecheck`, `pnpm typecheck:worker` and `pnpm test`. For the site tests, install the pinned browsers with `pnpm exec playwright install chromium webkit`, keep the preview process running, and run `pnpm exec playwright test tests/landing.spec.ts`. PDF readback uses Poppler. Production hosting uses a read-only Cloudflare Worker with same-origin static assets. For local packaging use the exact source archive and manifest from the matching release in `release/`, then `pnpm hosting:package` and `pnpm exec wrangler dev --local --port 4178`.
 
+For a fresh browser session, keep the preview process running and execute `node scripts/inspect-editor.mjs` after generating the fixtures. This test needs Poppler and Playwright Chromium. It uses synthetic files only, checks both exports and repeats PDF processing after an offline restart. A separate [Windows Edge check](../.github/workflows/editor.yml) tests the deployed editor when started manually. Browser installability checks do not install an application.
+
 ## Desktop
 
 Check the platform entry points with `pnpm exec tsc --noEmit -p app/macos/tsconfig.json` and `pnpm exec tsc --noEmit -p app/windows/tsconfig.json`.

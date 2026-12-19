@@ -26,7 +26,13 @@ export async function launch(dir, check = async () => {}, { workerFailure = fals
     await page.screenshot({ path: join(work, name + '.png'), scale: 'css' });
   };
   const button = (name) => page.getByRole('button', { name, exact: true });
-  const click = (name) => button(name).first().click();
+  const click = async (name) => {
+    // Bei schmalen Fenstern ist die Seitenleiste im Editor ausgeblendet.
+    if (name === 'Start' && await page.locator('.mx-editor').isVisible() && !await button(name).first().isVisible()) {
+      await page.locator('.mx-head button[title="Zurück"]').click();
+    }
+    await button(name).first().click();
+  };
   const saveAs = (filePath) =>
     app.evaluate(({ dialog }, p) => {
       dialog.showSaveDialog = async () => ({ canceled: false, filePath: p });

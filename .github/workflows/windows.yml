@@ -1,5 +1,11 @@
 name: Windows desktop checks
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      build_store:
+        type: boolean
+        description: Build and verify the MSIX as well as running the desktop tests
+        default: true
 permissions:
   contents: read
 jobs:
@@ -27,9 +33,14 @@ jobs:
       - run: pnpm.cmd exec tsc --noEmit -p app/macos/tsconfig.json
       - run: node app/desktop/fetch-model.mjs
       - run: pnpm.cmd exec tsx app/windows/roster-test.ts
+      - name: Build the renderer for a desktop-only run
+        if: ${{ !inputs.build_store }}
+        run: node app/windows/build.mjs
       - name: Build unsigned Store input
+        if: ${{ inputs.build_store }}
         run: python -B app/windows/package.py --msix
       - name: Verify package and native Explorer commands
+        if: ${{ inputs.build_store }}
         run: |
           $packages = @(Get-ChildItem app/windows/out/store -Recurse -Filter *.msix)
           if ($packages.Count -ne 1) { throw 'Expected one package' }
@@ -42,7 +53,9 @@ jobs:
         env:
           PSEUDODOC_TEST_STAGE: '1'
         run: |
+          $failed = @()
           foreach ($check in 'smoke','settings','projects','integrity','isolation') {
             node app/windows/check.mjs $check
-            if ($LASTEXITCODE) { throw "Failed $check" }
+            if ($LASTEXITCODE) { $failed += $check }
           }
+          if ($failed.Count) { throw "Failed $failed" }
