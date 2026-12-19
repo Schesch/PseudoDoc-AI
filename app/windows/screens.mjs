@@ -26,7 +26,7 @@ await launch(null, async ({ app, page, snap }) => {
     }, text);
     assert.deepEqual(actual, expected);
   }
-  console.log('v4.2 B – acht CPU-Referenztreffer in DE, IT, DE/IT und EN stimmen überein.');
+  console.log('PseudoDoc AI – acht CPU-Referenztreffer in DE, IT, DE/IT und EN stimmen überein.');
   const size = async (width,height) => {
     await app.evaluate(({BrowserWindow},[w,h]) => {
       const win = BrowserWindow.getAllWindows()[0];

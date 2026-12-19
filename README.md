@@ -1,53 +1,61 @@
-<p align="center"><img src="public/brand/icon-192.png" alt="PseudoDoc" width="80"></p>
-
 # PseudoDoc
 
-**Protect sensitive information. Keep your documents local.**
+**Find and redact sensitive information in PDFs and Word documents on your own device.** PseudoDoc is free and open source. You can try it without an account.
 
-[Open the browser editor](https://pseudodoc.org/app/?lang=en) · [Deutsch](https://pseudodoc.org/de/docs/) · [Italiano](https://pseudodoc.org/it/docs/) · [English](https://pseudodoc.org/en/docs/)
+[Open the editor](https://pseudodoc.org/app/?lang=en) · [Download options](https://pseudodoc.org/en/download/) · [Deutsch](https://pseudodoc.org/de/docs/) · [Italiano](https://pseudodoc.org/it/docs/) · [English](https://pseudodoc.org/en/docs/)
 
-Find sensitive text in PDF and Word files, adjust the suggested selections and export a new redacted document. Prepare text with consistent placeholders for use with other tools. The application does not send documents or entity mappings to a server.
+## Try it with a sample
 
-![Mac editor with a fictional quotation](public/site/editor-mac.png)
+Imagine you need to share a quotation. You want to keep the prices and remove the customer's name and address.
 
-## Availability
+1. Open a sample in the [browser editor](https://pseudodoc.org/app/?lang=en).
+2. Look at the highlighted text. Add anything the detector missed and deselect details you want to keep.
+3. Export a new copy. Open it to see what the recipient will get. The original stays unchanged.
 
-| Edition | How to use it |
-| --- | --- |
-| Browser | [Open the editor](https://pseudodoc.org/app/?lang=en). Try a synthetic sample or prepare the local tools before selecting a file. |
-| macOS, Apple silicon | 0.3.0-alpha.1 source preview. No signed or notarized installer. |
-| Windows 11, x64 | 0.3.0-alpha.1 source preview. No certified Store package. |
+If you only need the text, you can replace repeated names with consistent placeholders and copy the result. PseudoDoc never sends your document to an AI service.
 
-[Download status](https://pseudodoc.org/en/download/) · [Source and license archive](https://pseudodoc.org/source.zip)
+![The desktop editor showing suggested redactions in a fictional quotation](public/site/editor-mac.png)
 
-Where Chrome or Edge offers an install icon in the editor address bar, you can install **PseudoDoc Web**. It uses the browser edition’s base model and in-memory sessions. Prepare the local tools online before working offline. Clearing browser data removes the cached tools.
+## Which edition should I use?
 
-## What happens to your files
+| | Browser | Desktop |
+| --- | --- | --- |
+| Get started | [Use it now](https://pseudodoc.org/app/?lang=en) | [Check availability](https://pseudodoc.org/en/download/) for Windows 11 x64 and Apple silicon Macs |
+| Best for | A single document, including scanned PDFs with OCR | Several documents that share names or need the same placeholders |
+| Supported files | PDFs up to 100 MB and 100 pages, supported DOCX files up to 10 MB | Text PDFs up to 30 pages and supported Word files, up to 60,000 characters per document. No OCR |
+| Where work is saved | Document content stays in memory | Projects, original copies, edits and mappings stay in your local user profile |
 
-- The browser caches tools, fonts, OCR data and the base recognition model. It keeps document content in memory. PDF is limited to 100 MB and 100 pages. Supported DOCX files are limited to 10 MB. Scanned pages can require OCR and image output.
-- Both desktop previews save original copies, edits, libraries and mappings in the local user profile **without additional application encryption**. Data can remain after uninstall and in backups. Delete unwanted projects in settings. Use synthetic files for development.
-- The desktop previews support text PDFs up to 30 pages, selected Word formats and up to 60,000 characters per document. They have no OCR. Projects can share placeholders. File names, exported data and the clipboard can contain sensitive information.
-- Selection is optional after successful analysis. The file exporter independently checks the selected removals in the final bytes and blocks unsupported output. Detection can miss names, graphics and contextual clues. Layout can change. No tool can certify anonymity.
+**Browser.** Set up the local tools while online before opening your own files. Chrome and Edge can offer an install icon in the address bar. This installs the web edition. Clearing browser data removes its cached tools.
 
-## PseudoDoc AI
+**Desktop.** This repository contains pre-release source code. Use fictional documents for testing. The desktop app saves project data **without additional encryption**. You can delete it in Settings. Copies can remain after uninstall or in backups.
 
-The [regional ONNX model](https://huggingface.co/Sesch/PseudoDoc-AI/tree/b6017569f7b66be49d21e418a36fae919b614907) adapts Fastino GLiNER2.5 Multi for German and Italian. In an internal six-category comparison the checkpoint covered 913 of 948 annotated spans, versus 532 for the base model. Wider matches count. See the [model card](https://huggingface.co/Sesch/PseudoDoc-AI) for the scope, limitations and a local inference example. Training data and the training pipeline are outside this repository.
+## How reliable is detection?
 
-## Development
+The desktop app combines rules with [PseudoDoc AI](https://huggingface.co/Sesch/PseudoDoc-AI), a model adapted for German and Italian documents. The browser uses the underlying Fastino GLiNER2.5 Multi model. The [model card](https://huggingface.co/Sesch/PseudoDoc-AI#evaluation-and-limitations) explains the evaluation and includes a local example.
 
-Use Node.js 22.22.3 and pnpm 10.30.3. The web setup downloads approximately 600 MB of pinned assets before any documents are opened.
+The exporter checks the finished file for the selected removals and blocks output when it cannot verify them. It cannot tell whether you selected everything sensitive. Names, graphics and context can still identify people. Check the result before sharing, including the file name and any text you copy.
+
+## Run the web app locally
+
+Use Node.js 22.22.3 and pnpm 10.30.3. The first setup downloads about 600 MB of model and OCR files.
 
 ```sh
+git clone https://github.com/Schesch/PseudoDoc-AI.git
+cd PseudoDoc-AI
 pnpm install --frozen-lockfile
 node scripts/prepare-web.mjs
 pnpm build
 pnpm preview
 ```
 
-Open [localhost](http://127.0.0.1:4175/de/). See [build instructions](docs/build.md) for testing, the public base-model conversion and platform builds.
+Open [the local app](http://127.0.0.1:4175/en/). The [build guide](docs/build.md) covers tests, desktop builds and how to reproduce the browser model.
 
-## Project
+## Contribute
 
-[Issues](https://github.com/Schesch/PseudoDoc-AI/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
+[Report a bug](https://github.com/Schesch/PseudoDoc-AI/issues) with a fictional example. Keep real documents out of issues and screenshots. [Report security issues privately](SECURITY.md).
 
-Copyright 2026 [Dr. Alex Laimer](https://www.alexlaimer.com/). Code under [AGPL-3.0-or-later](LICENSE), model weights under Apache-2.0. [Third-party notices](licenses/THIRD-PARTY.txt) and [component sources](licenses/sources.json). Personal photography and the author's personal emblem are excluded.
+[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Source archive for the live site](https://pseudodoc.org/source.zip)
+
+## License
+
+Copyright 2026 [Dr. Alex Laimer](https://www.alexlaimer.com/). The software is licensed under [AGPL-3.0-or-later](LICENSE). The [PseudoDoc AI weights](https://huggingface.co/Sesch/PseudoDoc-AI) are licensed under Apache-2.0. See [third-party notices](licenses/THIRD-PARTY.txt) and [component sources](licenses/sources.json). Personal photography and the author's personal emblem are excluded.

@@ -1,8 +1,8 @@
-PseudoDoc Desktop · 0.3.0-alpha.1 · AGPL-3.0-or-later
-Source: https://github.com/Schesch/PseudoDoc-AI/tree/v0.3.0-alpha.1
+PseudoDoc Desktop · 0.3.0-alpha.2 · AGPL-3.0-or-later
+Source: https://github.com/Schesch/PseudoDoc-AI/tree/v0.3.0-alpha.2
 Model: https://huggingface.co/Sesch/PseudoDoc-AI · Apache-2.0
 
-PseudoDoc AI 4.2 B · Copyright 2026 Dr. Alex Laimer
+PseudoDoc AI · Copyright 2026 Dr. Alex Laimer
 Derived from Fastino GLiNER2.5 Multi, revision aaecfe45db1d828c963717054ccb868e8ad1f1d5.
 Regional fine-tuning, boundary head conversion and reduced precision encoder storage by PseudoDoc.
 Original tokenizer retained. See README.md for source credits and model-manifest.json for hashes.

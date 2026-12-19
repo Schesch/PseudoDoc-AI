@@ -13,7 +13,7 @@ def third_party(manifest):
     provenance = json.loads(notices[start:end])
     provenance["gliner"] = {
         "base": "fastino/gliner2.5-multi-v1@aaecfe45db1d828c963717054ccb868e8ad1f1d5",
-        "revision": "PseudoDoc v4.2 B final",
+        "revision": "PseudoDoc AI",
         "files": [x for x in manifest if x["path"].startswith("models/gliner/")],
     }
     return notices[:start].replace("PseudoDoc Pro", "PseudoDoc Desktop") + json.dumps(provenance, indent=2) + notices[end:]

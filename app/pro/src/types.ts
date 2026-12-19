@@ -233,7 +233,7 @@ export const uuid = () => crypto.randomUUID();
 export const SEP = ' | ';
 export const normalize = (s: string) =>
   s.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('de');
-export const modelName = (m: Model) => (m === 'gliner' ? (desktop ? 'GLiNER2.5 · v4.2 B' : 'GLiNER2.5 Multi') : 'BardsAI EU-PII v3');
+export const modelName = (m: Model) => (m === 'gliner' ? (desktop ? 'PseudoDoc AI' : 'GLiNER2.5 Multi') : 'BardsAI EU-PII v3');
 export const documentCount = (n: number, t: Translate) =>
   n + ' ' + (n === 1 ? t('Dokument', 'documento', 'document') : t('Dokumente', 'documenti', 'documents'));
 export function categoryName(c: Category, t: Translate) {
