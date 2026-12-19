@@ -1,0 +1,60 @@
+{
+  "name": "pseudodoc",
+  "private": true,
+  "version": "0.2.0-rc.1",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "description": "Local PDF and Word review with verified redaction",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/render-brand-assets.mjs --if-needed && tsx scripts/render-pages.tsx && vite",
+    "build": "node scripts/render-brand-assets.mjs --if-needed && tsx scripts/render-pages.tsx && vite build && node scripts/postbuild.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test",
+    "assets:prepare": "node scripts/prepare-assets.mjs",
+    "fixtures": "node scripts/generate-fixtures.mjs",
+    "typecheck:worker": "tsc -p tsconfig.worker.json --noEmit",
+    "hosting:package": "node scripts/package-hosting.mjs",
+    "test:docx": "vitest run src/docx src/export/export-docx.test.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "lighthouse": "13.5.0",
+    "tsx": "^4.23.1",
+    "typescript": "^5.7.0",
+    "vite": "^8.1.5",
+    "vite-plugin-pwa": "^1.3.0",
+    "vitest": "^2.1.8",
+    "wrangler": "4.152.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/hubot-sans": "5.3.0",
+    "@fontsource-variable/mona-sans": "5.3.0",
+    "@huggingface/transformers": "^4.2.0",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.3",
+    "jszip": "^3.10.1",
+    "lucide-react": "1.56.0",
+    "mupdf": "^1.28.0",
+    "onnxruntime-web": "1.26.0-dev.20260416-b7804b056c",
+    "pdfjs-dist": "^6.2.108",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "saxes": "6.0.0",
+    "tesseract.js": "7.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.35.5",
+      "adm-zip": "0.6.1"
+    }
+  }
+}

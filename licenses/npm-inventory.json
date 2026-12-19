@@ -1,0 +1,1158 @@
+{
+  "schemaVersion": 1,
+  "scope": "Installierter direkter und transitiver Runtime-Abhängigkeitsgraph ohne bekannte Node-Binärpfade; JSZip samt Helfern auch für das Build-Quellenarchiv. Konservative Lizenzsammlung, keine Behauptung, dass jedes Modul im Browserbundle vorkommt. Optionale/Peer-Abhängigkeiten sind nicht automatisch enthalten.",
+  "packages": [
+    {
+      "name": "@fontsource-variable/hubot-sans",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fontsource/font-files.git",
+        "directory": "fonts/variable/hubot-sans"
+      },
+      "packageMetadataSha256": "c35f0887bf68e7b9988a797c523e0de985af2f80c1f503d624cd08972fe35ff0",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@fontsource-variable__hubot-sans@5.3.0/LICENSE",
+          "bytes": 4571,
+          "sha256": "f138ca2159509b2e7c4184ded044722e1596f30c638c6a0ef5407bf386f1d18e"
+        }
+      ]
+    },
+    {
+      "name": "@fontsource-variable/mona-sans",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fontsource/font-files.git",
+        "directory": "fonts/variable/mona-sans"
+      },
+      "packageMetadataSha256": "f3218da8e7bd54126797a635706cb718f677689822259ed9471d6f89e45f7495",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@fontsource-variable__mona-sans@5.3.0/LICENSE",
+          "bytes": 4564,
+          "sha256": "41e9911493de5899a20336baf13b6ea6483b5eea34e237f2ffed22c39bdc4a8d"
+        }
+      ]
+    },
+    {
+      "name": "@huggingface/jinja",
+      "version": "0.5.9",
+      "license": "MIT",
+      "repository": "https://github.com/huggingface/huggingface.js.git",
+      "packageMetadataSha256": "21c9de61acde2c2c8f9e8771457bd0e2f181cc18167389c243d19503249d82f1",
+      "usedBy": [
+        "@huggingface/transformers@4.2.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@huggingface__jinja@0.5.9/LICENSE",
+          "bytes": 1069,
+          "sha256": "d6e7b19451c1b3d1d66353bb4b1274138953b3bfd9ae60c56e77b1f548796982"
+        }
+      ]
+    },
+    {
+      "name": "@huggingface/tokenizers",
+      "version": "0.1.3",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/huggingface/tokenizers.js.git"
+      },
+      "packageMetadataSha256": "2e5425540a964ccbc721566f0e066772c4be7339a4663d9f33c3b04be4d2daaf",
+      "usedBy": [
+        "@huggingface/transformers@4.2.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@huggingface__tokenizers@0.1.3/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "name": "@huggingface/transformers",
+      "version": "4.2.0",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/huggingface/transformers.js.git"
+      },
+      "packageMetadataSha256": "9cf12901d934e5a0628c6f163484abade392ab2d3b369d458ed3dfdeaa7f9a39",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@huggingface__transformers@4.2.0/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/aspromise",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "4a39ee1c94f6ee038d2944196aa6167785d3429a91727f828a1274262919e2d8",
+      "usedBy": [
+        "@protobufjs/fetch@1.1.1",
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__aspromise@1.1.2/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/base64",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "7ff6a89f566b95c0f21a5a9cb12df5718f0b06ef96d4186a92d650c0849fa2c5",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__base64@1.1.2/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/codegen",
+      "version": "2.0.5",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "818bf10387c19ab09b3814004ec672ab8d975302cdaf2dd65466bdb604764d65",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__codegen@2.0.5/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/eventemitter",
+      "version": "1.1.1",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "d157d364fe4aee21cfd517abff35bca312ff51e6e6e90abdbec16225057e5914",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__eventemitter@1.1.1/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/fetch",
+      "version": "1.1.1",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "52f997898a745acce5d68751883aad6296bcc2f152468ced0ed30e3c3c5a1c72",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__fetch@1.1.1/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/float",
+      "version": "1.0.2",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "1cae4ded1bc97375a67fe4608f87ee59990734ea738fabb98e9061ab23669cdf",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__float@1.0.2/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/path",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "b19802dd696ceb8a4aa4839f35ab1c8312e97693d93485ff3c3e4f19cca183c4",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__path@1.1.2/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/pool",
+      "version": "1.1.0",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/protobuf.js.git"
+      },
+      "packageMetadataSha256": "7a33b609e770020fe1e09690cfebc23bbdd6e1306e3f0dd98ba5048966cb7fec",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__pool@1.1.0/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@protobufjs/utf8",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/protobufjs/protobuf.js.git"
+      },
+      "packageMetadataSha256": "80fdb6b9f633023846b6cdf352ea795523abcf27affd4d54afd4b50a90a87411",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@protobufjs__utf8@1.1.2/LICENSE",
+          "bytes": 1505,
+          "sha256": "a67b34a24a5daddcce46aea68c5004e4442bbfb63690329fa607bf4de4269794"
+        }
+      ]
+    },
+    {
+      "name": "@types/node",
+      "version": "22.20.1",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "directory": "types/node"
+      },
+      "packageMetadataSha256": "1e6d3bbbc5082745123d236b38dce0eacdab987d4ac9e57e299e55f780c170de",
+      "usedBy": [
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@types__node@22.20.1/LICENSE",
+          "bytes": 1141,
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.9.12",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/xmldom/xmldom.git"
+      },
+      "packageMetadataSha256": "b61c2dd342e0e1abb800302ec62c0b06ae7a07cd9b907c88428ff80100f64c6a",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/@xmldom__xmldom@0.9.12/LICENSE",
+          "bytes": 1298,
+          "sha256": "4da724fc305d81606b245b324d4d2586916b9d248b23d82183df753ace0fdf71"
+        }
+      ]
+    },
+    {
+      "name": "bmp-js",
+      "version": "0.1.0",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/shaozilee/bmp-js"
+      },
+      "packageMetadataSha256": "78f3eefd21ab427f9085270917585c39f3b110c321b3ddbb5a210abfab0c9bdb",
+      "usedBy": [
+        "tesseract.js@7.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/bmp-js@0.1.0/LICENSE",
+          "bytes": 1077,
+          "sha256": "9f165f5bd2b462122cacb8c6dc32028be1abb4d8ad0322e9a332f30b2ebdb833"
+        }
+      ]
+    },
+    {
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/isaacs/core-util-is"
+      },
+      "packageMetadataSha256": "0067bcd4ef1c86da02a45ad770883b39a9d14aa0b00113071609d5fb3dce0bc0",
+      "usedBy": [
+        "readable-stream@2.3.8"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/core-util-is@1.0.3/LICENSE",
+          "bytes": 1077,
+          "sha256": "33b734d60042d0fe0c92dd1fc1e874193a1c899ec3e276a2eb935d2d0bf5b710"
+        }
+      ]
+    },
+    {
+      "name": "fflate",
+      "version": "0.8.3",
+      "license": "MIT",
+      "repository": "https://github.com/101arrowz/fflate",
+      "packageMetadataSha256": "5922d8150b307bc0e4e441491c779c45379e9913d348848fca8d5cf02db4d134",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/fflate@0.8.3/LICENSE",
+          "bytes": 1069,
+          "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+        }
+      ]
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.9.23",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/google/flatbuffers.git"
+      },
+      "packageMetadataSha256": "dfdf01a6e56de4400a5722b8e98719cee60f55f7ff306e48fe92487ac51022ae",
+      "usedBy": [
+        "onnxruntime-web@1.26.0-dev.20260416-b7804b056c"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/flatbuffers@25.9.23/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "idb-keyval",
+      "version": "6.3.0",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jakearchibald/idb-keyval.git"
+      },
+      "packageMetadataSha256": "28c6f3816282c710a8f67021422939cbff9a440ebadd67f083292da6edaf6648",
+      "usedBy": [
+        "tesseract.js@7.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/idb-keyval@6.3.0/LICENCE",
+          "bytes": 555,
+          "sha256": "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565"
+        }
+      ]
+    },
+    {
+      "name": "immediate",
+      "version": "3.0.6",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/calvinmetcalf/immediate.git"
+      },
+      "packageMetadataSha256": "1e40d711ce5348d237f7a2093d1707ca7c34fc56369f6be10c8e2dc9bcae0a96",
+      "usedBy": [
+        "lie@3.3.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/immediate@3.0.6/LICENSE.txt",
+          "bytes": 1115,
+          "sha256": "809e66de579fb7d92503848bbe6d1f348f4f6521a71e5d294fe7cc0c87a3b4ff"
+        }
+      ]
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "license": "ISC",
+      "repository": "git://github.com/isaacs/inherits",
+      "packageMetadataSha256": "be645800bc94fd8de29c8ae91690549b316cc437100108aeea7b2f347693cc80",
+      "usedBy": [
+        "readable-stream@2.3.8"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/inherits@2.0.4/LICENSE",
+          "bytes": 749,
+          "sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b"
+        }
+      ]
+    },
+    {
+      "name": "is-url",
+      "version": "1.2.4",
+      "license": "MIT",
+      "repository": "https://github.com/segmentio/is-url",
+      "packageMetadataSha256": "215ed6a491b1ac845b556de17f46075897e084c7c9f6018bde7150017da34817",
+      "usedBy": [
+        "tesseract.js@7.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/is-url@1.2.4/LICENSE-MIT",
+          "bytes": 1036,
+          "sha256": "80957b522b0ea4ce24290953d74d818220c804d1f42cad02b8d7da1c12ce1fc1"
+        }
+      ]
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/juliangruber/isarray.git"
+      },
+      "packageMetadataSha256": "93165ce56e458216c18240cd961a522af5b18e51da06f55d88ac552234455d95",
+      "usedBy": [
+        "readable-stream@2.3.8"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/isarray@1.0.0/README.md",
+          "bytes": 1890,
+          "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+        }
+      ]
+    },
+    {
+      "name": "jszip",
+      "version": "3.10.1",
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/Stuk/jszip.git"
+      },
+      "packageMetadataSha256": "83569b5b130b5ec27ae281ed80420ad364baf1bf64cb82e6ac8fb891e1b4ec4c",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/jszip@3.10.1/LICENSE.markdown",
+          "bytes": 33753,
+          "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4"
+        },
+        {
+          "path": "licenses/npm/jszip@3.10.1/lib/license_header.js",
+          "bytes": 388,
+          "sha256": "27873abeec2df3693480a8d1b8fe17dd61bee843d1b39c1c9cfab57ffe93099e"
+        }
+      ]
+    },
+    {
+      "name": "lie",
+      "version": "3.3.0",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/calvinmetcalf/lie.git"
+      },
+      "packageMetadataSha256": "3faafb3b558146534b1849e6d2ed8a9c9c88eff27ef868827d8de17b979cf701",
+      "usedBy": [
+        "jszip@3.10.1"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/lie@3.3.0/license.md",
+          "bytes": 1084,
+          "sha256": "5c81b0caa98593408b03125efa25efe622341ed87ae55561968828cd887d64a4"
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "version": "5.3.2",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dcodeIO/long.js.git"
+      },
+      "packageMetadataSha256": "982e554a35d140981c7962fbba77855563e5890de200f8dc0a249135e4d9acb8",
+      "usedBy": [
+        "onnxruntime-web@1.26.0-dev.20260416-b7804b056c",
+        "protobufjs@7.6.5"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/long@5.3.2/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "lucide-react",
+      "version": "1.56.0",
+      "license": "ISC",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/lucide-icons/lucide.git",
+        "directory": "packages/lucide-react"
+      },
+      "packageMetadataSha256": "f0cf3efb604aae66d869c4a299723041b948a599c4eb78b5adc01dbfc0ea0fad",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/lucide-react@1.56.0/LICENSE",
+          "bytes": 3208,
+          "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+        }
+      ]
+    },
+    {
+      "name": "mupdf",
+      "version": "1.28.0",
+      "license": "AGPL-3.0-or-later",
+      "repository": {
+        "type": "git",
+        "url": "https://cgit.ghostscript.com/mupdf.git/"
+      },
+      "packageMetadataSha256": "74fb23e174ab2c138e20277b55688c00538e4e60af9a76006b20b34dd9e2dad2",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/mupdf@1.28.0/LICENSE",
+          "bytes": 34520,
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        }
+      ]
+    },
+    {
+      "name": "onnxruntime-common",
+      "version": "1.24.0-dev.20251116-b39e144322",
+      "license": "MIT",
+      "repository": {
+        "url": "https://github.com/Microsoft/onnxruntime.git",
+        "type": "git"
+      },
+      "packageMetadataSha256": "0b2e5d9ae190f993bb898c752ca0168a97124d980fa66e77738944bc37989106",
+      "usedBy": [
+        "onnxruntime-web@1.26.0-dev.20260416-b7804b056c"
+      ],
+      "notices": [
+        {
+          "path": "licenses/onnxruntime-common/LICENSE",
+          "bytes": 1073,
+          "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+          "source": "gepinnter Upstream-Nachweis"
+        }
+      ]
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.26.0-dev.20260416-b7804b056c",
+      "license": "MIT",
+      "repository": {
+        "url": "https://github.com/Microsoft/onnxruntime.git",
+        "type": "git"
+      },
+      "packageMetadataSha256": "b3b0454e7d814894a8bd341b97a3753b9557332e75f8346dc449a643ce47ac46",
+      "usedBy": [
+        "@huggingface/transformers@4.2.0",
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/onnxruntime/LICENSE",
+          "bytes": 1073,
+          "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+          "source": "gepinnter Upstream-Nachweis"
+        },
+        {
+          "path": "licenses/onnxruntime/ThirdPartyNotices.txt",
+          "bytes": 325054,
+          "sha256": "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2",
+          "source": "gepinnter Upstream-Nachweis"
+        }
+      ]
+    },
+    {
+      "name": "pako",
+      "version": "1.0.11",
+      "license": "(MIT AND Zlib)",
+      "repository": "nodeca/pako",
+      "packageMetadataSha256": "0014f350a6834ed6a2d1211e0a2e3aa471cb426edf63379c785f9647ea2b4e01",
+      "usedBy": [
+        "jszip@3.10.1"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/pako@1.0.11/LICENSE",
+          "bytes": 1104,
+          "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539"
+        }
+      ]
+    },
+    {
+      "name": "pdfjs-dist",
+      "version": "6.2.108",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/mozilla/pdf.js.git"
+      },
+      "packageMetadataSha256": "d7918934bf0ef5b18beed1bd2d9b49a04447de445c171305a2de082ccee369ed",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/LICENSE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/cmaps/LICENSE",
+          "bytes": 2080,
+          "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/iccs/LICENSE",
+          "bytes": 6553,
+          "sha256": "286e4fd7b447330b2c88e23890e3cd0a9d38cb398d4a59cb247f578ccbda3213"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/standard_fonts/LICENSE_FOXIT",
+          "bytes": 1553,
+          "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/standard_fonts/LICENSE_LIBERATION",
+          "bytes": 4414,
+          "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/wasm/LICENSE_JBIG2",
+          "bytes": 12862,
+          "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/wasm/LICENSE_OPENJPEG",
+          "bytes": 2112,
+          "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/wasm/LICENSE_PDFJS_JBIG2",
+          "bytes": 555,
+          "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/wasm/LICENSE_PDFJS_OPENJPEG",
+          "bytes": 1285,
+          "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/wasm/LICENSE_PDFJS_QCMS",
+          "bytes": 1285,
+          "sha256": "eb5104ca33552be007857a28351bc408f379ddd4bfacab1226b09c6d1e9fd7c4"
+        },
+        {
+          "path": "licenses/npm/pdfjs-dist@6.2.108/wasm/LICENSE_QCMS",
+          "bytes": 1121,
+          "sha256": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc"
+        }
+      ]
+    },
+    {
+      "name": "platform",
+      "version": "1.3.6",
+      "license": "MIT",
+      "repository": "bestiejs/platform.js",
+      "packageMetadataSha256": "ecc6885e62cf6165cc61e7f7b67e344508b6126fbbd87e4a44d918de5b9b0a1a",
+      "usedBy": [
+        "onnxruntime-web@1.26.0-dev.20260416-b7804b056c"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/platform@1.3.6/LICENSE",
+          "bytes": 1095,
+          "sha256": "4a161ebed4f1ef933e16ccfa00d86c718703f5d015a9987ea7ce1bb72a43cd22"
+        }
+      ]
+    },
+    {
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/calvinmetcalf/process-nextick-args.git"
+      },
+      "packageMetadataSha256": "6d6d93d057f39bc3173d53e694b61833fd0ce89c1d669156169136d31a968131",
+      "usedBy": [
+        "readable-stream@2.3.8"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/process-nextick-args@2.0.1/license.md",
+          "bytes": 1064,
+          "sha256": "ecdccbcf39024f624ded480c01c0b25458e1eca8f26ecf040933865ce56d9a4f"
+        }
+      ]
+    },
+    {
+      "name": "protobufjs",
+      "version": "7.6.5",
+      "license": "BSD-3-Clause",
+      "repository": "protobufjs/protobuf.js",
+      "packageMetadataSha256": "893c7c89175f609c08fa04329c89cefb411faf5ad7da76213f64498485e81404",
+      "usedBy": [
+        "onnxruntime-web@1.26.0-dev.20260416-b7804b056c"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/protobufjs@7.6.5/LICENSE",
+          "bytes": 1937,
+          "sha256": "49d6a1c9a623784c61c6cb70f773f3457faceb1914a13c8560a9823b7631950c"
+        },
+        {
+          "path": "licenses/npm/protobufjs@7.6.5/google/LICENSE",
+          "bytes": 1476,
+          "sha256": "4ab87e6e3c0c0b78e47c77d49ec10c048f8a519fb8062e6e3217e3e6e9b0c6e9"
+        }
+      ]
+    },
+    {
+      "name": "react-dom",
+      "version": "19.2.7",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/facebook/react.git",
+        "directory": "packages/react-dom"
+      },
+      "packageMetadataSha256": "447acd72cdb6a966d9db967729e286e7cbb4a09ea61fddd45e12c2a97fd4cfb6",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/react-dom@19.2.7/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ]
+    },
+    {
+      "name": "react",
+      "version": "19.2.7",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/facebook/react.git",
+        "directory": "packages/react"
+      },
+      "packageMetadataSha256": "51966ae9c8c377ff592b5d69c980966992101bc6791bf83a1e5c7ad9bcefa7f4",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/react@19.2.7/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ]
+    },
+    {
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/nodejs/readable-stream"
+      },
+      "packageMetadataSha256": "67bde829e31cba3f50c77d14a30fa0f2295223b7ffa07f3b84606a5a79bb97f8",
+      "usedBy": [
+        "jszip@3.10.1"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/readable-stream@2.3.8/LICENSE",
+          "bytes": 2337,
+          "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+        }
+      ]
+    },
+    {
+      "name": "regenerator-runtime",
+      "version": "0.13.11",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/facebook/regenerator/tree/main/packages/runtime"
+      },
+      "packageMetadataSha256": "438ba14ad7859f5e16914e174e425afa8f5d9c21cf5ab208699a28454c4618ee",
+      "usedBy": [
+        "tesseract.js@7.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/regenerator-runtime@0.13.11/LICENSE",
+          "bytes": 1080,
+          "sha256": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
+        }
+      ]
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/feross/safe-buffer.git"
+      },
+      "packageMetadataSha256": "3d8b6d944be9e931a178914afbb3d6b79bfa199c032872b687bed41ed996c747",
+      "usedBy": [
+        "readable-stream@2.3.8",
+        "string_decoder@1.1.1"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/safe-buffer@5.1.2/LICENSE",
+          "bytes": 1081,
+          "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+        }
+      ]
+    },
+    {
+      "name": "saxes",
+      "version": "6.0.0",
+      "license": "ISC",
+      "repository": "https://github.com/lddubeau/saxes.git",
+      "packageMetadataSha256": "32052572b41c2a890ed0854798c48454cc5991dcaafe5fb1718a4253046acfd3",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/saxes/LICENSE",
+          "bytes": 3011,
+          "sha256": "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e",
+          "source": "gepinnter Upstream-Nachweis"
+        }
+      ]
+    },
+    {
+      "name": "scheduler",
+      "version": "0.27.0",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/facebook/react.git",
+        "directory": "packages/scheduler"
+      },
+      "packageMetadataSha256": "393bb96b7e481bf50189a1a02c7e0e7f4d01acba5abc6fbe7d214638624462fc",
+      "usedBy": [
+        "react-dom@19.2.7"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/scheduler@0.27.0/LICENSE",
+          "bytes": 1088,
+          "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+        }
+      ]
+    },
+    {
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "license": "MIT",
+      "repository": "YuzuJS/setImmediate",
+      "packageMetadataSha256": "56c7968c8062ad56e94b8ddb477e514098e0fa34b060aa86b67232fdb12e184d",
+      "usedBy": [
+        "jszip@3.10.1"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/setimmediate@1.0.5/LICENSE.txt",
+          "bytes": 1103,
+          "sha256": "c4b4ad3a5746f1f5249a6dd90396ec519264e1bb02e01e48a6522c48a3a97cb4"
+        }
+      ]
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/nodejs/string_decoder.git"
+      },
+      "packageMetadataSha256": "e278ca18803862a6d1b6bedc6a3394159ac86e5c4a162614fef006c79dcda3a2",
+      "usedBy": [
+        "readable-stream@2.3.8"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/string_decoder@1.1.1/LICENSE",
+          "bytes": 2338,
+          "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
+        }
+      ]
+    },
+    {
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/naptha/tesseract.js-core.git"
+      },
+      "packageMetadataSha256": "554b867684677c81aa3ffab61f31e83618445fa09adee99e8fff3515cee6ca54",
+      "usedBy": [
+        "tesseract.js@7.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/tesseract.js-core@7.0.0/LICENSE",
+          "bytes": 11358,
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        }
+      ]
+    },
+    {
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/naptha/tesseract.js.git"
+      },
+      "packageMetadataSha256": "fa342f37afd665595eca66ee867197c47c9ac35a7967123d1132c39a40b3dfbd",
+      "usedBy": [
+        "project"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/tesseract.js@7.0.0/LICENSE.md",
+          "bytes": 11357,
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        },
+        {
+          "path": "licenses/npm/tesseract.js@7.0.0/dist/tesseract.min.js.LICENSE.txt",
+          "bytes": 149,
+          "sha256": "cdf963ced7d25a0f98901a547647b4d6e2dbe0197fd78c87a059a87b0e542fe2"
+        },
+        {
+          "path": "licenses/npm/tesseract.js@7.0.0/dist/worker.min.js.LICENSE.txt",
+          "bytes": 466,
+          "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+        }
+      ]
+    },
+    {
+      "name": "undici-types",
+      "version": "6.21.0",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nodejs/undici.git"
+      },
+      "packageMetadataSha256": "11f873b423b96a5ad444a099685ca6b9de1379dcd83fd8d368e757ddb53658e4",
+      "usedBy": [
+        "@types/node@22.20.1"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/undici-types@6.21.0/LICENSE",
+          "bytes": 1090,
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        }
+      ]
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/TooTallNate/util-deprecate.git"
+      },
+      "packageMetadataSha256": "7bba467f049074957e693fc06672848b040c38fa071b6eed8690f5fbe090a8b2",
+      "usedBy": [
+        "readable-stream@2.3.8"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/util-deprecate@1.0.2/LICENSE",
+          "bytes": 1102,
+          "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7"
+        }
+      ]
+    },
+    {
+      "name": "wasm-feature-detect",
+      "version": "1.9.0",
+      "license": "Apache-2.0",
+      "repository": "GoogleChromeLabs/wasm-feature-detect",
+      "packageMetadataSha256": "7049a061b59dc1cbfc8dedf7e5f0ab23e14c1624f27d3bab2272d54de941483f",
+      "usedBy": [
+        "tesseract.js@7.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/wasm-feature-detect@1.9.0/LICENSE",
+          "bytes": 11341,
+          "sha256": "bcf29b4fd3ec2cb5f9d40a0866da446f6da62170d2ccedf4aeca9cf9406dd20c"
+        }
+      ]
+    },
+    {
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "license": "MIT",
+      "repository": "https://github.com/lddubeau/xmlchars.git",
+      "packageMetadataSha256": "a91c0b20003ff9399dde1de8c59681f1b6901c6fb1aac71780a3a876dc548583",
+      "usedBy": [
+        "saxes@6.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/xmlchars@2.2.0/LICENSE",
+          "bytes": 1086,
+          "sha256": "45d196313c2647d313cc65ca9b093d2d6974b64d35ee7346f2c60c9d518dff2c"
+        }
+      ]
+    },
+    {
+      "name": "zlibjs",
+      "version": "0.3.1",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git://github.com/imaya/zlib.js.git"
+      },
+      "packageMetadataSha256": "5a087e0b211482ab3ab1de0ede25efe4296f77830ec5b7ec6fea357d68af9ede",
+      "usedBy": [
+        "tesseract.js@7.0.0"
+      ],
+      "notices": [
+        {
+          "path": "licenses/npm/zlibjs@0.3.1/LICENSE",
+          "bytes": 1222,
+          "sha256": "131afe3f7bdce1698beb292fb8de1a968de01bce876122a60ef5db230471c866"
+        }
+      ]
+    }
+  ],
+  "omissions": [
+    {
+      "parent": "@huggingface/transformers@4.2.0",
+      "name": "onnxruntime-node",
+      "reason": "Node-Export; Browser verwendet onnxruntime-web."
+    },
+    {
+      "parent": "onnxruntime-web@1.26.0-dev.20260416-b7804b056c",
+      "name": "guid-typescript",
+      "reason": "Nur ältere WebGL-/all-Exporte; nicht in default-/WASM-/WebGPU-Sourcemaps."
+    },
+    {
+      "parent": "@huggingface/transformers@4.2.0",
+      "name": "sharp",
+      "reason": "Node-Bildpfad; nicht im Transformers-Web-Export."
+    },
+    {
+      "parent": "tesseract.js@7.0.0",
+      "name": "node-fetch",
+      "reason": "Nur Node-Worker; nicht in den geprüften Browser-Sourcemaps."
+    },
+    {
+      "parent": "tesseract.js@7.0.0",
+      "name": "opencollective-postinstall",
+      "reason": "Installationshinweis; kein Browsercode."
+    }
+  ],
+  "missingNotices": [],
+  "verifiedSourceArchives": [
+    {
+      "path": "release/third-party-sources/mupdf-1.28.0-source.tar.gz",
+      "bytes": 68923736,
+      "sha256": "21c7f064903154f1c3a7458bee81f130fc36f9b5147ea13328f9980e02d2dea2"
+    }
+  ]
+}

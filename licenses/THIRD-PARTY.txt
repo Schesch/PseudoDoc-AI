@@ -1,0 +1,24 @@
+PseudoDoc • Web and desktop preview
+Copyright 2026 Dr. Alex Laimer. Application code licensed under AGPL-3.0-or-later.
+License and corresponding source, including complete third-party notices
+https://pseudodoc.org/licenses/LICENSE
+https://pseudodoc.org/source.zip
+
+MuPDF 1.28.0 (Artifex, AGPL-3.0-or-later). The official 1.28.0 source distribution
+including bundled submodules is in third-party-sources/ in the source ZIP.
+SHA-256 21c7f064903154f1c3a7458bee81f130fc36f9b5147ea13328f9980e02d2dea2
+The npm package and official sources correspond by release version.
+The original binary build commit has not been independently reproduced.
+
+PDF.js, Transformers.js, Tesseract.js and tessdata_fast are licensed under Apache-2.0.
+ONNX Runtime Web is licensed under MIT with separate third-party terms.
+Mona Sans and Hubot Sans are distributed under SIL OFL 1.1.
+For the full notices, see licenses/npm, licenses/onnxruntime, licenses/mupdf,
+licenses/tesseract.js-core and the other component directories in the source ZIP.
+
+Browser model: Fastino GLiNER2.5 Multi, converted by Dario Finardi / Jugaad s.r.l.,
+adapted to local WASM inference by PseudoDoc. See licenses/gliner/NOTICE.de.md.
+Desktop model: PseudoDoc AI 4.2 B. See app/desktop/NOTICE.txt.
+Both use Apache-2.0. Desktop municipality names are derived from ISTAT (CC BY 4.0).
+See licenses/istat/NOTICE.de.md for attribution and changes.
+The portrait and personal emblem on pseudodoc.org are excluded from the software license.

@@ -1,0 +1,413 @@
+{
+  "modelRevision": "3de2c11f55853b7919f985a59bfc8df27b5ec991",
+  "documents": {
+    "de-pdf": {
+      "sha256": "361dee081bfe0429a9d147dac4bfc8d8c48acabd842746df74064c21a8aed0ed",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 24,
+          "end": 40,
+          "type": "DATE",
+          "text": "4. November 2026"
+        },
+        {
+          "start": 57,
+          "end": 71,
+          "type": "PROJECT",
+          "text": "Projekt Lärche"
+        },
+        {
+          "start": 73,
+          "end": 94,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        },
+        {
+          "start": 166,
+          "end": 183,
+          "type": "DATE",
+          "text": "20. November 2026"
+        },
+        {
+          "start": 230,
+          "end": 247,
+          "type": "DATE",
+          "text": "15. Dezember 2026"
+        },
+        {
+          "start": 263,
+          "end": 291,
+          "type": "ADDRESS",
+          "text": "Weinstraße 22, 39052 Kaltern"
+        },
+        {
+          "start": 293,
+          "end": 322,
+          "type": "EMAIL",
+          "text": "m.thaler-pichler@mail.example"
+        },
+        {
+          "start": 336,
+          "end": 369,
+          "type": "BANK-ACCOUNT",
+          "text": "IT60 X054 2811 1010 0000 0123 456"
+        },
+        {
+          "start": 380,
+          "end": 401,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        }
+      ]
+    },
+    "de-docx": {
+      "sha256": "2d9b372499846ff581360ae047112b0fb0adf1376e0d2ced8dceba936e0b258f",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 24,
+          "end": 40,
+          "type": "DATE",
+          "text": "4. November 2026"
+        },
+        {
+          "start": 57,
+          "end": 71,
+          "type": "PROJECT",
+          "text": "Projekt Lärche"
+        },
+        {
+          "start": 73,
+          "end": 94,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        },
+        {
+          "start": 166,
+          "end": 183,
+          "type": "DATE",
+          "text": "20. November 2026"
+        },
+        {
+          "start": 230,
+          "end": 247,
+          "type": "DATE",
+          "text": "15. Dezember 2026"
+        },
+        {
+          "start": 263,
+          "end": 291,
+          "type": "ADDRESS",
+          "text": "Weinstraße 22, 39052 Kaltern"
+        },
+        {
+          "start": 293,
+          "end": 322,
+          "type": "EMAIL",
+          "text": "m.thaler-pichler@mail.example"
+        },
+        {
+          "start": 336,
+          "end": 369,
+          "type": "BANK-ACCOUNT",
+          "text": "IT60 X054 2811 1010 0000 0123 456"
+        },
+        {
+          "start": 380,
+          "end": 402,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 429,
+          "end": 450,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        }
+      ]
+    },
+    "it-pdf": {
+      "sha256": "0739ed5877833dc15c164b183bc4e7f9819561068ca2ddf21364f5a8e7367b81",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 24,
+          "end": 39,
+          "type": "DATE",
+          "text": "4 novembre 2026"
+        },
+        {
+          "start": 51,
+          "end": 66,
+          "type": "PROJECT",
+          "text": "Progetto Larice"
+        },
+        {
+          "start": 68,
+          "end": 89,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        },
+        {
+          "start": 156,
+          "end": 172,
+          "type": "DATE",
+          "text": "20 novembre 2026"
+        },
+        {
+          "start": 218,
+          "end": 234,
+          "type": "DATE",
+          "text": "15 dicembre 2026"
+        },
+        {
+          "start": 248,
+          "end": 278,
+          "type": "ADDRESS",
+          "text": "Via del Vino 22, 39052 Caldaro"
+        },
+        {
+          "start": 280,
+          "end": 309,
+          "type": "EMAIL",
+          "text": "m.thaler-pichler@mail.example"
+        },
+        {
+          "start": 328,
+          "end": 361,
+          "type": "BANK-ACCOUNT",
+          "text": "IT60 X054 2811 1010 0000 0123 456"
+        },
+        {
+          "start": 373,
+          "end": 394,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        }
+      ]
+    },
+    "it-docx": {
+      "sha256": "2406ac8e7b82673905320bef62fc47b46f6baacf1b4403c6990d6ae544192d70",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 24,
+          "end": 39,
+          "type": "DATE",
+          "text": "4 novembre 2026"
+        },
+        {
+          "start": 51,
+          "end": 66,
+          "type": "PROJECT",
+          "text": "Progetto Larice"
+        },
+        {
+          "start": 68,
+          "end": 89,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        },
+        {
+          "start": 156,
+          "end": 172,
+          "type": "DATE",
+          "text": "20 novembre 2026"
+        },
+        {
+          "start": 218,
+          "end": 234,
+          "type": "DATE",
+          "text": "15 dicembre 2026"
+        },
+        {
+          "start": 248,
+          "end": 278,
+          "type": "ADDRESS",
+          "text": "Via del Vino 22, 39052 Caldaro"
+        },
+        {
+          "start": 280,
+          "end": 309,
+          "type": "EMAIL",
+          "text": "m.thaler-pichler@mail.example"
+        },
+        {
+          "start": 328,
+          "end": 361,
+          "type": "BANK-ACCOUNT",
+          "text": "IT60 X054 2811 1010 0000 0123 456"
+        },
+        {
+          "start": 373,
+          "end": 395,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 416,
+          "end": 437,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        }
+      ]
+    },
+    "en-pdf": {
+      "sha256": "8786de59d59a816f5cd5974feef77ace74004e09fe15c5698788c6afe7020423",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 24,
+          "end": 39,
+          "type": "DATE",
+          "text": "4 November 2026"
+        },
+        {
+          "start": 57,
+          "end": 70,
+          "type": "PROJECT",
+          "text": "Larch Project"
+        },
+        {
+          "start": 72,
+          "end": 93,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        },
+        {
+          "start": 162,
+          "end": 178,
+          "type": "DATE",
+          "text": "20 November 2026"
+        },
+        {
+          "start": 216,
+          "end": 232,
+          "type": "DATE",
+          "text": "15 December 2026"
+        },
+        {
+          "start": 247,
+          "end": 276,
+          "type": "ADDRESS",
+          "text": "22 Wine Street, 39052 Caldaro"
+        },
+        {
+          "start": 278,
+          "end": 307,
+          "type": "EMAIL",
+          "text": "m.thaler-pichler@mail.example"
+        },
+        {
+          "start": 324,
+          "end": 357,
+          "type": "BANK-ACCOUNT",
+          "text": "IT60 X054 2811 1010 0000 0123 456"
+        },
+        {
+          "start": 368,
+          "end": 389,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        }
+      ]
+    },
+    "en-docx": {
+      "sha256": "c24feed62dfbe5428d6eaaff6292dbdc3d3d2f7aa0b214c498e1f49088391e61",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 24,
+          "end": 39,
+          "type": "DATE",
+          "text": "4 November 2026"
+        },
+        {
+          "start": 57,
+          "end": 70,
+          "type": "PROJECT",
+          "text": "Larch Project"
+        },
+        {
+          "start": 72,
+          "end": 93,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        },
+        {
+          "start": 162,
+          "end": 178,
+          "type": "DATE",
+          "text": "20 November 2026"
+        },
+        {
+          "start": 216,
+          "end": 232,
+          "type": "DATE",
+          "text": "15 December 2026"
+        },
+        {
+          "start": 247,
+          "end": 276,
+          "type": "ADDRESS",
+          "text": "22 Wine Street, 39052 Caldaro"
+        },
+        {
+          "start": 278,
+          "end": 307,
+          "type": "EMAIL",
+          "text": "m.thaler-pichler@mail.example"
+        },
+        {
+          "start": 324,
+          "end": 357,
+          "type": "BANK-ACCOUNT",
+          "text": "IT60 X054 2811 1010 0000 0123 456"
+        },
+        {
+          "start": 368,
+          "end": 390,
+          "type": "ORGANIZATION",
+          "text": "Steinhauser & Fedrizzi"
+        },
+        {
+          "start": 409,
+          "end": 430,
+          "type": "PERSON",
+          "text": "Markus Thaler-Pichler"
+        }
+      ]
+    }
+  }
+}

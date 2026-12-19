@@ -1,0 +1,77 @@
+/* PseudoDoc-Designtokens. Quelle: docs/branding.md (Stand 28.10.2026).
+   APPROVED: Markenfarben, Schriftrollen, 6–10-px-Radien.
+   PROVISIONAL: abgeleitete Text-/Linien-/Status-/Fokus- und Entitätsfarben (WCAG-geprüft, nicht final).
+   Schriften lokal (OFL-1.1, @fontsource-variable 5.3.0); nur Gewichtsachse, Latin/Latin-Ext, ohne Kursivdateien, damit
+   nach Dateiannahme keine weitere Schriftdatei nachgeladen wird (siehe runtime/prepare.ts). */
+@font-face{font-family:"Hubot Sans";font-style:normal;font-display:swap;font-weight:200 900;src:url("../../node_modules/@fontsource-variable/hubot-sans/files/hubot-sans-latin-wght-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hubot Sans";font-style:normal;font-display:swap;font-weight:200 900;src:url("../../node_modules/@fontsource-variable/hubot-sans/files/hubot-sans-latin-ext-wght-normal.woff2") format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Mona Sans";font-style:normal;font-display:swap;font-weight:200 900;src:url("../../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Mona Sans";font-style:normal;font-display:swap;font-weight:200 900;src:url("../../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wght-normal.woff2") format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  /* APPROVED */
+  --brand-ink:#161923;
+  --brand-lime:#D9F28A;
+  --surface-workspace:#F4F5F3;
+  --surface-document:#FFFFFF;
+  --font-display:"Hubot Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-ui:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius-sm:6px;
+  --radius-control:8px;
+  --radius-card:10px;
+
+  /* PROVISIONAL: Rollen aus der Grundpalette, Kontrast gegen Weiß/Soft Neutral ≥ 4,5:1 */
+  --text:var(--brand-ink);
+  --text-muted:#535968;
+  --line:#DCDFE3;
+  --line-strong:#858B97;
+  --surface-raised:#FFFFFF;
+  --surface-sunken:#E9EBE7;
+  --lime-hover:#CBEA6C;
+  --ink-raised:#1F2330;
+  --ink-line:#343A4A;
+  --ink-text-muted:#B4BAC8;
+  --focus:#2E6BE6;
+  --focus-on-ink:#9DBBFF;
+  --success-text:#1C6B43;
+  --success-bg:#E3F3EA;
+  --warning-text:#7A4E00;
+  --warning-bg:#FFF2CF;
+  --error-text:#A3271C;
+  --error-bg:#FDE9E6;
+  --redaction:#000000;
+  --shadow-card:0 1px 2px #1619230d,0 8px 28px #16192314;
+
+  /* PROVISIONAL: Entitätskategorien (Fläche aus branding.md, Kontur abgeleitet) */
+  --entity-person-bg:#C8E1FF;
+  --entity-person-strong:#1F5FBF;
+  --entity-contact-bg:#DBD0FF;
+  --entity-contact-strong:#5B3FC4;
+  --entity-finance-bg:#C7EBD8;
+  --entity-finance-strong:#1D7A50;
+  --entity-time-bg:#FBE2AA;
+  --entity-time-strong:#8F6200;
+  --entity-other-bg:#E0E5EE;
+  --entity-other-strong:#485B78;
+
+  /* PROVISIONAL: Bewegung */
+  --motion-fast:140ms;
+  --motion-base:240ms;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+}
+.entity-person{--entity-bg:var(--entity-person-bg);--entity-strong:var(--entity-person-strong)}
+.entity-contact{--entity-bg:var(--entity-contact-bg);--entity-strong:var(--entity-contact-strong)}
+.entity-finance{--entity-bg:var(--entity-finance-bg);--entity-strong:var(--entity-finance-strong)}
+.entity-time{--entity-bg:var(--entity-time-bg);--entity-strong:var(--entity-time-strong)}
+.entity-other{--entity-bg:var(--entity-other-bg);--entity-strong:var(--entity-other-strong)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Zeichen und Name bilden zusammen einen Link. Die helle Fläche hält beide SVG-Farben auch auf Midnight Ink sichtbar. */
+.brand-lockup{display:inline-flex;flex:none;align-items:center;gap:var(--brand-gap,10px);font:800 var(--brand-name-size,22px)/1 var(--font-display);letter-spacing:-.03em}
+.brand-symbol{flex:none;width:var(--brand-symbol-size,54px);aspect-ratio:1;border-radius:var(--radius-sm);background:var(--surface-workspace) url("./pseudodoc-logo.svg") center/contain no-repeat}
+
+.entity-project{--entity-bg:#eee1f2;--entity-strong:#6a4771}
+.entity-organization{--entity-bg:#d3eee8;--entity-strong:#286658}
+.entity-address{--entity-bg:#e3dafa;--entity-strong:#625083}
+.entity-date{--entity-bg:#dae9eb;--entity-strong:#345e65}
+.entity-identifier{--entity-bg:#eee3ce;--entity-strong:#765a27}

@@ -1,0 +1,4 @@
+{
+  "extends": "../pro/tsconfig.json",
+  "include": ["*.ts", "../macos/src", "../macos/worker.ts"]
+}

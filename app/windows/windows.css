@@ -1,0 +1,14 @@
+.mx-app .sidebar { padding-top: 24px; }
+.mx-app .sidebar, .mx-app .mx-bar { -webkit-app-region: no-drag; }
+.mx-app.editing .mx-bar { padding-left: 20px; }
+.mx-app :focus-visible { outline: 2px solid #5366cf; outline-offset: 2px; }
+.mx-app .sidebar :focus-visible { outline-color: #e3fa9c; }
+@media (max-height: 740px) {
+  .mx-app .sidebar { gap: 16px; padding-block: 18px; }
+  .mx-head, .mx-tools { padding-block: 7px; }
+  .mx-content { padding-block: 16px; }
+}
+@media (max-width: 1100px) {
+  .mx-app .mx-tools { gap: 5px; padding-inline: 8px; }
+  .mx-app .mx-bar, .mx-app footer { padding-inline: 16px; }
+}

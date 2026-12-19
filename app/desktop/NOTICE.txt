@@ -1,0 +1,16 @@
+PseudoDoc Desktop · 0.3.0-alpha.1 · AGPL-3.0-or-later
+Source: https://github.com/Schesch/PseudoDoc-AI/tree/v0.3.0-alpha.1
+Model: https://huggingface.co/Sesch/PseudoDoc-AI · Apache-2.0
+
+PseudoDoc AI 4.2 B · Copyright 2026 Dr. Alex Laimer
+Derived from Fastino GLiNER2.5 Multi, revision aaecfe45db1d828c963717054ccb868e8ad1f1d5.
+Regional fine-tuning, boundary head conversion and reduced precision encoder storage by PseudoDoc.
+Original tokenizer retained. See README.md for source credits and model-manifest.json for hashes.
+Checkpoint SHA-256 928e7ef9350722e4fb350a1e6177501a5b0bc0c36a994aab6002ca2a60247843
+
+gliner25-rs 580c57b2a33e1f70a72204db82ef95a44707ec3a. See NOTICE-exporter.txt.
+Model resources and hashes in THIRD-PARTY.txt.
+Attribution: AgID IPA (https://indicepa.gov.it/) and ISTAT (https://www.istat.it/),
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; derived names of public bodies and municipalities.
+Street names derived from © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright
+Public procurement material from TED, Supplement to the Official Journal of the EU, https://ted.europa.eu/

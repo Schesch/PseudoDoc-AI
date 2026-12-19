@@ -1,0 +1,12 @@
+{
+  "id": "jugaadsrl/gliner2.5-multi-v1-onnx",
+  "revision": "3de2c11f55853b7919f985a59bfc8df27b5ec991",
+  "license": "Apache-2.0",
+  "files": [
+    { "path": "fp32_25/encoder_fp32.onnx", "bytes": 1111055955, "sha256": "cba26576eef7e14eba87f3485395d5b24e5047f819c859a9d667a63915ed404f" },
+    { "path": "fp32_25/boundary_head_L256_fp32.onnx", "bytes": 704491, "sha256": "d30977bddc299a6e9895ca4b1a90bf607f07c8ab48560cc37d0d973159ba9172" },
+    { "path": "fp32_25/boundary_head_L256_fp32.onnx.data", "bytes": 7418138, "sha256": "252d6be6d4ce8e7f74c3a7848b7f24a472bf42142911ead998f8bc503bb2550c" },
+    { "path": "fp32_25/tokenizer.json", "bytes": 16035853, "sha256": "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a" },
+    { "path": "fp32_25/boundary_manifest.json", "bytes": 748, "sha256": "961fc1564942247bf1c2e7cf3b2d57e244211151b91fc0102ef66d9d0461ff20" }
+  ]
+}

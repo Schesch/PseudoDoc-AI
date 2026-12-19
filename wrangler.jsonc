@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pseudodoc",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-23",
+  "workers_dev": false,
+  "preview_urls": false,
+  "dev": { "host": "127.0.0.1" },
+  "routes": [
+    { "pattern": "pseudodoc.org", "custom_domain": true },
+    { "pattern": "www.pseudodoc.org", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./release/site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": false },
+  "send_metrics": false
+}

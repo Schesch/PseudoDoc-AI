@@ -1,0 +1,187 @@
+{
+  "archive": "release/third-party-sources/mupdf-1.28.0-source.tar.gz",
+  "files": 8009,
+  "required_paths_checked": [
+    "platform/wasm/lib/mupdf.c",
+    "platform/wasm/lib/mupdf.ts",
+    "thirdparty/freetype/src/base/ftbase.c",
+    "thirdparty/libjpeg/jcapimin.c",
+    "thirdparty/harfbuzz/src/hb-buffer.cc"
+  ],
+  "notices": [
+    {
+      "source_archive_path": "mupdf-1.28.0-source/COPYING",
+      "path": "licenses/mupdf/source-notices/COPYING",
+      "bytes": 34520,
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/docs/license.md",
+      "path": "licenses/mupdf/source-notices/docs/license.md",
+      "bytes": 1254,
+      "sha256": "1412b5e5fb96eaff8676441921586b1fe3951358815ae1780568779cd5714740"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/resources/fonts/droid/NOTICE",
+      "path": "licenses/mupdf/source-notices/resources/fonts/droid/NOTICE",
+      "bytes": 10695,
+      "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/resources/fonts/han/LICENSE.txt",
+      "path": "licenses/mupdf/source-notices/resources/fonts/han/LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/resources/fonts/noto/COPYING",
+      "path": "licenses/mupdf/source-notices/resources/fonts/noto/COPYING",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/brotli/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/brotli/LICENSE",
+      "bytes": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/cmark-gfm/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/cmark-gfm/COPYING",
+      "bytes": 7567,
+      "sha256": "c22e885f33b821bddb24cf007145e5540655b6c0f403e49e6c76a93c28e6d9a9"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/curl/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/curl/COPYING",
+      "bytes": 1088,
+      "sha256": "8c8824f50e73a021f5dde1fccbf69685939247399a33a32abab1fa448c9ddabb"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/extract/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/extract/COPYING",
+      "bytes": 34520,
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/freeglut/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/freeglut/COPYING",
+      "bytes": 1439,
+      "sha256": "b6593d5ec4c113a274abb85b10e8615895cb0ddb89f7912af5fe5aa8df38a275"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/freetype/LICENSE.TXT",
+      "path": "licenses/mupdf/source-notices/thirdparty/freetype/LICENSE.TXT",
+      "bytes": 2149,
+      "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/gumbo-parser/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/gumbo-parser/COPYING",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/harfbuzz/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/harfbuzz/COPYING",
+      "bytes": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/harfbuzz/src/ms-use/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/harfbuzz/src/ms-use/COPYING",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/jbig2dec/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/jbig2dec/COPYING",
+      "bytes": 34520,
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/jbig2dec/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/jbig2dec/LICENSE",
+      "bytes": 1170,
+      "sha256": "1bf5258afe453934484fd0cea97508b72301633a6a78b0ae8a9ee44ac78f26d9"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/lcms2/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/lcms2/LICENSE",
+      "bytes": 1075,
+      "sha256": "74fe8934cee0e63e8368d4a6b3a703b603e753a62b75b75273572e98a57ebf75"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/lcms2/plugins/threaded/COPYING.GPL3",
+      "path": "licenses/mupdf/source-notices/thirdparty/lcms2/plugins/threaded/COPYING.GPL3",
+      "bytes": 35146,
+      "sha256": "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/mujs/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/mujs/COPYING",
+      "bytes": 759,
+      "sha256": "0ca9b4fbfbcab8ac7d32475890d866efc02f4cffb6b6da5c0e9a0615cc3d82fe"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/mujs/docs/license.html",
+      "path": "licenses/mupdf/source-notices/thirdparty/mujs/docs/license.html",
+      "bytes": 1400,
+      "sha256": "533d750392fdfa8a856732a479f9b267310b4fd31732b21695fa3663444dd344"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/openjpeg/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/openjpeg/LICENSE",
+      "bytes": 2112,
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/tesseract/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/tesseract/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/zint/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/zint/LICENSE",
+      "bytes": 909,
+      "sha256": "d69af7f2442fcde1c3372cbbb43907fa1f4b3a91ef3899be69dd3a726dc255a4"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/zint/backend_qt/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/zint/backend_qt/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/zint/debian/copyright",
+      "path": "licenses/mupdf/source-notices/thirdparty/zint/debian/copyright",
+      "bytes": 1325,
+      "sha256": "edec41dba6f270124ad3ba658dc2514bb1e1a9d8c637b7d676cde361114680eb"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/zint/frontend/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/zint/frontend/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/zint/frontend_qt/COPYING",
+      "path": "licenses/mupdf/source-notices/thirdparty/zint/frontend_qt/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/zlib/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/zlib/LICENSE",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "source_archive_path": "mupdf-1.28.0-source/thirdparty/zxing-cpp/LICENSE",
+      "path": "licenses/mupdf/source-notices/thirdparty/zxing-cpp/LICENSE",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    }
+  ]
+}

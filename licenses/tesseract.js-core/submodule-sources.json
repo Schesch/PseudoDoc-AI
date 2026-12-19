@@ -1,0 +1,102 @@
+[
+  {
+    "name": "leptonica",
+    "path": "third_party/leptonica",
+    "repository": "https://github.com/DanBloomberg/leptonica",
+    "revision": "4af068b56a9674da915debea4ed7e1b9885b17e8",
+    "source_archive": "https://github.com/DanBloomberg/leptonica/archive/4af068b56a9674da915debea4ed7e1b9885b17e8.tar.gz",
+    "license_candidates": [
+      "leptonica-license.txt"
+    ],
+    "tree_url": "https://api.github.com/repos/DanBloomberg/leptonica/git/trees/4af068b56a9674da915debea4ed7e1b9885b17e8"
+  },
+  {
+    "name": "libjpeg",
+    "path": "third_party/libjpeg",
+    "repository": "https://github.com/LuaDist/libjpeg",
+    "revision": "6c0fcb8ddee365e7abc4d332662b06900612e923",
+    "source_archive": "https://github.com/LuaDist/libjpeg/archive/6c0fcb8ddee365e7abc4d332662b06900612e923.tar.gz",
+    "license_candidates": [
+      "README"
+    ],
+    "tree_url": "https://api.github.com/repos/LuaDist/libjpeg/git/trees/6c0fcb8ddee365e7abc4d332662b06900612e923"
+  },
+  {
+    "name": "giflib",
+    "path": "third_party/giflib",
+    "repository": "https://github.com/mirrorer/giflib",
+    "revision": "fa37672085ce4b3d62c51627ab3c8cf2dda8009a",
+    "source_archive": "https://github.com/mirrorer/giflib/archive/fa37672085ce4b3d62c51627ab3c8cf2dda8009a.tar.gz",
+    "license_candidates": [
+      "COPYING"
+    ],
+    "tree_url": "https://api.github.com/repos/mirrorer/giflib/git/trees/fa37672085ce4b3d62c51627ab3c8cf2dda8009a"
+  },
+  {
+    "name": "libpng",
+    "path": "third_party/libpng",
+    "repository": "https://github.com/glennrp/libpng",
+    "revision": "a37d4836519517bdce6cb9d956092321eca3e73b",
+    "source_archive": "https://github.com/glennrp/libpng/archive/a37d4836519517bdce6cb9d956092321eca3e73b.tar.gz",
+    "license_candidates": [
+      "LICENSE"
+    ],
+    "tree_url": "https://api.github.com/repos/glennrp/libpng/git/trees/a37d4836519517bdce6cb9d956092321eca3e73b"
+  },
+  {
+    "name": "libtiff",
+    "path": "third_party/libtiff",
+    "repository": "https://gitlab.com/libtiff/libtiff",
+    "revision": "b51bb157123264e26d34c09cc673d213aea61fc7",
+    "source_archive": "https://gitlab.com/libtiff/libtiff/-/archive/b51bb157123264e26d34c09cc673d213aea61fc7/libtiff-b51bb157123264e26d34c09cc673d213aea61fc7.tar.gz",
+    "license_candidates": [
+      "COPYRIGHT"
+    ],
+    "tree_status": "GitLab source"
+  },
+  {
+    "name": "libwebp",
+    "path": "third_party/libwebp",
+    "repository": "https://github.com/webmproject/libwebp",
+    "revision": "20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c",
+    "source_archive": "https://github.com/webmproject/libwebp/archive/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c.tar.gz",
+    "license_candidates": [
+      "COPYING",
+      "PATENTS"
+    ],
+    "tree_url": "https://api.github.com/repos/webmproject/libwebp/git/trees/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c"
+  },
+  {
+    "name": "zlib",
+    "path": "third_party/zlib",
+    "repository": "https://github.com/madler/zlib",
+    "revision": "21767c654d31d2dccdde4330529775c6c5fd5389",
+    "source_archive": "https://github.com/madler/zlib/archive/21767c654d31d2dccdde4330529775c6c5fd5389.tar.gz",
+    "license_candidates": [
+      "README"
+    ],
+    "tree_url": "https://api.github.com/repos/madler/zlib/git/trees/21767c654d31d2dccdde4330529775c6c5fd5389"
+  },
+  {
+    "name": "tesseract",
+    "path": "third_party/tesseract",
+    "repository": "https://github.com/Balearica/tesseract",
+    "revision": "2a9c1c49c360462733c386d2a44fcd22c4e21411",
+    "source_archive": "https://github.com/Balearica/tesseract/archive/2a9c1c49c360462733c386d2a44fcd22c4e21411.tar.gz",
+    "license_candidates": [
+      "LICENSE"
+    ],
+    "tree_url": "https://api.github.com/repos/Balearica/tesseract/git/trees/2a9c1c49c360462733c386d2a44fcd22c4e21411"
+  },
+  {
+    "name": "openlibm",
+    "path": "third_party/openlibm",
+    "repository": "https://github.com/JuliaMath/openlibm",
+    "revision": "ae2d91698508701c83cab83714d42a1146dccf85",
+    "source_archive": "https://github.com/JuliaMath/openlibm/archive/ae2d91698508701c83cab83714d42a1146dccf85.tar.gz",
+    "license_candidates": [
+      "LICENSE.md"
+    ],
+    "tree_url": "https://api.github.com/repos/JuliaMath/openlibm/git/trees/ae2d91698508701c83cab83714d42a1146dccf85"
+  }
+]

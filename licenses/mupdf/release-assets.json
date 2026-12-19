@@ -1,0 +1,36 @@
+{
+  "source": "https://api.github.com/repos/ArtifexSoftware/mupdf-downloads/releases/tags/1.28.0",
+  "retrieved_at_utc": "2026-10-23T19:48:08.172189+00:00",
+  "assets": [
+    {
+      "name": "mupdf-1.28.0-source.tar.gz",
+      "size": 68923736,
+      "digest": "sha256:21c7f064903154f1c3a7458bee81f130fc36f9b5147ea13328f9980e02d2dea2",
+      "browser_download_url": "https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.0/mupdf-1.28.0-source.tar.gz"
+    },
+    {
+      "name": "mupdf-1.28.0-source.tar.lz",
+      "size": 52347014,
+      "digest": "sha256:a83148641c09cf07eb0d45deb2d7f271b64e8ea0f3aa4b9fcee7678ac19cc908",
+      "browser_download_url": "https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.0/mupdf-1.28.0-source.tar.lz"
+    },
+    {
+      "name": "mupdf-1.28.0-windows.zip",
+      "size": 94238502,
+      "digest": "sha256:a0ee869bf38ee66b19cd30c281d04e91215f812f0cb20177cd1f69c74c33eb22",
+      "browser_download_url": "https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.0/mupdf-1.28.0-windows.zip"
+    },
+    {
+      "name": "mupdf-1.28.0a-android-mini.apk",
+      "size": 22761096,
+      "digest": "sha256:74ad3e391ffa2493e59816241c76a34ee78f3f6d7a6fe92005bc0f1d80165a0f",
+      "browser_download_url": "https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.0/mupdf-1.28.0a-android-mini.apk"
+    },
+    {
+      "name": "mupdf-1.28.0a-android-viewer.apk",
+      "size": 22781272,
+      "digest": "sha256:1d523b78ea4df3836cce9ae134d1c29bd0cf77b33136cb79d8d174bc489931b8",
+      "browser_download_url": "https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.0/mupdf-1.28.0a-android-viewer.apk"
+    }
+  ]
+}

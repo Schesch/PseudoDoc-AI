@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "key": "gliner-2.5",
+      "id": "pseudodoc/gliner2.5-multi-onnx",
+      "revision": "3de2c11f55853b7919f985a59bfc8df27b5ec991",
+      "license": "Apache-2.0",
+      "files": [
+        { "path": "encoder.onnx", "bytes": 556162489, "sha256": "48fbbd270408e5e1bd5f478724581b697bdda70dd1e3d56ed759bfedf0d3f40b" },
+        { "path": "boundary-head.onnx", "bytes": 8116620, "sha256": "0c73c9efc1a576e7539ead02845fd53f53df82edf0937fa75cdebbb2193e836b" },
+        { "path": "tokenizer.json", "bytes": 16035853, "sha256": "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a" }
+      ]
+    },
+    {
+      "key": "multilingual-bert",
+      "id": "Xenova/bert-base-multilingual-cased-ner-hrl",
+      "revision": "263e82c06569c8c2ac46238a7ae5107598934234",
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 1207,
+          "sha256": "7aa891abae067f95a40f5e2005b3de44824a083f256802934a993d301ec25076"
+        },
+        {
+          "path": "onnx/model.onnx",
+          "bytes": 709345280,
+          "sha256": "bfadba12b572b46c192cd5888c20c833fa7f7cdee9d20676227690c61e635a29"
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "bytes": 178495423,
+          "sha256": "5b65139844be260b624a2a13782b01d122e613d64ce16ed0ba4d82e0b816f1a9"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 2919362,
+          "sha256": "bf1b59b7b11c95f194f51708d918eea378e09d05f84c0e1656dc5180e8117088"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 367,
+          "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a"
+        }
+      ]
+    },
+    {
+      "key": "multilang-pii",
+      "id": "onnx-community/multilang-pii-ner-ONNX",
+      "revision": "730c579658f8258600cc8a069b2fad1615289201",
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 2351,
+          "sha256": "3503fb27021640b315b1e7636933f7df9c209746251cae4975bdef46be4e8158"
+        },
+        {
+          "path": "onnx/model.onnx",
+          "bytes": 1110243449,
+          "sha256": "2ffd60f1bb7b03dc899eb612cb78834248cbb9b42755c14de2868a72131f6509"
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "bytes": 278680637,
+          "sha256": "1d02f3829ad90d95dea5e64d35f5528f96d7b223c1e056a96075c6229a484356"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 964,
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 17082832,
+          "sha256": "8373f9cd3d27591e1924426bcc1c8799bc5a9affc4fc857982c5d66668dd1f41"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 1286,
+          "sha256": "9c8ae206d3538c14363c221d3bf5872fb06bad35b80fd1af7f8cd2cddf257b60"
+        }
+      ]
+    }
+  ]
+}

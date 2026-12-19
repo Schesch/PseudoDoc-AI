@@ -1,0 +1,14 @@
+PseudoDoc Desktop für Windows x64 · interne Alpha
+Nur synthetische Dokumente verwenden. Die Erkennung kann Stellen übersehen.
+Beim ersten Start bitte warten, bis die lokale KI geladen ist.
+
+Öffnen mit Strg+O, gemeinsames Projekt mit Strg+N, Einstellungen mit Strg + Komma.
+Datei → Stapelverarbeitung bietet alle fünf Aktionen. Schnellstart mit Strg+Umschalt+O.
+Im Explorer Rechtsklick → Weitere Optionen anzeigen → PseudoDoc. Wenn Windows den
+Explorer-Helfer sperrt, das Dateimenü und das Systemlaufwerk verwenden.
+Ausgaben liegen standardmäßig in einem neuen Ordner unter %USERPROFILE%\PseudoDoc.
+Vor dem Teilen auch die Dateinamen kontrollieren.
+
+Der Editor speichert Originalkopien und Projekte ohne zusätzliche Verschlüsselung
+in %LOCALAPPDATA%\PseudoDoc\LocalWorkspace. Einstellungen → Alle lokalen Daten
+löschen entfernt die Arbeitsstände. Die Deinstallation erhält die Benutzerdaten.

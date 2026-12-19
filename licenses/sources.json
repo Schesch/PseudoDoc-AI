@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-10-23T19:49:11.481941+00:00",
+  "scope": "Direkte Runtime-Pakete, Tesseract-Core und verwendete Modellquellen; kein vollst\u00e4ndiges Bundle-SBOM. Referenzpfade sind Build-/Lizenzinformationen, keine Runtime-Downloads.",
+  "packages": [
+    {
+      "name": "@huggingface/transformers",
+      "version": "4.2.0",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/huggingface/transformers.js",
+      "revision": "54652ba3366ccd1e3b64e689a96504309e6fb53b",
+      "source_archive": "https://github.com/huggingface/transformers.js/archive/54652ba3366ccd1e3b64e689a96504309e6fb53b.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/@huggingface/transformers/-/transformers-4.2.0.tgz",
+      "npm_integrity": "sha512-8BRCoBMH0XsWaEIamuR0LrJGAfftgHAfb2Vrffy0VKlSAE/MnUJ5/h/zTfEP3fDIft+nk7TqB8xXEyABGitBjQ==",
+      "source_archive_downloaded": false
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.26.0-dev.20260416-b7804b056c",
+      "license": "MIT",
+      "repository": "https://github.com/microsoft/onnxruntime",
+      "revision": "b7804b056c30aa35c1748f8e4e239d0e2ff25d6d",
+      "source_archive": "https://github.com/microsoft/onnxruntime/archive/b7804b056c30aa35c1748f8e4e239d0e2ff25d6d.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.26.0-dev.20260416-b7804b056c.tgz",
+      "npm_integrity": "sha512-MD6Ss4GSpQBo6zqoJzyT9LRbKYs7x/JVN23FT24EcEvlqF4VuzPOeH6X38orZPKHQDbprn7K+SBpu0/mj2CQiw==",
+      "source_archive_downloaded": false,
+      "additional_sources": "onnxruntime/deps.txt; cmake-Abh\u00e4ngigkeiten separat beziehen, GitHub-Archiv allein enth\u00e4lt sie nicht."
+    },
+    {
+      "name": "pdfjs-dist",
+      "version": "6.2.108",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/mozilla/pdf.js",
+      "revision": "0365cbde028bd92e58f2dab1bb70cd30ac7acfd7",
+      "source_archive": "https://github.com/mozilla/pdf.js/archive/0365cbde028bd92e58f2dab1bb70cd30ac7acfd7.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.2.108.tgz",
+      "npm_integrity": "sha512-YxFb+SQcodN2rnX9Tn3dHYlqfb7NjlzzfONPpJd+AKoKtUjEdevTfbC07d5TcczzOK6261auRkP/M8OBHs9vFQ==",
+      "source_archive_downloaded": false
+    },
+    {
+      "name": "react",
+      "version": "19.2.7",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "revision": "6117d7cca4906492c51fe6a03381e35adfd86e7d",
+      "source_archive": "https://github.com/facebook/react/archive/6117d7cca4906492c51fe6a03381e35adfd86e7d.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/react/-/react-19.2.7.tgz",
+      "npm_integrity": "sha512-HNe9WslTbXmFK8o8cmwgAeJFSBvt1bPdHCVKtaaV+WlAN36mpT4hcRpwbf3fY56ar2oIXzsBpOAiIRHAdY0OlQ==",
+      "source_archive_downloaded": false
+    },
+    {
+      "name": "react-dom",
+      "version": "19.2.7",
+      "license": "MIT",
+      "repository": "https://github.com/facebook/react",
+      "revision": "6117d7cca4906492c51fe6a03381e35adfd86e7d",
+      "source_archive": "https://github.com/facebook/react/archive/6117d7cca4906492c51fe6a03381e35adfd86e7d.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz",
+      "npm_integrity": "sha512-t0BRVXvbiE/o20Hfw669rLbMCDWtYZLvmJigy2f0MxsXF+71pxhR3xOkspmsO8h3ZlNzyibAmtCa3l4lYKk6gQ==",
+      "source_archive_downloaded": false
+    },
+    {
+      "name": "mupdf",
+      "version": "1.28.0",
+      "license": "AGPL-3.0-or-later",
+      "repository": "https://github.com/ArtifexSoftware/mupdf",
+      "revision": "205b8cf43551279d1215e88fe2845c5d595bade9",
+      "source_archive": "https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.0/mupdf-1.28.0-source.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/mupdf/-/mupdf-1.28.0.tgz",
+      "npm_integrity": "sha512-ACUnbpECaQ5JLq04pwd89lS+0IGMest5qL5tb08g9TAR7bDtfqflHEkb2Xm3o4rvC/szguLiV+WEbW9kstj8Sg==",
+      "source_archive_downloaded": true,
+      "source_archive_bytes": 68923736,
+      "source_archive_sha256_upstream": "21c7f064903154f1c3a7458bee81f130fc36f9b5147ea13328f9980e02d2dea2",
+      "npm_git_head": "3ca91bae5abf5bbafaf72d715f4e95142b6666e7",
+      "note": "Offizieller Source-Tarball erforderlich: enth\u00e4lt Drittquellen. npm gitHead ist im \u00f6ffentlichen GitHub-Mirror nicht aufl\u00f6sbar; Tag-Zuordnung ist kein bitidentischer Rebuildnachweis.",
+      "verified_source_archive_path": "release/third-party-sources/mupdf-1.28.0-source.tar.gz",
+      "source_archive_sha256_verified": "21c7f064903154f1c3a7458bee81f130fc36f9b5147ea13328f9980e02d2dea2",
+      "source_archive_verified_at_utc": "2026-10-23T19:55:30.333551+00:00"
+    },
+    {
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/naptha/tesseract.js",
+      "revision": "42eae669e4b3a66429d8516f078912cc747a89df",
+      "source_archive": "https://github.com/naptha/tesseract.js/archive/42eae669e4b3a66429d8516f078912cc747a89df.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+      "npm_integrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA==",
+      "source_archive_downloaded": false
+    },
+    {
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/naptha/tesseract.js-core",
+      "revision": "acffef2b66eb44a31df297e11d905f4b39001068",
+      "source_archive": "https://github.com/naptha/tesseract.js-core/archive/acffef2b66eb44a31df297e11d905f4b39001068.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz",
+      "npm_integrity": "sha512-WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw==",
+      "source_archive_downloaded": false,
+      "additional_sources": "tesseract.js-core/submodule-sources.json; alle angegebenen Submodule separat beziehen."
+    },
+    {
+      "name": "jszip",
+      "version": "3.10.1",
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "repository": "https://github.com/Stuk/jszip",
+      "revision": "0f2f1e4d0509514417db83fe5b86bde90e0ffe8d",
+      "source_archive": "https://github.com/Stuk/jszip/archive/0f2f1e4d0509514417db83fe5b86bde90e0ffe8d.tar.gz",
+      "npm_tarball": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz",
+      "npm_integrity": "sha512-xXDvecyTpGLrqFrvkrUSoxxfJI5AH7U8zxxtVclpsUtMCq4JQ290LY8AW5c7Ggnr/Y/oK+bQMbqK2qmtk3pN4g==",
+      "source_archive_downloaded": false,
+      "selected_license": "MIT"
+    }
+  ],
+  "models": [
+    {
+      "name": "fastino/gliner2.5-multi-v1",
+      "revision": "aaecfe45db1d828c963717054ccb868e8ad1f1d5",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/fastino/gliner2.5-multi-v1/tree/aaecfe45db1d828c963717054ccb868e8ad1f1d5"
+    },
+    {
+      "name": "jugaadsrl/gliner2.5-multi-v1-onnx",
+      "revision": "3de2c11f55853b7919f985a59bfc8df27b5ec991",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/jugaadsrl/gliner2.5-multi-v1-onnx/tree/3de2c11f55853b7919f985a59bfc8df27b5ec991",
+      "source_manifest": {
+        "id": "jugaadsrl/gliner2.5-multi-v1-onnx",
+        "revision": "3de2c11f55853b7919f985a59bfc8df27b5ec991",
+        "license": "Apache-2.0",
+        "files": [
+          {
+            "path": "fp32_25/encoder_fp32.onnx",
+            "bytes": 1111055955,
+            "sha256": "cba26576eef7e14eba87f3485395d5b24e5047f819c859a9d667a63915ed404f"
+          },
+          {
+            "path": "fp32_25/boundary_head_L256_fp32.onnx",
+            "bytes": 704491,
+            "sha256": "d30977bddc299a6e9895ca4b1a90bf607f07c8ab48560cc37d0d973159ba9172"
+          },
+          {
+            "path": "fp32_25/boundary_head_L256_fp32.onnx.data",
+            "bytes": 7418138,
+            "sha256": "252d6be6d4ce8e7f74c3a7848b7f24a472bf42142911ead998f8bc503bb2550c"
+          },
+          {
+            "path": "fp32_25/tokenizer.json",
+            "bytes": 16035853,
+            "sha256": "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a"
+          },
+          {
+            "path": "fp32_25/boundary_manifest.json",
+            "bytes": 748,
+            "sha256": "961fc1564942247bf1c2e7cf3b2d57e244211151b91fc0102ef66d9d0461ff20"
+          }
+        ]
+      }
+    },
+    {
+      "repository": "tesseract-ocr/tessdata_fast",
+      "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "language": "deu",
+          "bytes": 1525436,
+          "sha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d"
+        },
+        {
+          "language": "ita",
+          "bytes": 2701314,
+          "sha256": "b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827"
+        },
+        {
+          "language": "eng",
+          "bytes": 4113088,
+          "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        }
+      ],
+      "source": "https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd"
+    }
+  ]
+}

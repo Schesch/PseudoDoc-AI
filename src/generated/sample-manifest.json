@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "appVersion": "0.2.0-rc.1",
+  "modelVersion": "3de2c11f55853b7919f985a59bfc8df27b5ec991",
+  "entries": [
+    {
+      "locale": "de",
+      "format": "pdf",
+      "file": "kanzlei-brief-de.pdf",
+      "sourceSha256": "89eff120fa3c0f4f5e2669250ab37dd0d86bcd86a13fc03798ac060a72423c3f",
+      "sourceBytes": 93921,
+      "analysis": "kanzlei-brief-de.pdf.json",
+      "analysisSha256": "aebbbd3aea28a93d6db77dd458cf383aa9576130656fdd8ac16580c998ec4958",
+      "analysisBytes": 134050
+    },
+    {
+      "locale": "de",
+      "format": "docx",
+      "file": "kanzlei-brief-de.docx",
+      "sourceSha256": "89c354dfa16e1b22a746ccb1f868d3b6cc4cd8400498380d3272feaa5a132415",
+      "sourceBytes": 31644,
+      "analysis": "kanzlei-brief-de.docx.json",
+      "analysisSha256": "b6927dd3b9e507bb4335e7554a125dc0cb147b822b13682dc2a4e57797a08e33",
+      "analysisBytes": 33814
+    },
+    {
+      "locale": "it",
+      "format": "pdf",
+      "file": "kanzlei-brief-it.pdf",
+      "sourceSha256": "c5999290d1ac8f74c92fcec5fac5dd1a293007391d90164068bdd4166d06cdd1",
+      "sourceBytes": 90895,
+      "analysis": "kanzlei-brief-it.pdf.json",
+      "analysisSha256": "0d96644042c964ad6972c138e5b35c5b17454262e9b5d10102171f73c5ebc186",
+      "analysisBytes": 144926
+    },
+    {
+      "locale": "it",
+      "format": "docx",
+      "file": "kanzlei-brief-it.docx",
+      "sourceSha256": "e5029abc979feced755fb28662197a989d8971aa65d9c770e092616dd93478f1",
+      "sourceBytes": 31560,
+      "analysis": "kanzlei-brief-it.docx.json",
+      "analysisSha256": "f31453c61d628e8fc2a9ade21e2ca11beb089a9437d08004fd8d3187296bf217",
+      "analysisBytes": 31177
+    },
+    {
+      "locale": "en",
+      "format": "pdf",
+      "file": "kanzlei-brief-en.pdf",
+      "sourceSha256": "6d470a57616ff9d799c5c2525f7788986443f349e619c7d13f12888adc9bfec0",
+      "sourceBytes": 209514,
+      "analysis": "kanzlei-brief-en.pdf.json",
+      "analysisSha256": "0d9e7dbf01d0b21a59f649d9b1daf234ddbe1f0fb0db76e9cb42cfa172ecae71",
+      "analysisBytes": 140219
+    },
+    {
+      "locale": "en",
+      "format": "docx",
+      "file": "kanzlei-brief-en.docx",
+      "sourceSha256": "c46f48d9f3842eb1bf88576574a151dd05f448bcf65c92270e7d8d400e330623",
+      "sourceBytes": 32435,
+      "analysis": "kanzlei-brief-en.docx.json",
+      "analysisSha256": "134e706a8817798e337104168408d1a673ff95d32c1f90d94d7ffbe6958d1759",
+      "analysisBytes": 33096
+    }
+  ]
+}

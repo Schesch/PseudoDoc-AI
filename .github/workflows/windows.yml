@@ -1,0 +1,48 @@
+name: Windows desktop checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.22.3'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: npm.cmd install --global pnpm@10.30.3
+      - run: pnpm.cmd install --frozen-lockfile
+      - run: npm.cmd install --prefix app/windows/.work --no-audit --no-fund --ignore-scripts --save-exact resedit@3.1.1 @resvg/resvg-js@2.6.2 @electron/asar@4.3.4 @electron/fuses@2.1.3
+      - run: pnpm.cmd exec tsc --noEmit -p app/windows/tsconfig.json
+      - run: pnpm.cmd exec tsc --noEmit -p app/macos/tsconfig.json
+      - run: node app/desktop/fetch-model.mjs
+      - run: pnpm.cmd exec tsx app/windows/roster-test.ts
+      - name: Build unsigned Store input
+        run: python -B app/windows/package.py --msix
+      - name: Verify package and native Explorer commands
+        run: |
+          $packages = @(Get-ChildItem app/windows/out/store -Recurse -Filter *.msix)
+          if ($packages.Count -ne 1) { throw 'Expected one package' }
+          python -B app/windows/msix-test.py $packages[0].FullName --shell
+      - run: node app/windows/store/settings-test.mjs
+      - name: Stage the development app for synthetic document tests
+        run: python -B app/windows/package.py --stage
+      - run: choco install poppler -y --no-progress
+      - name: Read back redacted exports and test local settings
+        env:
+          PSEUDODOC_TEST_STAGE: '1'
+        run: |
+          foreach ($check in 'smoke','settings','projects','integrity','isolation') {
+            node app/windows/check.mjs $check
+            if ($LASTEXITCODE) { throw "Failed $check" }
+          }
