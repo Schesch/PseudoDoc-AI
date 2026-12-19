@@ -55,8 +55,8 @@ for (const lang of ['de', 'it', 'en'] as const) {
     );
     await expect(page.locator('.features, a[href$="/ai/"],#ai small')).toHaveCount(0);
     if (brand.sourceUrl && brand.modelUrl) {
-      await expect(page.locator('#open').getByText('GitHub')).toHaveAttribute('href', brand.sourceUrl);
-      await expect(page.locator('#open').getByText('Hugging Face')).toHaveAttribute('href', brand.modelUrl);
+      await expect(page.locator('#open').getByRole('link', {name:'GitHub', exact:true})).toHaveAttribute('href', brand.sourceUrl);
+      await expect(page.locator('#open').getByRole('link', {name:'Hugging Face', exact:true})).toHaveAttribute('href', brand.modelUrl);
     }
     const c = copy[lang];
     await expect(page.locator('h1')).toHaveText(c.hero.join(' '));
@@ -81,6 +81,10 @@ for (const lang of ['de', 'it', 'en'] as const) {
       await page.locator('.hero .downloads').getByText(os).click();
       await expect(page.locator('.switch [aria-pressed=true]')).toHaveText(os);
       await expect(page.locator('main button:disabled')).toContainText(os);
+      await expect(page.locator('.web-install a.browser-action')).toHaveAttribute('href','/app/?lang=' + lang);
+      if (brand.sourceUrl) await expect(page.locator('.desktop-install .fine a')).toHaveAttribute(
+        'href', brand.sourceUrl + '/releases/tag/v0.3.0-alpha.1',
+      );
       await page.goBack();
     }
     // Ein schmales Desktopfenster erlaubt weiterhin die Auswahl des Installationspakets.
@@ -148,7 +152,7 @@ test.describe('Mobil', () => {
     );
     await page.goto(origin + '/de/download/?os=windows');
     await expect(page.locator('main .desktop-title')).toBeVisible();
-    await expect(page.locator('main .browser-action')).toBeVisible();
+    await expect(page.locator('main .mobile-install .browser-action')).toBeVisible();
     await expect(page.locator('main .switch')).toBeHidden();
   });
   test('Sprachwahl und Menü auf kleinen Geräten', async ({ page }) => {
@@ -198,4 +202,29 @@ test('Marketing Startseite vor JavaScript formatiert, Logo ohne erneuten Seitena
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   }
   expect(reloads).toBe(0);
+});
+
+test('Installierbare Web-App bleibt auf den Editor begrenzt', async ({page, browserName, request}) => {
+  await page.goto(origin + '/app/');
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+  expect(href).toBe('/app/manifest.webmanifest');
+  const response = await request.get(origin + href);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toMatch(/^application\/(manifest\+)?json/);
+  const manifest = await response.json();
+  expect(manifest).toMatchObject({name:'PseudoDoc Web', id:'/app/', scope:'/app/', start_url:'/app/', display:'standalone'});
+  for (const icon of manifest.icons) {
+    expect(icon.src).toMatch(/^\/brand\/icon-(192|512)\.png$/);
+    const file = await request.get(origin + icon.src);
+    expect(file.ok()).toBe(true);
+    const bytes = await file.body();
+    expect(bytes.readUInt32BE(16) + 'x' + bytes.readUInt32BE(20)).toBe(icon.sizes);
+  }
+  if (browserName === 'chromium') {
+    const cdp = await page.context().newCDPSession(page);
+    const { errors } = await cdp.send('Page.getAppManifest');
+    expect(errors).toEqual([]);
+    const eligibility = await cdp.send('Page.getInstallabilityErrors');
+    expect(eligibility.installabilityErrors).toEqual([]);
+  }
 });

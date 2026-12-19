@@ -58,8 +58,16 @@ function DownloadPage({ lang }: { lang: Locale }) {
                 {win ? 'Windows' : 'macOS'} ({p.disabled})
               </button>
             </div>
-            <p className="fine">{p.release}</p>
-            {links(false)}
+            {brand.sourceUrl && (
+              <p className="fine">
+                <a href={brand.sourceUrl + '/releases/tag/v0.3.0-alpha.1'}>{p.release} · GitHub</a>
+              </p>
+            )}
+            <section className="web-install">
+              <h2>{p.install}</h2>
+              <p>{p.installHelp}</p>
+              {links(true)}
+            </section>
           </div>
         )}
       </div>

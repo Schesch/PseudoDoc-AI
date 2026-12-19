@@ -68,7 +68,7 @@
 
 /* Zeichen und Name bilden zusammen einen Link. Die helle Fläche hält beide SVG-Farben auch auf Midnight Ink sichtbar. */
 .brand-lockup{display:inline-flex;flex:none;align-items:center;gap:var(--brand-gap,10px);font:800 var(--brand-name-size,22px)/1 var(--font-display);letter-spacing:-.03em}
-.brand-symbol{flex:none;width:var(--brand-symbol-size,54px);aspect-ratio:1;border-radius:var(--radius-sm);background:var(--surface-workspace) url("./pseudodoc-logo.svg") center/contain no-repeat}
+.brand-symbol{flex:none;width:var(--brand-symbol-size,54px);aspect-ratio:1;border-radius:var(--radius-sm);background:var(--surface-workspace) url("./pseudodoc-logo.svg?inline") center/contain no-repeat}
 
 .entity-project{--entity-bg:#eee1f2;--entity-strong:#6a4771}
 .entity-organization{--entity-bg:#d3eee8;--entity-strong:#286658}

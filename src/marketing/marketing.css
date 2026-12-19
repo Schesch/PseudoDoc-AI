@@ -216,6 +216,9 @@ footer .wrap>p{grid-column:1/-1;border-top:1px solid var(--ink-line);padding-top
 .prose p{font-size:18px;margin:18px 0}
 .prose .button,.download .button{margin-top:20px}
 .download figure{margin:0;text-align:center}
+.web-install{border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
+.web-install h2{font-size:clamp(23px,2.2vw,29px);line-height:1.15}
+.web-install p{margin-top:10px;font-size:16px;line-height:1.55}
 .download img{width:100%;box-shadow:0 12px 54px #16192320;border-radius:9px;cursor:zoom-in}
 .download .switch{margin-bottom:16px}
 /* Installationshinweis für Smartphones und Tablets */

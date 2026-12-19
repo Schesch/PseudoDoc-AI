@@ -6,9 +6,9 @@ const de = {
   mainNav: 'Hauptnavigation',
   language: 'Sprache',
   close: 'Schließen',
-  desktopOnly: 'Installation nur am Computer',
+  desktopOnly: 'PseudoDoc im Browser',
   mobileInfo:
-    'PseudoDoc lässt sich nur auf einem Mac oder Windows-PC installieren. Auf dem Smartphone oder Tablet können Sie den Editor direkt im Browser ausprobieren.',
+    'Die Desktop-Apps für Mac und Windows sind in Vorbereitung. Auf dem Smartphone oder Tablet können Sie den Editor direkt im Browser ausprobieren.',
   mobileHint:
     'Tippen Sie in der Prüfansicht auf eine Markierung, um die Angabe sichtbar zu lassen. Wechseln Sie dann zur Ergebnisvorschau.',
   nav: ['Funktionen', 'PseudoDoc AI', 'Datenschutz', 'Open Source', 'Über mich', 'FAQ'],
@@ -75,7 +75,7 @@ const de = {
   details: 'Mehr zum Datenschutz',
   sourceTitle: 'Ein Blick in den Code',
   sourceBody:
-    'Der Quellcode für den Browser und die Desktop-Vorabversionen steht unter der AGPL. Das regionale Modell für den Desktop hat eine eigene Lizenz.',
+    'Der Code für den Browser und beide Desktop-Vorabversionen steht auf GitHub unter AGPL-3.0-or-later. Auf Hugging Face finden Sie die regionalen Modellgewichte unter Apache-2.0 und ein Beispiel für die lokale Nutzung.',
   licenses: 'Open Source und Lizenzen',
   docs: 'Dokumentation',
   provider: 'Impressum',
@@ -131,9 +131,9 @@ const it: typeof de = {
   mainNav: 'Navigazione principale',
   language: 'Lingua',
   close: 'Chiudi',
-  desktopOnly: 'Installazione solo su computer',
+  desktopOnly: 'PseudoDoc nel browser',
   mobileInfo:
-    'Puoi installare PseudoDoc solo su un Mac o un PC Windows. Sullo smartphone o sul tablet puoi provare l’editor direttamente nel browser.',
+    'Le app desktop per Mac e Windows sono in preparazione. Su smartphone o tablet puoi provare l’editor direttamente nel browser.',
   mobileHint:
     'Nella vista di controllo tocca un dato evidenziato per lasciarlo visibile. Poi passa all’anteprima del risultato.',
   nav: ['Funzioni', 'PseudoDoc AI', 'Privacy', 'Open source', 'Chi sono', 'FAQ'],
@@ -192,7 +192,7 @@ const it: typeof de = {
   details: 'Informazioni sulla privacy',
   sourceTitle: 'Dentro il codice',
   sourceBody:
-    'Il codice dell’editor web e delle versioni desktop preliminari è disponibile con licenza AGPL. Il modello regionale per desktop ha una licenza separata.',
+    'Il codice dell’editor web e delle due anteprime desktop è su GitHub con licenza AGPL-3.0-or-later. Su Hugging Face trovi i pesi del modello regionale con licenza Apache-2.0 e un esempio per l’uso in locale.',
   licenses: 'Open source e licenze',
   docs: 'Documentazione',
   provider: 'Note legali',
@@ -248,9 +248,9 @@ const en: typeof de = {
   mainNav: 'Main navigation',
   language: 'Language',
   close: 'Close',
-  desktopOnly: 'Desktop installation only',
+  desktopOnly: 'PseudoDoc in your browser',
   mobileInfo:
-    'You can install PseudoDoc on a Mac or Windows PC. On your phone or tablet, try the editor directly in your browser.',
+    'The Mac and Windows apps are in development. On your phone or tablet, try the editor directly in your browser.',
   mobileHint:
     'Tap a highlight in the review copy to leave that detail visible. Then switch to the result preview.',
   nav: ['Features', 'PseudoDoc AI', 'Privacy', 'Open source', 'About me', 'FAQ'],
@@ -308,7 +308,7 @@ const en: typeof de = {
   details: 'More about privacy',
   sourceTitle: 'Inside the code',
   sourceBody:
-    'The web editor and desktop previews are available as source code under the AGPL. The regional desktop model has a separate license.',
+    'The web editor and both desktop previews are on GitHub under AGPL-3.0-or-later. Hugging Face hosts the regional model weights under Apache-2.0 and an example you can run locally.',
   licenses: 'Open source and licences',
   docs: 'Documentation',
   provider: 'Legal notice',

@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 const root=new URL('../dist/',import.meta.url);
 async function walk(url,prefix=''){let out=[];for(const e of await readdir(url,{withFileTypes:true})){const p=prefix+e.name;if(e.isDirectory())out.push(...await walk(new URL(e.name+'/',url),p+'/'));else out.push('/'+p);}return out;}
 const files=await walk(root);
-const shell=files.filter(p=>p.startsWith('/samples/')||p==='/app/index.html'||p==='/favicon.ico'||p==='/app/ocr-worker.js'||p.startsWith('/app/assets/')||p.startsWith('/ocr/')&&p.endsWith('.js')||p.startsWith('/brand/')&&p.endsWith('.svg'));
+const shell=files.filter(p=>p.startsWith('/samples/')||p==='/app/index.html'||p==='/app/manifest.webmanifest'||p==='/brand/icon-192.png'||p==='/brand/icon-512.png'||p==='/favicon.ico'||p==='/app/ocr-worker.js'||p.startsWith('/app/assets/')||p.startsWith('/ocr/')&&p.endsWith('.js')||p.startsWith('/brand/')&&p.endsWith('.svg'));
 const model=JSON.parse(await readFile(new URL('./browser-models.json',import.meta.url),'utf8')).models.find(m=>m.key==='gliner-2.5');
 const allowed=[...model.files.map(f=>`/models/${model.id}/${f.path}`),...files.filter(p=>p.startsWith('/ocr/lang/')||p.endsWith('.wasm'))];
 const resources=[...new Set([...shell,...allowed])];

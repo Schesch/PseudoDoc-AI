@@ -106,6 +106,7 @@ export default {
     for (const [k,v] of headers) result.headers.set(k,v);
     result.headers.set('Cache-Control', url.pathname.startsWith('/app/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache');
     if (url.pathname === '/licenses/LICENSE') result.headers.set('Content-Type', 'text/plain; charset=utf-8');
+    if (url.pathname === '/app/manifest.webmanifest') result.headers.set('Content-Type', 'application/manifest+json');
     return result;
   }
 } satisfies ExportedHandler<Env>;

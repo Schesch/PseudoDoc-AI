@@ -11,8 +11,8 @@ export const brand = {
   providerUrl: 'https://alexlaimer.com',
   provider: 'Alex Laimer',
   personalMedia: false,
-  sourceUrl: null as string | null,
-  modelUrl: null as string | null,
+  sourceUrl: 'https://github.com/Schesch/PseudoDoc-AI' as string | null,
+  modelUrl: 'https://huggingface.co/Sesch/PseudoDoc-AI' as string | null,
   /** Nur für statische HTML-Metadaten; die maßgeblichen Tokens stehen in src/brand/tokens.css. */
   colors: {
     ink: '#161923',

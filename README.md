@@ -20,6 +20,8 @@ Find sensitive text in PDF and Word files, adjust the suggested selections and e
 
 [Download status](https://pseudodoc.org/en/download/) · [Source and license archive](https://pseudodoc.org/source.zip)
 
+Where Chrome or Edge offers an install icon in the editor address bar, you can install **PseudoDoc Web**. It uses the browser edition’s base model and in-memory sessions. Prepare the local tools online before working offline. Clearing browser data removes the cached tools.
+
 ## What happens to your files
 
 - The browser caches tools, fonts, OCR data and the base recognition model. It keeps document content in memory. PDF is limited to 100 MB and 100 pages. Supported DOCX files are limited to 10 MB. Scanned pages can require OCR and image output.

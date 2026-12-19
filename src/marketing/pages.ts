@@ -6,8 +6,9 @@ export const pages = {
     mac: 'Für Macs mit Apple Silicon. Signatur und Notarisierung des Installationspakets stehen noch aus.',
     win: 'Für Windows 11 x64. Die Veröffentlichung im Microsoft Store steht noch aus.',
     caption: 'Mac-Editor mit einem fiktiven Angebot',
-    release:
-      'Versionsnummer, Paketgröße, Systemanforderungen und Installationsanleitung folgen mit der jeweiligen Freigabe.',
+    release: 'Quellcode der Vorschau',
+    install: 'Web-App installieren',
+    installHelp: 'Öffnen Sie den Editor in Chrome oder Edge. Wählen Sie in der Adressleiste das Installationssymbol, falls verfügbar. PseudoDoc Web nutzt das Basismodell und speichert keine Projekte. Für eigene Dateien zuerst die lokalen Werkzeuge laden.',
     guide: [
       [
         'Im Browser starten',
@@ -51,7 +52,9 @@ export const pages = {
     mac: 'Per Mac con chip Apple. Firma e autenticazione del pacchetto di installazione sono ancora in preparazione.',
     win: 'Per Windows 11 x64. La pubblicazione nel Microsoft Store è ancora in preparazione.',
     caption: 'Editor per Mac con un preventivo fittizio',
-    release: 'Versione, dimensioni, requisiti e istruzioni di installazione saranno indicati al rilascio.',
+    release: 'Codice sorgente dell’anteprima',
+    install: 'Installare l’app web',
+    installHelp: 'Apri l’editor in Chrome o Edge. Se disponibile, seleziona l’icona di installazione nella barra degli indirizzi. PseudoDoc Web usa il modello di base e non salva progetti. Per i tuoi documenti scarica prima gli strumenti locali.',
     guide: [
       [
         'Avvio nel browser',
@@ -95,8 +98,9 @@ export const pages = {
     mac: 'For Macs with Apple silicon. The installer still requires signing and notarization.',
     win: 'For Windows 11 x64. The app has not yet been released in the Microsoft Store.',
     caption: 'Mac editor showing a fictional quotation',
-    release:
-      'Version, package size, system requirements and installation instructions will follow with each release.',
+    release: 'Preview source code',
+    install: 'Install the web app',
+    installHelp: 'Open the editor in Chrome or Edge. Select the install icon in the address bar if available. PseudoDoc Web uses the base model and does not save projects. Download the local tools before opening your own files.',
     guide: [
       [
         'Start in the browser',
