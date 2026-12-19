@@ -22,7 +22,9 @@ pnpm build
 
 For tests, generate synthetic inputs with `node scripts/generate-fixtures.mjs`, run `pnpm typecheck`, `pnpm typecheck:worker` and `pnpm test`. For the site tests, install the pinned browsers with `pnpm exec playwright install chromium webkit`, keep the preview process running, and run `pnpm exec playwright test tests/landing.spec.ts`. PDF readback uses Poppler. Production hosting uses a read-only Cloudflare Worker with same-origin static assets. For local packaging use the exact source archive and manifest from the matching release in `release/`, then `pnpm hosting:package` and `pnpm exec wrangler dev --local --port 4178`.
 
-For a fresh browser session, keep the preview process running and execute `node scripts/inspect-editor.mjs` after generating the fixtures. This test needs Poppler and Playwright Chromium. It uses synthetic files only, checks both exports and repeats PDF processing after an offline restart. A separate [Windows Edge check](../.github/workflows/editor.yml) tests the deployed editor when started manually. Browser installability checks do not install an application.
+For a fresh browser session, keep the preview process running and execute `node scripts/inspect-editor.mjs` after generating the fixtures. This test needs Poppler and Playwright Chromium. It uses synthetic files only and checks both export formats online and offline.
+
+The manual [Windows web checks](../.github/workflows/editor.yml) exercise the deployed editor in Edge and the installed web app in Chrome for Testing. To repeat the installation test on a test machine, run `node scripts/inspect-editor.mjs --install`. This installs the web app in a temporary profile, sets standalone mode, closes and reopens the app offline, then uninstalls it. Native desktop packages require separate checks.
 
 ## Desktop
 

@@ -1,11 +1,11 @@
-name: Live editor in Windows Edge
+name: Live editor in Edge and installed web app on Windows
 on: workflow_dispatch
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: windows-2025
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -23,3 +23,8 @@ jobs:
         env:
           TEST_ORIGIN: https://pseudodoc.org
         run: node scripts/inspect-editor.mjs --edge
+      - run: pnpm.cmd exec playwright install --no-shell chromium
+      - name: Install, relaunch offline, verify both formats and uninstall in Chrome for Testing
+        env:
+          TEST_ORIGIN: https://pseudodoc.org
+        run: node scripts/inspect-editor.mjs --install
