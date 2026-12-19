@@ -1,5 +1,11 @@
 name: macOS desktop checks
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      released_app:
+        description: Test the signed Mac ZIP linked by the download page
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -23,11 +29,26 @@ jobs:
       - run: npm install --global pnpm@10.30.3
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit -p app/macos/tsconfig.json
-      - run: node app/desktop/fetch-model.mjs
       - name: Build and verify local development app
+        if: ${{ !inputs.released_app }}
         run: |
+          node app/desktop/fetch-model.mjs
           python3 -B app/macos/package.py
           codesign --verify --deep --strict app/macos/out.nosync/PseudoDoc.app
+      - name: Download the published ZIP and verify the checksum, Apple ticket and Gatekeeper
+        if: ${{ inputs.released_app }}
+        run: |
+          read -r tag checksum < <(node --input-type=module -e 'import {desktopRelease as d} from "./src/brand/config.ts"; console.log(d.tag, d.macSha256)')
+          [[ "$tag" =~ ^v[0-9][a-zA-Z0-9.-]+$ && "$checksum" =~ ^[a-f0-9]{64}$ ]]
+          zip="$RUNNER_TEMP/PseudoDoc-macOS-arm64.zip"
+          curl -fsSL --retry 3 --proto '=https' "https://github.com/Schesch/PseudoDoc-AI/releases/download/$tag/PseudoDoc-macOS-arm64.zip" -o "$zip"
+          echo "$checksum  $zip" | shasum -a 256 -c -
+          mkdir -p app/macos/.work app/macos/out.nosync
+          ditto -x -k "$zip" app/macos/out.nosync
+          app=app/macos/out.nosync/PseudoDoc.app
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute --verbose=4 "$app"
       - run: command -v pdftotext && command -v pdftoppm || brew install poppler
       - run: pnpm exec playwright install --only-shell chromium
       - run: |
