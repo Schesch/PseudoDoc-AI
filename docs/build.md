@@ -32,7 +32,7 @@ Check the platform entry points with `pnpm exec tsc --noEmit -p app/macos/tsconf
 
 Run `node app/desktop/fetch-model.mjs` to verify or download the pinned encoder, head and tokenizer. The custom model uses a separate encoder and L256 head. See `src/detect/gliner.ts` for the label order, word segmentation, windowing and decoding. The released ONNX graphs are the deployment artifacts. They were exported from an adapted checkpoint with gliner25-rs revision 580c57b2a33e1f70a72204db82ef95a44707ec3a and FP16 encoder storage. They are not a training checkpoint.
 
-- macOS arm64 requires Command Line Tools, Python 3.11+ and Poppler. Run `python3 -B app/macos/package.py` from a fresh checkout. The local ad-hoc development app is in `app/macos/out.nosync/`. Run `node app/macos/smoke.mjs` with synthetic files. Signing in an unsynced build directory avoids Finder metadata changes.
+- macOS 13 or later on Apple silicon requires Command Line Tools, Python 3.11+ and Poppler. Run `python3 -B app/macos/package.py` from a fresh checkout. The local ad-hoc development app is in `app/macos/out.nosync/`. Run `node app/macos/smoke.mjs` with synthetic files. Signing in an unsynced build directory avoids Finder metadata changes.
 - Windows 11 x64 requires Python 3.11+, .NET Framework, MSVC x64 and the Windows SDK with MakeAppx and SignTool. Run the following in PowerShell. These commands create an unsigned local Store input. They do not submit or install anything.
 
 ```powershell
@@ -46,3 +46,17 @@ Use your own package identity and signing credentials for any redistribution. Ne
 Maintainers can run [Windows desktop checks](../.github/workflows/windows.yml) manually on a disposable Windows runner. The workflow tests an unsigned MSIX, native commands and a staged app with synthetic documents. It exercises batch jobs, menus, screen sizes and independent PDF and Word readback. The tests use the system clipboard. Binaries and screenshots stay on the disposable runner. A Store installation requires separate testing.
 
 The manual [macOS desktop checks](../.github/workflows/macos.yml) build a local arm64 app on a disposable Mac and test synthetic documents, layout, menu settings, projects and AppKit services. They use a temporary machine because service registration and clipboard tests affect its desktop session. The package is ad hoc signed for development and stays on that machine.
+
+## Signing a macOS build
+
+To build with your own Developer ID Application certificate, first prepare the dependencies, model and Electron runtime as described above. Use a fresh checkout. Your signing key must be available in the local keychain. Use a new output directory outside synced folders.
+
+```sh
+security find-identity -v -p codesigning
+python3 -B app/macos/sign.py "$SIGNING_IDENTITY_HASH" "$OUTPUT"
+export PSEUDODOC_TEST_APP="$OUTPUT/PseudoDoc.app"
+codesign --verify --deep --strict "$PSEUDODOC_TEST_APP"
+node app/macos/smoke.mjs
+```
+
+The signing script leaves the development app intact. It signs the nested components and app with a secure timestamp and hardened runtime. It does not submit the app to Apple. Before distributing it, [notarize the archive and staple the ticket](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow). Repackage the stapled app and verify the downloaded copy with Gatekeeper.

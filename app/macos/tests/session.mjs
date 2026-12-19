@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const here = fileURLToPath(new URL('../', import.meta.url));
 export const work = join(here, '.work');
-export const binary = join(here, 'out.nosync/PseudoDoc.app/Contents/MacOS/PseudoDoc');
+export const binary = process.platform === 'darwin' && process.env.PSEUDODOC_TEST_APP
+  ? join(process.env.PSEUDODOC_TEST_APP, 'Contents/MacOS/PseudoDoc')
+  : join(here, 'out.nosync/PseudoDoc.app/Contents/MacOS/PseudoDoc');
 export async function launch(dir, check = async () => {}, { workerFailure = false } = {}) {
   const profile = dir || (await mkdtemp(join(work, 'smoke-')));
   const time = Date.now();

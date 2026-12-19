@@ -20,14 +20,18 @@ If you only need the text, you can replace repeated names with consistent placeh
 
 | | Browser | Desktop |
 | --- | --- | --- |
-| Get started | [Use it now](https://pseudodoc.org/app/?lang=en) | [Check availability](https://pseudodoc.org/en/download/) for Windows 11 x64 and Apple silicon Macs |
+| Get started | [Use it now](https://pseudodoc.org/app/?lang=en) | [Check availability](https://pseudodoc.org/en/download/) for Windows 11 x64 and Apple silicon Macs with macOS 13 or later |
 | Best for | A single document, including scanned PDFs with OCR | Several documents that share names or need the same placeholders |
 | Supported files | PDFs up to 100 MB and 100 pages, supported DOCX files up to 10 MB | Text PDFs up to 30 pages and supported Word files, up to 60,000 characters per document. No OCR |
 | Where work is saved | Document content stays in memory | Projects, original copies, edits and mappings stay in your local user profile |
 
 **Browser.** Set up the local tools while online before opening your own files. Chrome and Edge can offer an install icon in the address bar. This installs the web edition. Clearing browser data removes its cached tools.
 
-**Desktop.** This repository contains pre-release source code. Use fictional documents for testing. The desktop app saves project data **without additional encryption**. You can delete it in Settings. Copies can remain after uninstall or in backups.
+**Mac.** [Get the signed and notarized preview](https://github.com/Schesch/PseudoDoc-AI/releases/tag/v0.3.0-alpha.2). Unzip the file, drag PseudoDoc into Applications and open it there.
+
+**Windows.** The Store edition is awaiting release. [Check the download page](https://pseudodoc.org/en/download/?os=windows) for availability.
+
+**Desktop privacy.** Use fictional documents for this preview. The desktop app saves project data **without additional encryption**. You can delete it in Settings. Copies can remain after uninstall or in backups.
 
 ## How reliable is detection?
 

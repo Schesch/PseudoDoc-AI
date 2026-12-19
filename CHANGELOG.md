@@ -2,7 +2,7 @@
 
 ## 0.3.0-alpha.2
 
-The desktop editor and license notices now call the model PseudoDoc AI. The weights and saved project format are unchanged. The updated guide walks through a sample redaction and explains which files each edition keeps.
+The public guide and desktop license notices now call the model PseudoDoc AI. The macOS preview for Apple silicon is signed with Developer ID and notarized by Apple. The weights and saved project format are unchanged. The updated guide walks through a sample redaction and explains which files each edition keeps.
 
 ## 0.3.0-alpha.1
 
