@@ -99,7 +99,7 @@ await launch(profile, async ({ app, page, click, snap, requests }) => {
     n++;
     await run('edit',paths,'10 / 10');
     await page.locator('.mx-title').waitFor();
-    await page.locator('.sidebar nav button').first().click();
+    await click('Start');
     await expect(page.locator('.mx-row')).toHaveCount(10);
     await expect(page.locator('.mx-folder')).toHaveCount(1);
     await snap('batch-project');

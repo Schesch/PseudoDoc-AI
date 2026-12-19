@@ -43,4 +43,4 @@ python -B app/windows/package.py --msix
 
 Use your own package identity and signing credentials for any redistribution. Never disable platform protections to install unsigned builds. For a renderer check use `node app/windows/build.mjs`, then `node app/windows/store/settings-test.mjs`. Windows uses Edge. Other systems use Playwright Chromium with simulated platform responses.
 
-Maintainers can run [Windows desktop checks](../.github/workflows/windows.yml) manually on a disposable Windows runner. This checks an unsigned MSIX, native commands and a staged app with synthetic documents. It neither uploads binaries nor tests a Store installation.
+Maintainers can run [Windows desktop checks](../.github/workflows/windows.yml) manually on a disposable Windows runner. The workflow tests an unsigned MSIX, native commands and a staged app with synthetic documents. It exercises batch jobs, menus, screen sizes and independent PDF and Word readback. The tests use the system clipboard. Binaries and screenshots stay on the disposable runner. A Store installation requires separate testing.
