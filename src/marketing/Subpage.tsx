@@ -3,7 +3,7 @@ import { ArrowUpRight, Download } from 'lucide-react';
 import type { Locale } from '../i18n/editor';
 import { copy } from './copy';
 import { useMobileDownload } from './MobileDownload';
-import { brand } from '../brand/config';
+import { brand, desktopRelease } from '../brand/config';
 import { pages } from './pages';
 import { notices } from './notices';
 import { pagePath, type PageKind } from './routes';
@@ -12,8 +12,16 @@ function DownloadPage({ lang }: { lang: Locale }) {
   const c = copy[lang],
     p = pages[lang];
   const mobile = useMobileDownload();
-  const [win, setWin] = useState(false);
+  const [win, setWin] = useState<boolean>();
   useEffect(() => setWin(new URLSearchParams(location.search).get('os') === 'windows'), []);
+  const { tag, macSha256, windowsPublished } = desktopRelease;
+  const source = brand.sourceUrl;
+  const macUrl = source && macSha256 && /^[a-f0-9]{64}$/.test(macSha256)
+    ? source + '/releases/download/' + tag + '/PseudoDoc-macOS-arm64.zip'
+    : null;
+  const download = win
+    ? windowsPublished ? 'https://apps.microsoft.com/detail/9P6HWRW5HJGF' : null
+    : macUrl;
   const links = (highlightEditor: boolean) => (
     <div className="links">
       <a className={highlightEditor ? 'button browser-action' : 'link'} href={'/app/?lang=' + lang}>
@@ -52,15 +60,28 @@ function DownloadPage({ lang }: { lang: Locale }) {
               ))}
             </div>
             <div aria-live="polite">
-              <p>{win ? p.win : p.mac}</p>
-              <button className="button" disabled>
-                <Download size={18} />
-                {win ? 'Windows' : 'macOS'} ({p.disabled})
-              </button>
+              {win === undefined ? null : download ? (
+                <>
+                  <p>{win ? p.storeHelp : p.macHelp}</p>
+                  <a className="button native-download" href={download}>
+                    <Download size={18} />
+                    {win ? 'Windows · Microsoft Store' : 'macOS · Apple silicon (ZIP)'}
+                  </a>
+                  {!win && <p className="fine checksum">SHA-256 <code>{macSha256}</code></p>}
+                </>
+              ) : (
+                <>
+                  <p>{win ? p.win : p.mac}</p>
+                  <button className="button" disabled>
+                    <Download size={18} />
+                    {win ? 'Windows' : 'macOS'} ({p.disabled})
+                  </button>
+                </>
+              )}
             </div>
             {brand.sourceUrl && (
               <p className="fine">
-                <a href={brand.sourceUrl + '/releases/tag/v0.3.0-alpha.1'}>{p.release} · GitHub</a>
+                <a href={brand.sourceUrl + '/tree/' + tag}>{p.release} · GitHub</a>
               </p>
             )}
             <section className="web-install">

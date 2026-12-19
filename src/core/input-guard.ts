@@ -1,4 +1,4 @@
-/** Input limits (PLAN.md §8 / CLAUDE.md constraint 7).
+/** Ressourcengrenzen vor dem Einlesen des Dokuments.
  *
  *  A document arriving here is untrusted input. The rule for this file is:
  *  refuse clearly and early rather than half-process something and hand the user

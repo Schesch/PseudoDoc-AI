@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { kinds, pagePath } from '../src/marketing/routes';
-import { brand } from '../src/brand/config';
+import { brand, desktopRelease } from '../src/brand/config';
 import { copy } from '../src/marketing/copy';
 
 const origin = process.env.TEST_ORIGIN ?? 'http://127.0.0.1:4175';
@@ -80,20 +80,41 @@ for (const lang of ['de', 'it', 'en'] as const) {
     for (const os of ['macOS', 'Windows']) {
       await page.locator('.hero .downloads').getByText(os).click();
       await expect(page.locator('.switch [aria-pressed=true]')).toHaveText(os);
-      await expect(page.locator('main button:disabled')).toContainText(os);
+      const available = os === 'macOS' ? desktopRelease.macSha256 : desktopRelease.windowsPublished;
+      if (available) {
+        const url = os === 'macOS'
+          ? brand.sourceUrl + '/releases/download/' + desktopRelease.tag + '/PseudoDoc-macOS-arm64.zip'
+          : 'https://apps.microsoft.com/detail/9P6HWRW5HJGF';
+        await expect(page.locator('main .native-download')).toHaveAttribute('href', url);
+        if (os === 'macOS') await expect(page.locator('.checksum code')).toHaveText(desktopRelease.macSha256!);
+      } else {
+        await expect(page.locator('main button:disabled')).toContainText(os);
+        await expect(page.locator('main .native-download')).toHaveCount(0);
+      }
       await expect(page.locator('.web-install a.browser-action')).toHaveAttribute('href','/app/?lang=' + lang);
       if (brand.sourceUrl) await expect(page.locator('.desktop-install .fine a')).toHaveAttribute(
-        'href', brand.sourceUrl + '/releases/tag/v0.3.0-alpha.1',
+        'href', brand.sourceUrl + '/tree/' + desktopRelease.tag,
       );
       await page.goBack();
     }
     // Ein schmales Desktopfenster erlaubt weiterhin die Auswahl des Installationspakets.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.closing .downloads').getByText('Windows').click();
-    await expect(page.locator('main button:disabled')).toContainText('Windows');
+    await expect(page.locator(desktopRelease.windowsPublished ? 'main .native-download' : 'main button:disabled')).toContainText('Windows');
     expect(errors).toEqual([]);
   });
 }
+
+test('Vor der Plattformwahl erscheint kein unpassender nativer Download', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(origin + '/de/download/?os=windows');
+    await expect(page.locator('.native-download')).toHaveCount(0);
+    await expect(page.locator('.web-install .browser-action')).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});
 
 test.describe('Mobil', () => {
   test.use({

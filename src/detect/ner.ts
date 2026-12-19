@@ -252,8 +252,8 @@ interface ProgressEvent {
 
 /** Lock Transformers.js to self-hosted model files. MUST be called before
  *  createNerRecognizer in the app: the product may not fetch models from a CDN,
- *  and once a document is open no network request may happen at all
- *  (CLAUDE.md constraint 1 + 8). Node-side evaluation deliberately skips this.
+ *  and once a document is open no network request may happen at all.
+ *  Node-side evaluation deliberately skips this.
  *
  *  allowLocalModels is NOT redundant. Transformers.js defaults it to
  *  `!(IS_BROWSER_ENV || IS_WEBWORKER_ENV || ...)` — i.e. FALSE inside a Web

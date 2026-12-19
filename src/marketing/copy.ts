@@ -8,14 +8,14 @@ const de = {
   close: 'Schließen',
   desktopOnly: 'PseudoDoc im Browser',
   mobileInfo:
-    'Die Desktop-Apps für Mac und Windows sind in Vorbereitung. Auf dem Smartphone oder Tablet können Sie den Editor direkt im Browser ausprobieren.',
+    'Für PseudoDoc Desktop benötigen Sie einen Mac mit Apple-Chip ab macOS 13 oder Windows 11 x64. Auf dem Smartphone oder Tablet können Sie den Editor direkt im Browser ausprobieren.',
   mobileHint:
     'Tippen Sie in der Prüfansicht auf eine Markierung, um die Angabe sichtbar zu lassen. Wechseln Sie dann zur Ergebnisvorschau.',
   nav: ['Funktionen', 'PseudoDoc AI', 'Datenschutz', 'Open Source', 'Über mich', 'FAQ'],
   hero: ['Big Tech sammelt Daten.', 'PseudoDoc verschleiert sie.'],
   intro:
     'PseudoDoc erkennt automatisch sensible Informationen in Dokumenten. Die Software läuft vollständig lokal. Sie können ausgewählte Inhalte vollständig schwärzen oder durch Platzhalter ersetzen, um die Dokumente anschließend mit KI-Tools auszuwerten.',
-  free: 'Kostenlos im Browser · Desktop in Vorbereitung',
+  free: 'Kostenlos · Open Source',
   download: 'Download',
   openEditor: 'Editor öffnen',
   stages: ['Erkennen', 'Markieren', 'Schwärzen'],
@@ -133,14 +133,14 @@ const it: typeof de = {
   close: 'Chiudi',
   desktopOnly: 'PseudoDoc nel browser',
   mobileInfo:
-    'Le app desktop per Mac e Windows sono in preparazione. Su smartphone o tablet puoi provare l’editor direttamente nel browser.',
+    'PseudoDoc Desktop richiede un Mac con chip Apple e almeno macOS 13 o un PC con Windows 11 x64. Su smartphone o tablet puoi provare l’editor direttamente nel browser.',
   mobileHint:
     'Nella vista di controllo tocca un dato evidenziato per lasciarlo visibile. Poi passa all’anteprima del risultato.',
   nav: ['Funzioni', 'PseudoDoc AI', 'Privacy', 'Open source', 'Chi sono', 'FAQ'],
   hero: ['Le Big Tech raccolgono dati.', 'PseudoDoc li oscura.'],
   intro:
     'PseudoDoc riconosce automaticamente le informazioni sensibili nei documenti. Il software funziona interamente sul tuo dispositivo. Puoi oscurare i dati selezionati o sostituirli con segnaposto per poi analizzare i documenti con strumenti di IA.',
-  free: 'Gratis nel browser · App desktop in preparazione',
+  free: 'Gratis · Open source',
   download: 'Download',
   openEditor: 'Apri editor',
   stages: ['Individua', 'Evidenzia', 'Oscura'],
@@ -250,14 +250,14 @@ const en: typeof de = {
   close: 'Close',
   desktopOnly: 'PseudoDoc in your browser',
   mobileInfo:
-    'The Mac and Windows apps are in development. On your phone or tablet, try the editor directly in your browser.',
+    'PseudoDoc Desktop requires an Apple silicon Mac with macOS 13 or later, or a Windows 11 x64 PC. On your phone or tablet, try the editor directly in your browser.',
   mobileHint:
     'Tap a highlight in the review copy to leave that detail visible. Then switch to the result preview.',
   nav: ['Features', 'PseudoDoc AI', 'Privacy', 'Open source', 'About me', 'FAQ'],
   hero: ['Big Tech collects data.', 'PseudoDoc masks it.'],
   intro:
     'PseudoDoc automatically detects sensitive information in documents. It runs entirely on your device. You can redact selected details or replace them with placeholders before analysing your documents with AI tools.',
-  free: 'Free in your browser · Desktop apps coming later',
+  free: 'Free · Open source',
   download: 'Download',
   openEditor: 'Open editor',
   stages: ['Detect', 'Highlight', 'Redact'],
