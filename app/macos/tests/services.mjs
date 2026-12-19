@@ -138,6 +138,7 @@ await launch(null, async ({ app, page, click, profile, snap, requests }) => {
   assert.equal(await files(), beforeOversize);
   await run(0, [...names, ...names, names[0]], 0);
   await page.keyboard.press('Escape');
+  await click('Start');
   await click('Einstellungen');
   await page.locator('label').filter({ hasText: 'Vor dem Speichern Ergebnis zeigen' }).locator('input').check();
   const size = await files();
