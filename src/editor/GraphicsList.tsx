@@ -16,8 +16,8 @@ export function GraphicsList({items,locale,dispatch,onLocate,preview,disabled,pl
   function apply(redact:boolean){
    dispatch({type:'batch',ids:group.map(item=>item.id),redact});
   }
-  return <div className={'graphic-row'+(group.some(g=>g.id===reveal?.id)?' selected':'')} data-id={r.id} key={r.id}><button disabled={disabled} className="graphic-preview" onClick={()=>onLocate(r.id)}>{pixels&&<ImageCanvas pixels={pixels} small/>}<span>{u.graphic} · {r.position&&u[r.position]+' · '}{pages.map(place).join(', ')}</span></button>
-   <button disabled={disabled} onClick={()=>apply(!allRedacted)}>{allRedacted?t.keep:group.length>1?u.allGraphics:t.redact} · {group.length} {u.scope}</button>
+  return <div className={'graphic-row'+(group.some(g=>g.id===reveal?.id)?' selected':'')} data-id={r.id} key={r.id}><button disabled={disabled} className="graphic-preview" onClick={()=>onLocate(r.id)}>{pixels&&<ImageCanvas pixels={pixels} small/>}<span>{u.graphic} | {r.position&&u[r.position]+' | '}{pages.map(place).join(', ')}</span></button>
+   <button disabled={disabled} onClick={()=>apply(!allRedacted)}>{allRedacted?t.keep:group.length>1?u.allGraphics:t.redact} | {group.length} {u.scope}</button>
    {group.length>1&&<details><summary>{u.singleGraphic}</summary>{group.map(g=><button key={g.id} disabled={disabled} onClick={()=>onLocate(g.id)}>{place(g.page)}</button>)}</details>}
   </div>;
  })}</details>;

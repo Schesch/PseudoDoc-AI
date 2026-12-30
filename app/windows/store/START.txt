@@ -1,13 +1,15 @@
-PseudoDoc · Windows 11 x64 · interne Alpha
-Nur synthetische Dokumente verwenden. Die Erkennung kann Stellen übersehen.
+PseudoDoc Desktop · Windows 11 x64 · Vorschau
+Bitte testen Sie die Vorschau mit fiktiven Beispieldokumenten.
+Die Erkennung kann Stellen übersehen. Prüfen Sie die Ausgabe vor der Weitergabe.
 Beim ersten Start bitte warten, bis die lokale KI geladen ist.
 
 Öffnen mit Strg+O, gemeinsames Projekt mit Strg+N, Einstellungen mit Strg + Komma.
 Explorer → lokale Dokumente auswählen → Rechtsklick → PseudoDoc.
-Alle fünf Aktionen sind auch unter Datei → Stapelverarbeitung verfügbar.
+Benutzerdefiniert, Pseudonymisieren oder Schwärzen auswählen.
 Schnellstart mit Strg+Umschalt+O. Vor der Weitergabe Dateinamen kontrollieren.
 
 Originalkopien und Arbeitsstände liegen ohne zusätzliche App-Verschlüsselung
-in %LOCALAPPDATA%\PseudoDoc\LocalWorkspace. Vor einer Deinstallation Projekte
+im lokalen Speicher der Store-App. Windows löscht diese App-Daten bei
+der Deinstallation. Externe Dateien bleiben erhalten. Projekte
 und Bibliotheken separat sichern. Zum Löschen in den Einstellungen „Alle
 lokalen Daten löschen“ wählen und beide Schritte bestätigen.

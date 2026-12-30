@@ -1,0 +1,31 @@
+/** Niemals ein bestehendes Profil oder die installierte App löschen. */
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, readFile, lstat, symlink, rename, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import storage from '../store.cjs';
+import { root } from './samples.mjs';
+const save = (path, data) => writeFile(path, data, { mode: 0o600, flag: 'wx' });
+const profile = await mkdtemp(join(root, 'uninstall-'));
+const store = storage(profile, save);
+const { data, dir } = await store.load();
+const file = join(dir, 'workspace.pdlocal');
+const input = join(profile, 'original.pdf');
+await save(input, 'synthetic');
+await save(join(dir, 'export.pdf'), 'synthetic');
+await save(join(profile, 'output-folder.json'), '{}');
+const pending = store.save({ ...data, projects: ['synthetic'], office: ['synthetic'] }, 1);
+await store.erase();
+await pending;
+for (const path of [file, file + '.writing', join(profile, 'output-folder.json')])
+  await assert.rejects(lstat(path), { code: 'ENOENT' });
+assert((await store.save(data, 2)).error);
+for (const path of [input, join(dir, 'export.pdf')]) assert.equal(await readFile(path, 'utf8'), 'synthetic');
+const next = storage(profile, save);
+assert.deepEqual((await next.load()).data, data);
+await rename(dir, dir + '-previous');
+await mkdir(join(profile, 'unrelated'));
+await save(join(profile, 'unrelated/workspace.pdlocal'), 'other');
+await symlink(join(profile, 'unrelated'), dir);
+await assert.rejects(next.erase());
+assert.equal(await readFile(join(profile, 'unrelated/workspace.pdlocal'), 'utf8'), 'other');
+console.log('Löschen nach laufendem Speicherauftrag, Neustart und Fremddateien geprüft');

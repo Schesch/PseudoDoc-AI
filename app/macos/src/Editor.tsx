@@ -675,6 +675,7 @@ export function Editor({ d, p, t, status, office, rules, raster, back, update, l
           d={d}
           t={t}
           initial={raster}
+          preview={preview}
           close={() => setRelease('')}
           saved={() => {
             saved();

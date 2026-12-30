@@ -53,6 +53,8 @@ const items = [
   ['Vertrag.docx'],
   ['Vorlage.dotx'],
   ['Tabelle.docx'],
+  ['Umbruch.docx'],
+  ['Liste.docx'],
   ['Abschnitte.docx'],
   ['Formular.docx', control],
   ['Datenbindung.docx', word(test('<w:dataBinding/>')), true],
@@ -76,6 +78,7 @@ await inBrowser(async (page) => {
           const d = await f.inspect({ name, bytes: raw }, scheme, false);
           d.modelResults = { gliner: d.pages.map(() => []) };
           p.terms = [{ name: 'Nora Waldhain', category: 'person', id: '1', mode: 'redact' }];
+          if (name === 'Liste.docx') p.terms.push({ name: '1.', category: 'id', id: '2', mode: 'redact' });
           f.assign(p, [d], [], scheme);
           const bytes = await f.produce(d, false);
           let s = '';

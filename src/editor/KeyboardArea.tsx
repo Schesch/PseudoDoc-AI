@@ -23,7 +23,7 @@ export function KeyboardArea({bounds,locale,onBox,minSize=0}:{
  }
  return <>
   <button ref={button} type="button" className="keyboard-area" style={{left:left(point.x),top:top(point.y)}}
-   aria-label={t.rectangle+' · '+point.x+', '+point.y} aria-description={t.drawKeys} aria-pressed={!!start}
+   aria-label={t.rectangle+' | '+point.x+', '+point.y} aria-description={t.drawKeys} aria-pressed={!!start}
    onClick={choose} onBlur={()=>setStart(null)} onKeyDown={event=>{
     if(event.key==='Escape'&&start){event.preventDefault();event.stopPropagation();setStart(null);return;}
     const directions:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};

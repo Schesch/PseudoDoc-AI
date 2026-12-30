@@ -60,3 +60,24 @@ node app/macos/smoke.mjs
 ```
 
 The signing script leaves the development app intact. It signs the nested components and app with a secure timestamp and hardened runtime. It does not submit the app to Apple. Before distributing it, [notarize the archive and staple the ticket](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow). Repackage the stapled app and verify the downloaded copy with Gatekeeper.
+
+## macOS disk image
+
+Install the following build tools in a Python virtual environment. The background uses local brand assets and fonts. The mounted image must pass signature and Finder layout checks.
+
+```sh
+python3 -m pip install dmgbuild==1.6.7 ds-store==1.3.4 mac-alias==2.2.4
+pnpm exec playwright install --only-shell chromium
+node --test app/macos/tests/install.mjs
+python3 -B app/macos/dmg.py "$OUTPUT/PseudoDoc.app" "$OUTPUT/PseudoDoc.dmg" --identity "$SIGNING_IDENTITY_HASH"
+```
+
+For development, use a local ad hoc signed build and omit `--identity`. For distribution, the signed build requires the stapled app above. Submit the signed DMG separately to Apple, staple its ticket and validate both tickets. Check the mounted image on a clean Mac and calculate the final SHA-256 after stapling.
+
+```sh
+hdiutil verify "$OUTPUT/PseudoDoc.dmg"
+xcrun stapler validate "$OUTPUT/PseudoDoc.dmg"
+spctl --assess --type open --context context:primary-signature "$OUTPUT/PseudoDoc.dmg"
+# Mount the image and set MOUNT_POINT to its actual mount point.
+PSEUDODOC_TEST_APP="${MOUNT_POINT:?}/PseudoDoc.app" PSEUDODOC_CHECK_TICKET=1 node app/macos/tests/install-copy.mjs
+```

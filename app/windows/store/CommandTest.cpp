@@ -67,6 +67,6 @@ int wmain(int argc, wchar_t** argv) {
     REQUIRE(unload() == S_OK);
     FreeLibrary(dll);
     CoUninitialize();
-    std::puts("PDF, PDF + DOCX, gemischte Auswahl mit TXT und alle 5 Unterbefehle geprueft");
+    std::puts("PDF, PDF + DOCX, gemischte Auswahl mit TXT und alle 3 Unterbefehle geprueft");
     return 0;
 }

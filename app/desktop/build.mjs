@@ -22,9 +22,10 @@ export async function buildDesktop(platform, bundle) {
     await mkdir(dirname(target), { recursive: true });
     const current = pin && await digest(target).catch(() => null);
     if (!pin || pin !== current) {
-      // Bei einem neuen macOS-Bundle lassen sich die großen Modellressourcen auf APFS klonen.
-      if (platform === 'macos' && pin && !current) {
-        execFileSync('/bin/cp', ['-c', source, target]);
+      // Ein APFS-Klon übernimmt lokale Finder-Attribute. Beim Kopieren in
+      // das HFS+-Image würden diese die strikte Signaturprüfung verhindern.
+      if (mac && pin) {
+        execFileSync('/bin/cp', ['-X', source, target]);
       } else await copyFile(source, target, constants.COPYFILE_FICLONE);
     }
     const sha256 = current && pin === current ? current : await digest(target);
@@ -52,7 +53,8 @@ export async function buildDesktop(platform, bundle) {
   for (const [file, pin] of Object.entries(models)) await resource('models/gliner/' + file, join(root, 'app/windows/.work/v42b', file), pin);
   for (const name of ['menu.cjs', 'host.cjs', 'store.cjs'])
     await copyFile(join(root, 'app', platform, name), join(app, name));
-  if (!mac) await copyFile(join(root, 'app/windows/explorer.cjs'), join(app, 'explorer.cjs'));
+  const integration = mac ? 'install.cjs' : 'explorer.cjs';
+  await copyFile(join(root, 'app', platform, integration), join(app, integration));
   for (const name of ['main.cjs', 'package.json']) await copyFile(join(here, name), join(app, name));
   await writeFile(join(app,'preload.cjs'), await read('app/desktop/preload.cjs') + '\n' + await read('app/macos/preload.cjs'));
   await copyFile(join(root, 'src/brand/tab-icon.png'), join(app, 'icon.png'));

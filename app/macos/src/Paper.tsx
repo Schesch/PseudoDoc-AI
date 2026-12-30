@@ -84,7 +84,11 @@ function WordImage({ run }: { run: WordRun }) {
     const c = ref.current!;
     c.width = im.width;
     c.height = im.height;
-    c.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(im.rgba), im.width, im.height), 0, 0);
+    c.getContext('2d')!.putImageData(
+      new ImageData(new Uint8ClampedArray(im.rgba), im.width, im.height),
+      0,
+      0,
+    );
   }, [im]);
   return (
     <canvas
@@ -123,7 +127,9 @@ function Word({ s, render }: { s: WordSection; render: (str: string, base: numbe
                 ]
                   .filter(Boolean)
                   .join(' '),
-                verticalAlign: r.format?.some((n) => n.name === 'vertAlign' && n.attributes.val === 'superscript')
+                verticalAlign: r.format?.some(
+                  (n) => n.name === 'vertAlign' && n.attributes.val === 'superscript',
+                )
                   ? 'super'
                   : r.format?.some((n) => n.name === 'vertAlign' && n.attributes.val === 'subscript')
                     ? 'sub'
@@ -266,7 +272,9 @@ function Paper({ props, index, word }: { props: Props; index: number; word?: Wor
       const el = n.nodeType === 3 ? n.parentElement : (n as HTMLElement);
       const item = el?.closest<HTMLElement>('[data-offset]');
       if (!item || !ref.current?.contains(item)) return -1;
-      return Number(item.dataset.offset) + (n.nodeType === 3 ? i : last ? (item.textContent?.length ?? 0) : 0);
+      return (
+        Number(item.dataset.offset) + (n.nodeType === 3 ? i : last ? (item.textContent?.length ?? 0) : 0)
+      );
     }
     let start = point(range.startContainer, range.startOffset, false),
       end = point(range.endContainer, range.endOffset, true);
@@ -373,7 +381,8 @@ function Paper({ props, index, word }: { props: Props; index: number; word?: Wor
                       fontFamily: cssFont(row.font),
                       fontSize: row.size * zoom,
                       fontWeight: row.font === 'Courier-Bold' ? 700 : 400,
-                      transform: 'rotate(' + (row.angle || 0) + 'deg) translateY(-82%) scaleX(' + factor + ')',
+                      transform:
+                        'rotate(' + (row.angle || 0) + 'deg) translateY(-82%) scaleX(' + factor + ')',
                     }}
                   >
                     {text(s, start)}
@@ -428,8 +437,13 @@ export function Pages(props: Props) {
     return <p>{t('Vorschau wird geladen …', 'Caricamento …', 'Loading preview…')}</p>;
   return (
     <>
-      {d.pages.map((_, i) => (
-        <Paper key={i} props={props} index={i} word={word?.sections[i]} />
+      {d.pages.map((pg, i) => (
+        <Paper
+          key={i}
+          props={props}
+          index={i}
+          word={pg.wordSectionId ? word?.sections.find((s) => s.id === pg.wordSectionId) : word?.sections[i]}
+        />
       ))}
     </>
   );

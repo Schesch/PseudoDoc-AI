@@ -143,6 +143,7 @@ export function Workflow({ lang }: { lang: Locale }) {
             {animation.stage < 2 && (
               <div className="file">
                 <FileText size={54} strokeWidth={1.2} />
+                {animation.stage === 0 && <MousePointer2 className="pointer" size={26} fill="currentColor" />}
                 {c.demoFile}
               </div>
             )}
@@ -163,7 +164,6 @@ export function Workflow({ lang }: { lang: Locale }) {
                 </span>
               </div>
             )}
-            {animation.stage === 0 && <MousePointer2 className="pointer" size={26} fill="currentColor" />}
             {animation.stage === 2 && (
               <div className="draft">
                 <strong>

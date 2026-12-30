@@ -14,7 +14,7 @@ import {
   type Term,
   type Translate,
 } from '../../pro/src/types';
-import { emptyProject, findTerm, hitsFor, indexProject, pieces } from '../../pro/src/recognition';
+import { emptyProject, findTerm, desktopFindings, pieces } from '../../pro/src/recognition';
 import { importDocument } from '../../pro/src/files';
 import { analyze } from '../../pro/src/live';
 
@@ -35,7 +35,7 @@ export type Options = {
   auto: 'no' | 'text' | 'files';
   reveal: boolean;
   preview: boolean;
-  raster: boolean;
+  imageFallback: boolean;
   background: boolean;
   services: boolean;
   history: boolean;
@@ -51,7 +51,7 @@ export const defaults = (): Options => ({
   auto: 'no',
   reveal: false,
   preview: false,
-  raster: false,
+  imageFallback: true,
   background: false,
   services: true,
   history: false,
@@ -239,10 +239,14 @@ export function effective(d: Entry) {
     for (const token of area.keys) {
       const [page, start, end] = token.split('/').map(Number) as [number, number, number];
       const span = { page, start, end };
+      const text = spanText(d, span);
+      // Ältere Projekte können bei gezeichneten Flächen reine Leerraumtreffer
+      // enthalten. Das Rechteck bleibt unabhängig vom Text wirksam.
+      if (d.format === 'PDF' && /^\s+$/.test(text)) continue;
       const coverage: Mark = {
         ...span,
         key: token,
-        text: spanText(d, span),
+        text,
         category: 'other',
         origin: 'area',
         sources: ['area'],
@@ -297,7 +301,7 @@ export function assign(p: Folder, targets: Entry[], office: Term[], scheme: Rule
   const pool = Array.from(
     new Map([...p.docs, ...targets].filter((d) => d.attached && !d.failure).map((d) => [d.id, d])).values(),
   );
-  const base = indexProject({ ...emptyProject('', '', 'south'), docs: pool, models: ['gliner'], packs: [] }, []);
+  const base = { ...emptyProject('', '', 'south'), docs: pool, packs: [] };
   const terms = new Map<string, { term: Term; origin: Origin }>();
   for (const list of [office, p.terms])
     for (const term of list) {
@@ -319,7 +323,7 @@ export function assign(p: Folder, targets: Entry[], office: Term[], scheme: Rule
     d.scheme = structuredClone(scheme);
     const old = d.marks.filter((m) => m.explicit);
     let marks: Mark[] = [];
-    for (const h of hitsFor(d, base, [])) {
+    for (const h of desktopFindings(d, base)) {
       const m = createMark(
         p,
         d,

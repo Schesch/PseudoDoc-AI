@@ -9,8 +9,8 @@ export async function inBrowser(run) {
     stdin: {
       contents: `
  export * from './src/core';export * from './src/output';export * from './src/exchange';
- export {makePdf,openPdf} from '../pro/src/pdf';export {plan} from '../pro/src/layout';
- export * from './src/table';export * from '../pro/src/vault';export {emptyProject} from '../pro/src/recognition';`,
+ export {makePdf,openPdf,pixels} from '../pro/src/pdf';export {plan} from '../pro/src/layout';
+ export * from './src/table';export * from '../pro/src/vault';export {emptyProject, hitsFor, indexProject, desktopFindings} from '../pro/src/recognition';`,
       resolveDir: join(root, '..'),
     },
     write: false,

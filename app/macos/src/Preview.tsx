@@ -123,8 +123,9 @@ export function Export({
   close,
   saved,
   jump,
-  initial = false,
+  initial = true,
   prepared,
+  preview,
 }: {
   d: Entry;
   t: Translate;
@@ -133,6 +134,7 @@ export function Export({
   jump?: (s: Span) => void;
   initial?: boolean;
   prepared?: Uint8Array;
+  preview?: { entry: Entry; bytes: Uint8Array };
 }) {
   const [raster, enable] = useState(initial),
     [original, show] = useState(false),
@@ -151,7 +153,10 @@ export function Export({
     set(undefined);
     fail('');
     if (complex && !raster) return;
-    (prepared ? Promise.resolve(prepared) : produce(d, raster))
+    // Exakt den schon geprüften Stand der Ergebnisansicht verwenden. Jede
+    // Bearbeitung ersetzt das Entry-Objekt und verlangt eine neue Endprüfung.
+    const verified = prepared ?? (preview?.entry === d ? preview.bytes : undefined);
+    (verified ? Promise.resolve(verified) : produce(d, raster))
       .then((bytes) => {
         if (active) set({ doc: d, bytes });
       })
@@ -161,7 +166,7 @@ export function Export({
     return () => {
       active = false;
     };
-  }, [d, raster, prepared, complex]);
+  }, [d, raster, prepared, preview, complex]);
   useEffect(() => {
     if (ref.current) setZoom(Math.max(0.25, Math.min(1.45, (ref.current.clientWidth - 68) / width(d))));
   }, [d.id]);
@@ -202,17 +207,15 @@ export function Export({
           <div className="mx-sheets" ref={ref}>
             {original || bytes ? (
               <Pages d={d} zoom={zoom} bytes={original ? d.raw : bytes!} t={t} error={fail} />
-            ) : (
+            ) : error ? null : (
               <p className="mx-card">
-                {error
-                  ? problem(error, t)
-                  : complex && !raster
-                    ? problem('raster', t)
-                    : t(
-                        'Enddatei wird erstellt und geprüft …',
-                        'Creazione e verifica …',
-                        'Generating and checking output…',
-                      )}
+                {complex && !raster
+                  ? problem('raster', t)
+                  : t(
+                      'Enddatei wird erstellt und geprüft …',
+                      'Creazione e verifica …',
+                      'Generating and checking output…',
+                    )}
               </p>
             )}
           </div>

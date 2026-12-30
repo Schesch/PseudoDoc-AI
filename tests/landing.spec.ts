@@ -17,11 +17,16 @@ for (const lang of ['de', 'it', 'en'] as const) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const kind of kinds) {
       await page.goto(origin + pagePath(lang, kind));
+      expect(await page.title()).toBe('PseudoDoc');
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
         'https://pseudodoc.org' + pagePath(lang, kind),
       );
+      if (kind === 'privacy') {
+        await expect(page.locator('main')).toContainText('Microsoft Store');
+        await expect(page.locator('main')).toContainText('Finder');
+      }
       await page.evaluate(() => document.fonts.ready);
       for (const width of [320, 390, 768, 1024, 1180, 1440]) {
         await page.setViewportSize({ width, height: 844 });
@@ -38,7 +43,7 @@ for (const lang of ['de', 'it', 'en'] as const) {
               ];
             });
             if (innerWidth > 900) {
-              for (const selector of [' h2+p', ' .link']) {
+              for (const selector of [' h2+:is(p,ul)', ' .link']) {
                 differences.push(rect('#privacy' + selector).top - rect('#open' + selector).top);
               }
             }
@@ -51,7 +56,7 @@ for (const lang of ['de', 'it', 'en'] as const) {
     await page.goto(origin + pagePath(lang, 'home'));
     await expect(page.locator('tbody tr')).toHaveCount(7);
     await expect(page.locator('tbody tr:last-child td')).toHaveText(
-      lang === 'en' ? ['56.1 %', '96.3 %'] : ['56,1 %', '96,3 %'],
+      ['56 %', '96 %'],
     );
     await expect(page.locator('.features, a[href$="/ai/"],#ai small')).toHaveCount(0);
     if (brand.sourceUrl && brand.modelUrl) {
@@ -83,10 +88,13 @@ for (const lang of ['de', 'it', 'en'] as const) {
       const available = os === 'macOS' ? desktopRelease.macSha256 : desktopRelease.windowsPublished;
       if (available) {
         const url = os === 'macOS'
-          ? brand.sourceUrl + '/releases/download/' + desktopRelease.tag + '/PseudoDoc-macOS-arm64.zip'
+          ? brand.sourceUrl + '/releases/download/' + desktopRelease.tag + '/PseudoDoc-' + desktopRelease.tag.slice(1) + '-macOS-arm64.dmg'
           : 'https://apps.microsoft.com/detail/9P6HWRW5HJGF';
         await expect(page.locator('main .native-download')).toHaveAttribute('href', url);
-        if (os === 'macOS') await expect(page.locator('.checksum code')).toHaveText(desktopRelease.macSha256!);
+        if (os === 'macOS') {
+          await expect(page.locator('main .native-download')).toContainText('DMG');
+          await expect(page.locator('.checksum code')).toHaveText(desktopRelease.macSha256!);
+        }
       } else {
         await expect(page.locator('main button:disabled')).toContainText(os);
         await expect(page.locator('main .native-download')).toHaveCount(0);
@@ -248,4 +256,77 @@ test('Installierbare Web-App bleibt auf den Editor begrenzt', async ({page, brow
     const eligibility = await cdp.send('Page.getInstallabilityErrors');
     expect(eligibility.installabilityErrors).toEqual([]);
   }
+});
+
+test('Original-Logo in Kopf und Fuß, genügend Platz für Sprache und Menü', async ({page}) => {
+  await page.goto(origin + '/de/');
+  for (const [area, name] of [['header', 'pseudodoc-logo'], ['footer', 'pseudodoc-logo-on-dark']]) {
+    const img = page.locator(area + ' .brand-home img');
+    await expect(img).toBeVisible({timeout:3000});
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toBe(origin + '/brand/' + name + '.svg');
+  }
+  for (const [width, height] of [[320,568], [375,812]]) {
+    await page.setViewportSize({width,height});
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const boxes = await page.locator('header .brand-home, header .language-nav, header .menu-button')
+      .evaluateAll(els => els.map(el => el.getBoundingClientRect()).sort((a,b) => a.left-b.left));
+    expect(boxes).toHaveLength(3);
+    expect(boxes.every((r,i) => r.width > 0 && (!i || boxes[i-1].right <= r.left))).toBe(true);
+  }
+});
+
+for (const lang of ['de', 'it', 'en'] as const) {
+  test('Kurzer Tab-Titel, Vorschau und Umbruch ' + lang, async ({page}) => {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(origin + '/' + lang + '/');
+    const c = copy[lang];
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content',
+      lang === 'de' ? 'PseudoDoc | PDF und Word lokal schwärzen und pseudonymisieren' : c.metaTitle);
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]'])
+      await expect(page.locator(selector)).toHaveAttribute('content', c.metaDescription);
+    await expect(page.locator('.hero .preview-note')).toHaveText(c.previewNote);
+    await expect(page.locator('main')).not.toContainText('948');
+    await expect(page.locator('.gain strong')).toHaveText('+40');
+    await expect(page.locator('#privacy li')).toHaveText(c.privacyPoints);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[1440,748], [375,812], [320,568]]) {
+      await page.setViewportSize({width,height});
+      if (width === 1440) {
+        for (const link of await page.locator('.hero .button').all())
+          await expect(link).toBeInViewport({ratio:1, timeout:2000});
+      } else {
+        const wide = await page.locator('main *').evaluateAll(nodes => nodes
+          .filter(n => n.getBoundingClientRect().width > innerWidth + 0.5)
+          .map(n => n.tagName + '.' + n.getAttribute('class')));
+        expect(wide).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      }
+    }
+  });
+}
+
+test('Mobile Demo beginnt in Bearbeiten und nutzt die Platzhalter des Editors', async ({page}) => {
+  await page.setViewportSize({width:375,height:812});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(origin+'/de/');
+  expect(await page.locator('.sample-toggle button[aria-pressed=true]').textContent()).toBe('Bearbeiten');
+  await expect(page.locator('.sample-input')).toBeVisible();
+  await page.locator('.modes button').last().click();
+  expect(await page.locator('.sample-output .alias').first().textContent()).toBe('[Organisation\u00a01]');
+  expect(await page.locator('.sample-count').textContent()).toMatch(/\d\u00a0\p{L}/u);
+  await page.locator('.step-tabs button').first().click();
+  const pointer = await page.locator('.file .pointer').boundingBox();
+  const file = await page.locator('.file').boundingBox();
+  expect(pointer!.y+pointer!.height).toBeLessThan(file!.y+file!.height-20);
+});
+
+test('Die Downloadseite trennt Vorschau, Quellen und Browser-Installation',async({page})=>{
+  await page.goto(origin+'/de/download/?os=macos');
+  await expect(page.locator('.web-install')).toBeVisible();
+  expect(await page.locator('.web-install h2').textContent()).toBe('Als App installieren');
+  await expect(page.locator('.web-install')).toContainText('rund 630 MB');
+  await expect(page.locator('.desktop-install .fine a')).toHaveText('Quellcode auf GitHub');
+  await expect(page.locator('main')).toContainText('noch eine Vorschauversion');
 });

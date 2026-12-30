@@ -1,3 +1,4 @@
+import { cleanPage } from './painted';
 import { decorate } from './artwork';
 import { readWord } from './word-input';
 export { readWord };
@@ -6,7 +7,7 @@ import { sectionImages, type WordDocument, type WordRun } from '../../../src/doc
 import { verifyDocx } from '../../../src/export/verify-docx';
 import type { GraphicChoices } from '../../../src/graphics/review';
 import { openPdf, pixels, makePdf, verifyPdf } from '../../pro/src/pdf';
-import { widthOf, expectedLines, plan, type Sheet } from '../../pro/src/layout';
+import { fitAlias, widthOf, expectedLines, plan, type Sheet } from '../../pro/src/layout';
 import { digest } from '../../pro/src/files';
 import type { Page, Row } from '../../pro/src/types';
 import { outputMarks, pageText, key, type Entry, type Mask, type Mark, type Span } from './core';
@@ -25,6 +26,22 @@ export function lineRect(r: Row, line: string, start = 0, end = line.length) {
   const a = width(r, line, start),
     b = width(r, line, end),
     s = r.size;
+  if (r.angle && r.angle % 90) {
+    const radians = (r.angle * Math.PI) / 180;
+    const sin = Math.sin(radians),
+      cos = Math.cos(radians);
+    const corners = [a, b].flatMap((u) =>
+      [-s * 0.89, s * 0.25].map((v) => ({
+        x: r.x + u * cos - v * sin,
+        y: r.y + u * sin + v * cos,
+      })),
+    );
+    const xs = corners.map((p) => p.x),
+      ys = corners.map((p) => p.y);
+    const x = Math.min(...xs),
+      y = Math.min(...ys);
+    return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
+  }
   switch (r.angle) {
     case 90:
       return { x: r.x - s * 0.25, y: r.y + a, w: s * 1.14, h: b - a };
@@ -67,7 +84,7 @@ export function pdfKeys(pg: Page, mask: Mask) {
         if (first < 0) first = j;
         last = j;
       }
-    if (first < 0) return [];
+    if (first < 0 || !line.slice(first, last + 1).trim()) return [];
     if (/[\uDC00-\uDFFF]/.test(line[first]!)) first--;
     if (/[\uD800-\uDBFF]/.test(line[last]!)) last++;
     return [key({ page: mask.page, start: base + first, end: base + last + 1 })];
@@ -78,20 +95,32 @@ function rasterSheet(pg: Page, source: HTMLCanvasElement, marks: Mark[], areas: 
   if (pg.geometry!.rows.some((r) => r.uncertain)) throw Error('geometry');
   const masks = marks
     .filter((m) => m.mode !== 'keep')
-    .flatMap((m) =>
-      segments(pg, m).map(({ box, row, line, a, b }, i) => {
-        const actual = row.displayWidth!,
-          estimated = widthOf(line, row.font, row.size);
-        if (!row.advances && (a || b !== line.length) && Math.abs(actual - estimated) > 0.25)
+    .flatMap((m) => {
+      const parts = segments(pg, m).filter(({ line, a, b }) => !!line.slice(a, b).trim());
+      if (!parts.length) throw Error('geometry');
+      const widest = parts.reduce((one, two) => (one.box.w >= two.box.w ? one : two));
+      return parts.map((part) => {
+        const { box, row, line, a, b } = part;
+        if (
+          !row.advances &&
+          (a || b !== line.length) &&
+          Math.abs(row.displayWidth! - widthOf(line, row.font, row.size)) > 0.25
+        )
           throw Error('geometry');
-        const label = m.mode === 'alias' && !i ? '[' + m.entity.alias + ']' : '';
-        if (label && row.angle) throw Error('geometry');
-        if (box.x < 0 || box.y < 0 || box.x + box.w > w + 0.1 || box.y + box.h > h + 0.1) throw Error('geometry');
-        const size = Math.min(row.size, (box.w - 1) / (0.61 * Math.max(1, label.length)));
-        if (label && size < 5) throw Error('alias-fit');
-        return { box, label, size };
-      }),
-    );
+        const label = m.mode === 'alias' && part === widest ? '[' + m.entity.alias + ']' : '';
+        if (
+          ![box.x, box.y, box.w, box.h].every(Number.isFinite) ||
+          box.w <= 0 ||
+          box.h <= 0 ||
+          box.x < 0 ||
+          box.y < 0 ||
+          box.x + box.w > w + 0.1 ||
+          box.y + box.h > h + 0.1
+        )
+          throw Error('geometry');
+        return { box, label, size: row.size };
+      });
+    });
   function raster() {
     const out = document.createElement('canvas');
     out.width = source.width;
@@ -108,11 +137,6 @@ function rasterSheet(pg: Page, source: HTMLCanvasElement, marks: Mark[], areas: 
       fill(box, 1);
     }
     ctx.fillStyle = 'black';
-    for (const { box, label, size } of masks)
-      if (label) {
-        ctx.font = 'bold ' + size * 2 + 'px Courier';
-        ctx.fillText(label, box.x * 2 + 1, (box.y + box.h * 0.78) * 2);
-      }
     for (const a of areas) fill({ x: a.x * w, y: a.y * h, w: a.w * w, h: a.h * h });
     return out;
   }
@@ -131,12 +155,16 @@ function rasterSheet(pg: Page, source: HTMLCanvasElement, marks: Mark[], areas: 
     for (const { box, label } of masks) cover(box, label ? 2 : 1, 1);
     for (const a of areas) cover({ x: a.x * w, y: a.y * h, w: a.w * w, h: a.h * h }, 1, 0);
     for (let i = 0; i < changes.length; i++) {
-      if (changes[i] === 2) continue;
+      const fill = changes[i] === 2 ? 255 : 0;
       for (let c = 0; c < 3; c++)
-        if (decoded[i * 3 + c] !== (changes[i] === 1 ? 0 : sourceBytes[i * 4 + c])) throw Error('verify');
+        if (decoded[i * 3 + c] !== (changes[i] ? fill : sourceBytes[i * 4 + c])) throw Error('verify');
     }
   }
-  return { scan: true, width: w, height: h, letter: false, ink: [], boxes: [], raster, checkPixels };
+  const ink = masks.flatMap(({ box, label, size }) =>
+    label ? fitAlias(label, box.x, box.y + box.h * 0.76, box.w, Math.min(box.h, size)) : [],
+  );
+  const base = { width: w, height: h, letter: false, ink, boxes: [], checkPixels };
+  return ink.length ? { ...base, scan: false, backdrop: raster() } : { ...base, scan: true, raster };
 }
 async function pdf(d: Entry, marks: Mark[], raster: boolean, check: (bytes: Uint8Array) => void) {
   const complex = d.pages.some((p) => !p.vector);
@@ -170,9 +198,9 @@ async function pdf(d: Entry, marks: Mark[], raster: boolean, check: (bytes: Uint
       } else {
         budget += page.geometry!.width * page.geometry!.height * 4;
         if (budget > 32000000) throw Error('resources');
-        const canvas = await pixels(await source!.getPage(i + 1), 2);
-        sheets.push(rasterSheet(page, canvas, local, areas));
-        expected.push([]);
+        const clean = await cleanPage(await source!.getPage(i + 1), page, local);
+        sheets.push(rasterSheet(clean.page, clean.canvas, local, areas));
+        expected.push(local.filter((m) => m.mode === 'alias').map((m) => '[' + m.entity.alias + ']'));
       }
     }
     const bytes = makePdf(sheets);
@@ -207,6 +235,9 @@ function replaceRuns(runs: WordRun[], offset: number, marks: Mark[]) {
       if (r.image || r.field || r.pageBreak || r.reference) throw Error('structure');
       if (m.start > from) out.push({ ...r, text: r.text.slice(from - pos, m.start - pos) });
       if (m.start >= pos) out.push({ ...r, text: m.mode === 'alias' ? '[' + m.entity.alias + ']' : '████' });
+      // Ein expliziter Word-Zeilenumbruch innerhalb der Auswahl gehört zum Layout.
+      const breaks = r.text.slice(Math.max(m.start - pos, 0), Math.min(m.end, end) - pos).match(/\n/g);
+      if (breaks) out.push({ ...r, text: breaks.join('') });
       from = Math.min(end, m.end);
     }
     if (from < end) out.push({ ...r, text: r.text.slice(from - pos) });
@@ -220,14 +251,22 @@ function transformed(original: WordDocument, d: Entry, marks: Mark[]) {
     if (s.text !== pageText(d, i)) throw Error('structure');
     const local = marks.filter((m) => m.page === i && m.mode !== 'keep');
     const expected = expectedLines(d.pages[i]!, local, true).join('\n');
+    // Sobald ein Listenpräfix betroffen ist, die ganze Folge mit ihren sichtbaren
+    // Nummern ausschreiben. Sonst nummeriert Word die folgenden Punkte neu.
+    const literal = new Set(
+      s.blocks.flatMap((b) =>
+        b.numbering && local.some((m) => m.start < b.offset + b.numbering!.prefix.length && m.end > b.offset)
+          ? [b.numbering.id]
+          : [],
+      ),
+    );
     let offset = 0;
     const blocks = s.blocks.map((b) => {
       const list = local.filter((m) => m.start < b.offset + b.text.length && m.end > b.offset);
-      if (b.numbering && list.some((m) => m.start < b.offset + b.numbering!.prefix.length))
-        throw Error('structure');
+      const numbering = b.numbering && !literal.has(b.numbering.id) ? b.numbering : undefined;
       const runs = replaceRuns(b.runs, b.offset, list);
       const text = runs.map((r) => r.text).join('');
-      const next = { ...b, runs, text, offset };
+      const next = { ...b, runs, text, offset, numbering };
       offset += text.length + 1;
       return next;
     });
@@ -262,9 +301,15 @@ export async function produce(d: Entry, raster: boolean, check: (bytes: Uint8Arr
   check(bytes);
   await verifyDocx(bytes, model, [], AbortSignal.timeout(30000), choices);
   const reopened = await readWord(bytes);
+  const sections = new Map(reopened.sections.map((s) => [s.id, s]));
   if (
+    sections.size !== reopened.sections.length ||
     reopened.sections.length !== model.sections.length ||
-    reopened.sections.some((s, i) => s.text !== model.sections[i]!.text)
+    // ZIP-Reihenfolge ist frei. Kopf/Fuß-Varianten und Noten besitzen eindeutige IDs.
+    model.sections.some((s) => {
+      const actual = sections.get(s.id);
+      return !actual || actual.kind !== s.kind || actual.text !== s.text;
+    })
   )
     throw Error('structure');
   return bytes;

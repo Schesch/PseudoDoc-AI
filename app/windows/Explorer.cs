@@ -20,7 +20,7 @@ using Windows.ApplicationModel;
 [assembly: AssemblyProduct("PseudoDoc Desktop")]
 [assembly: AssemblyCompany("Dr. Alex Laimer")]
 [assembly: AssemblyVersion("0.3.0.1")]
-[assembly: AssemblyInformationalVersion("0.3.0-alpha.2")]
+[assembly: AssemblyInformationalVersion("0.3.0-alpha.3")]
 
 [ComVisible(true), Guid("7F9185B0-CB92-43C5-80A9-92277A4F7B54"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 public interface IExecuteCommand {
@@ -126,7 +126,7 @@ internal static class Program {
     static extern void CoRegisterClassObject(ref Guid id, [MarshalAs(UnmanagedType.IUnknown)] object obj,
         uint context, uint flags, out uint cookie);
     [DllImport("ole32.dll")] static extern int CoRevokeClassObject(uint cookie);
-    static readonly string[] actions = { "quick", "alias", "redact", "text", "edit" };
+    static readonly string[] actions = { "custom", "alias", "redact" };
     public static string Action;
     static readonly ManualResetEvent done = new ManualResetEvent(false);
 

@@ -13,6 +13,10 @@ import type {DecisionItem} from './decisions';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,Download,FileText,PanelRightClose,PanelRightOpen,Redo2,Search,ShieldCheck,Undo2,X} from 'lucide-react';
 import {BrandLockup} from '../brand/BrandLockup';
+// Beim Drehen des Geräts auch nach Dateiannahme keine Bildanfrage auslösen.
+import light from '../brand/pseudodoc-logo.svg?inline';
+import dark from '../brand/pseudodoc-logo-on-dark.svg?inline';
+import symbol from '../brand/pseudodoc-symbol.svg?inline';
 import {brand,contactUrl} from '../brand/config';
 import {editorText,readLocale,locales,type Locale} from '../i18n/editor';
 import {useSession} from './use-session';
@@ -50,13 +54,14 @@ export function Editor() {
  const dispatch=(action:Action)=>{s.dispatch(action);if(['decide','toggle','reclassify','batch','decideTypes','addHits','addBox','addBoxes','removeBox','graphic'].includes(action.type))setToast(true);else if(['undo','reset'].includes(action.type))setToast(false);};
  const [reveal,setReveal]=useState<Reveal|null>(null),[documentReveal,setDocumentReveal]=useState(0);
  const d=decisionText[locale];
+ const [pane,setPane]=useState<'document'|'findings'>('findings');
  const [panel,setPanel]=useState(true),[width,setWidth]=useState<number|null>(null),drag=useRef<{x:number;width:number}|null>(null);
  const grid=useRef<HTMLDivElement>(null),[dragging,setDragging]=useState(false);
  const heading=useRef<HTMLHeadingElement>(null),file=useRef<HTMLInputElement>(null);
  const x=extractCopy[locale],bad=state.pageSupport.filter(p=>!p.analysable);
  const open=(state.status==='ready'||state.status==='exporting')&&!state.report?.delivered,active=open||state.status==='analysing',disabled=state.status==='exporting';
  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
- useEffect(()=>{heading.current?.focus({preventScroll:true});if(!active){setReveal(null);setToast(false);}},[state.status,active]);
+ useEffect(()=>{heading.current?.focus({preventScroll:true});if(!active){setPane('findings');setReveal(null);setToast(false);}},[state.status,active]);
  useEffect(()=>{const warn=(e:BeforeUnloadEvent)=>{if(active&&hasUnexportedWork(state)){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[active,state]);
  useEffect(()=>{
   const hasFiles=(e:DragEvent)=>Array.from(e.dataTransfer?.types??[]).includes('Files');
@@ -74,14 +79,24 @@ export function Editor() {
  const gridWidth=()=>grid.current?.getBoundingClientRect().width??innerWidth;
  const liveWidth=()=>width??gridWidth()*.3;
  const clamp=(next:number)=>Math.round(Math.min(gridWidth()*.55,Math.max(260,next)));
- const focusSearch=()=>{setPanel(true);requestAnimationFrame(()=>document.getElementById('manual-search')?.focus());};
+ const focusSearch=()=>{setPane('findings');setPanel(true);requestAnimationFrame(()=>document.getElementById('manual-search')?.focus());};
  const addSearch=(query:string)=>searchHits(query,state,s.doc.current,s.word.current);
  const textAt=(page:number)=>s.doc.current?.pageText(page)??s.word.current?.sections[page]?.text??'';
  const place=(page:number)=>s.word.current?areaLabel(s.word.current.sections[page]!,s.word.current.sections,locale):t.page+' '+(page+1);
  const items=useMemo(()=>decisions(state,s.doc.current,s.word.current),[state.hits,state.boxes,state.graphicChoices,state.pageSupport,s.doc.current,s.word.current]);
  const locate=(id:string)=>{dispatch({type:'select',id});setPanel(true);setReveal(old=>({id,serial:(old?.serial??0)+1}));};
- const locateFromDocument=(id:string)=>{dispatch({type:'select',id});setPanel(true);setReveal(old=>({id,serial:(old?.serial??0)+1,stayInDocument:true}));};
- const locateInDocument=(id:string)=>{if(state.view==='original')dispatch({type:'view',view:'marks'});dispatch({type:'select',id});setDocumentReveal(n=>n+1);};
+ const locateFromDocument=(id:string)=>{setPane('document');dispatch({type:'select',id});setPanel(true);setReveal(old=>({id,serial:(old?.serial??0)+1,stayInDocument:true}));};
+ const locateInDocument=(id:string)=>{
+  setPane('document');
+  const mobile=matchMedia('(max-width:900px)').matches;
+  if(mobile)setToast(false);
+  // Die Ergebnisansicht enthält für sichtbare Angaben keine Sprungmarke.
+  if(state.view==='original'||(state.view==='result'&&mobile)){
+   dispatch({type:'view',view:'marks'});
+  }
+  dispatch({type:'select',id});
+  setDocumentReveal(n=>n+1);
+ };
  const graphicPreview=(r:DecisionItem):PixelImage|null=>{
   if(s.word.current)return sectionImages(s.word.current.sections[r.page]!).find(im=>im.id===r.region?.imageId)??null;
   const f=s.doc.current?.renderPixels?.(r.page,.5);if(!f||!r.region)return null;
@@ -101,7 +116,7 @@ export function Editor() {
  const f=findingsText[locale];
  if(state.report?.delivered)return <main className="export-done"><h1 ref={heading} tabIndex={-1}>{f.saved}</h1><button className="button primary" onClick={s.close}>{state.sample?st.own:f.next}<ArrowUpRight {...icon}/></button></main>;
 
- return <><header className="editor-header"><button className="brand-link" onClick={()=>{if(end())location.assign(`/${locale}/`);}} aria-label={t.home}><BrandLockup/></button>
+ return <><header className="editor-header"><button className="brand-link" onClick={()=>{if(end())location.assign(`/${locale}/`);}} aria-label={t.home}><BrandLockup compactBelow={640} darkRail={open} assets={{light,dark,symbol}}/></button>
  {open&&<div className="session-tools">
   <button aria-controls="findings-panel" aria-expanded={panel} onClick={()=>setPanel(!panel)}><PanelRightOpen {...icon}/>{t.hits}</button>
   <button disabled={disabled} onClick={focusSearch}><Search {...icon}/>{t.searchLabel}</button>
@@ -122,12 +137,16 @@ export function Editor() {
   </div>
   <div className="export-controls"><PrepareDialog state={state} textAt={textAt} pdf={s.doc.current} locale={locale}/><button className="button primary" data-testid="export" disabled={disabled||!canExport(state)} onClick={()=>void s.download()}>{disabled?t.checking:state.sample?st.download:editorText[locale].export}<Download {...icon}/></button></div>
   <button className="panel-toggle" aria-label={panel?t.hidePanel:t.showPanel} aria-expanded={panel} aria-controls="findings-panel" onClick={()=>setPanel(!panel)}>{panel?<PanelRightClose {...icon}/>:<PanelRightOpen {...icon}/>}<span>{panel?t.hidePanel:t.showPanel}</span></button>
-  {blockers.length>0&&<div className="export-blocker" role="status">{s.doc.current&&bad.length?bad.map(p=><span key={p.page}>{t.page} {p.page+1} · {p.annotation?t.annotation:p.ocr?.reason==='text-layer-mismatch'?x.mismatch:p.ocr?.reason==='low-confidence'?x.low:p.ocr?.reason==='geometry'?t.pdfGeometry:x.generic}</span>):blockers.map(b=>b==='unresolvedGraphics'?d.unknown:t[b==='model'?'modelBlock':b]).join(' · ')}</div>}
+  <div className="mobile-panes segmented" role="group" aria-label={t.document+' / '+t.hits}>
+   <button aria-pressed={pane==='document'} onClick={()=>setPane('document')}>{t.document}</button>
+   <button aria-pressed={pane==='findings'} aria-controls="findings-panel" onClick={()=>setPane('findings')}>{t.hits} ({items.length})</button>
+  </div>
+  {blockers.length>0&&<div className="export-blocker" role="status">{s.doc.current&&bad.length?bad.map(p=><span key={p.page}>{t.page} {p.page+1} | {p.annotation?t.annotation:p.ocr?.reason==='text-layer-mismatch'?x.mismatch:p.ocr?.reason==='low-confidence'?x.low:p.ocr?.reason==='geometry'?t.pdfGeometry:x.generic}</span>):blockers.map(b=>b==='unresolvedGraphics'?d.unknown:t[b==='model'?'modelBlock':b]).join(' | ')}</div>}
  </div>
- <div ref={grid} className={`editor-grid ${panel?'':'collapsed'}`} style={{'--findings-width':width===null?'30%':width+'px'} as React.CSSProperties}>{s.word.current?<WordViewer doc={s.word.current} state={state} dispatch={dispatch} locale={locale} disabled={disabled} onSearch={focusSearch} onLocate={locateFromDocument} reveal={documentReveal}/>:<PdfViewer doc={s.doc.current!} items={items} state={state} dispatch={dispatch} locale={locale} disabled={disabled} onSearch={focusSearch} onLocate={locateFromDocument} reveal={documentReveal}/>}
+ <div ref={grid} data-pane={pane} className={`editor-grid ${panel?'':'collapsed'}`} style={{'--findings-width':width===null?'30%':width+'px'} as React.CSSProperties}>{s.word.current?<WordViewer doc={s.word.current} state={state} dispatch={dispatch} locale={locale} disabled={disabled} onSearch={focusSearch} onLocate={locateFromDocument} reveal={documentReveal}/>:<PdfViewer doc={s.doc.current!} items={items} state={state} dispatch={dispatch} locale={locale} disabled={disabled} onSearch={focusSearch} onLocate={locateFromDocument} reveal={documentReveal}/>}
  {panel&&<div className="resize-handle" role="separator" aria-orientation="vertical" aria-label={t.resizePanel} aria-controls="findings-panel" aria-valuemin={260} aria-valuemax={Math.round(gridWidth()*.55)} aria-valuenow={Math.round(liveWidth())} tabIndex={0} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,width:liveWidth()};}} onPointerMove={e=>{if(drag.current)setWidth(clamp(drag.current.width+drag.current.x-e.clientX));}} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const delta=e.key==='ArrowLeft'?16:-16;setWidth(old=>clamp((old??liveWidth())+delta));}}}/>}
- <Findings items={items} state={state} dispatch={dispatch} locale={locale} disabled={disabled} preview={graphicPreview} counts={counts} textAt={textAt} place={place} onSearch={addSearch} reveal={reveal} onLocate={locateInDocument} open={panel}>{state.sample&&<SampleTasks state={state} items={items} locale={locale} locate={locate} result={()=>dispatch({type:'view',view:'result'})} own={()=>s.close()} download={()=>void s.download()} disabled={disabled}/>}</Findings></div>
- {toast&&<div className="undo-notice" role="status">{kept===1?f.keptOne:kept?f.kept.replace('{n}',String(kept)):f.changed} · <button disabled={disabled||!state.past.length} onClick={()=>dispatch({type:'undo'})}>{t.undo}</button><button aria-label={t.cancel} onClick={()=>setToast(false)}><X size={16}/></button></div>}
+ <Findings items={items} state={state} dispatch={dispatch} locale={locale} disabled={disabled} preview={graphicPreview} counts={counts} textAt={textAt} place={place} onSearch={addSearch} reveal={reveal} onLocate={locateInDocument} open={panel}>{state.sample&&<SampleTasks state={state} items={items} locale={locale} locate={locate} result={()=>{setPane('document');dispatch({type:'view',view:'result'});}} own={()=>s.close()} download={()=>void s.download()} disabled={disabled}/>}</Findings></div>
+ {toast&&<div className="undo-notice" role="status">{kept===1?f.keptOne:kept?f.kept.replace('{n}',String(kept)):f.changed} | <button disabled={disabled||!state.past.length} onClick={()=>dispatch({type:'undo'})}>{t.undo}</button><button aria-label={t.cancel} onClick={()=>setToast(false)}><X size={16}/></button></div>}
  </main>}
  {!active&&<footer className="editor-footer"><span>© {brand.name} / Dr. {brand.provider}</span>{!active&&<button className="quiet" onClick={contact}>{t.contact}<ArrowUpRight {...icon}/></button>}</footer>}</>;
 }

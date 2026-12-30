@@ -138,6 +138,7 @@ export interface GraphicRect {
   h: number;
 }
 export interface Page {
+  wordSectionId?: string;
   lines: string[];
   scan: boolean;
   vector?: boolean;

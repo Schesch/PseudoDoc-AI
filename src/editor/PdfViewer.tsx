@@ -24,6 +24,7 @@ import {entityCategory} from './entity-category';
 export function PdfViewer({doc,state,items,dispatch,locale,disabled,onSearch,onLocate,reveal}:{onSearch:()=>void;reveal:number;onLocate:(id:string)=>void;doc:PdfDocument;state:State;items:DecisionItem[];dispatch:Dispatch<Action>;locale:Locale;disabled:boolean}) {
  const c=directText[locale],t=editorText[locale],g=businessText[locale]; const canvas=useRef<HTMLCanvasElement>(null);
  const [tool,setTool]=useState<ViewerTool>('select'),[zoom,setZoom]=useState(1),[size,setSize]=useState({width:0,height:0}),[painted,setPainted]=useState(-1);
+ const [fitZoom,setFitZoom]=useState<number>();
  const stage=useRef<HTMLDivElement>(null),shown=useRef(0);
  const [drag,setDrag]=useState<PdfBox|null>(null),[renderError,setRenderError]=useState(false);
  const page=state.currentPage,result=state.view==='result';
@@ -65,16 +66,29 @@ export function PdfViewer({doc,state,items,dispatch,locale,disabled,onSearch,onL
  },[doc,page,zoom]);
  useEffect(()=>{if(reveal){setTool('select');const r=regions.find(r=>r.id===state.selectedHitId);if(r)inspect(r);}},[reveal]);
  const dim=doc.pageSize(page),sx=size.width/dim.width||1,sy=size.height/dim.height||1;
- useEffect(()=>{const fitMobile=()=>{
-  // Vorübergehend ausgeblendete oder minimierte Ansichten liefern keine brauchbare Breite.
-  if(innerWidth>=240&&innerWidth<=900&&stage.current&&stage.current.clientWidth>=200)setZoom(Math.max(.15,Math.floor((stage.current.clientWidth-32)/(dim.width*1.25)*100)/100));
- };fitMobile();window.addEventListener('resize',fitMobile);return()=>window.removeEventListener('resize',fitMobile);},[doc,dim.width]);
+ useEffect(()=>{
+  const element=stage.current;
+  if(!element)return;
+  // Ausblenden meldet Breite 0. Bei gleicher Breite den gewählten Zoom behalten.
+  let previousWidth=0;
+  const observer=new ResizeObserver(()=>{
+   const width=element.clientWidth;
+   if(!width||width===previousWidth)return;
+   previousWidth=width;
+   if(innerWidth>900){setFitZoom(undefined);return;}
+   const fit=Math.max(.15,Math.min(2,Math.floor((width-26)/(dim.width*1.25)*100)/100));
+   setFitZoom(fit);
+   setZoom(fit);
+  });
+  observer.observe(element);
+  return ()=>observer.disconnect();
+ },[doc,dim.width]);
  const style=(box:PdfBox)=>({left:box.x0*sx,top:box.y0*sy,width:(box.x1-box.x0)*sx,height:(box.y1-box.y0)*sy});
  const point=(e:React.PointerEvent<HTMLDivElement>)=>{const r=e.currentTarget.getBoundingClientRect();return {x:Math.max(0,Math.min(size.width,(e.clientX-r.left)*size.width/r.width))/sx,y:Math.max(0,Math.min(size.height,(e.clientY-r.top)*size.height/r.height))/sy};};
  function addArea(box:PdfBox){const r=paper.current!.getBoundingClientRect();dispatch({type:'addBox',box:{page,box}});setTool('select');setArea({index:state.boxes.length,fresh:true,anchor:{rect:new DOMRect(r.left+box.x0*sx,r.top+box.y1*sy,1,1),target:paper.current,fixedRect:true}});}
  const otherMasks=detail?rows.filter(r=>r.id!==detail.region.id).flatMap(r=>r.boxes).map(b=>({x0:Math.max(b.x0,detail.region.box.x0),y0:Math.max(b.y0,detail.region.box.y0),x1:Math.min(b.x1,detail.region.box.x1),y1:Math.min(b.y1,detail.region.box.y1)})).filter(b=>b.x0<b.x1&&b.y0<b.y1):[];
  return <section className="pdf-viewer" aria-label="PDF">
-  <ViewerToolbar onSearch={onSearch} state={state} dispatch={dispatch} locale={locale} disabled={disabled} tool={tool} onTool={setTool} zoom={zoom} setZoom={setZoom}/>
+  <ViewerToolbar onSearch={onSearch} state={state} dispatch={dispatch} locale={locale} disabled={disabled} tool={tool} onTool={setTool} zoom={zoom} fitZoom={fitZoom} setZoom={setZoom}/>
   <div className="document-stage" ref={stage}>
    {renderError?<p role="alert">{t.invalidPdf}</p>:null}
    <div ref={paper} tabIndex={-1} className="paper" style={{width:size.width||744,height:size.height||1053}}><canvas ref={canvas} style={{visibility:painted===page?'visible':'hidden'}} aria-label={`${t.page} ${page+1}`} />

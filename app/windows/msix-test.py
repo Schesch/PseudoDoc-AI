@@ -19,10 +19,10 @@ def check_manifest(image, expected):
     manifest = image / "AppxManifest.xml"
     check(msix.identity(manifest) == expected, "Identität oder Version abweichend")
     root = ET.parse(manifest).getroot()
-    check({n.get("Name") for n in root.findall("{*}Capabilities/*")} ==
-          {"runFullTrust", "unvirtualizedResources"}, "Berechtigungen")
-    check([n.text for n in root.findall(".//{*}ExcludedDirectory")] ==
-          [r"$(KnownFolder:LocalAppData)\PseudoDoc"], "Speicherbereich")
+    check([n.get("Name") for n in root.findall("{*}Capabilities/*")] == ["runFullTrust"], "Berechtigungen")
+    check(not any("virtualization" in node.tag.lower() or "Excluded" in node.tag for node in root.iter()),
+          "Keine Ausnahme für Dateien oder Registry zulassen")
+    check([v[0] for v in msix.verbs] == ["custom", "alias", "redact"], "Explorer-Aktionen")
     check({n.get("Language") for n in root.findall("{*}Resources/*")} == {"de-DE", "it-IT", "en-US"}, "Sprachen")
     startup = root.find(".//{*}StartupTask")
     check(startup.get("Enabled") == "false" and startup.get("TaskId") == "PseudoDocLogin", "Autostart")
@@ -77,7 +77,7 @@ def test(package, shell):
         check_manifest(image, report["identity"])
         trusted(sdk, image / VENDOR)
         subprocess.run(["node", HERE / "harden.mjs", image], check=True)
-        print(f"{msix.FAMILY} · {len(files)} Dateien · {package.stat().st_size} Bytes · 5 COM-Aktionen")
+        print(f"{msix.FAMILY} · {len(files)} Dateien · {package.stat().st_size} Bytes · 3 COM-Aktionen")
         if shell:
             # Nur wenn Rechner und Richtlinien diesen expliziten Entwicklertest erlauben.
             harness = folder / "MenuTest.exe"

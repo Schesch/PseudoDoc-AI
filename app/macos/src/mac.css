@@ -47,10 +47,6 @@
   margin: 0 6px;
   padding: 0;
 }
-.mx-app .brand-symbol {
-  width: 32px;
-  height: 32px;
-}
 .mx-app .sidebar nav {
   display: grid;
   gap: 6px;

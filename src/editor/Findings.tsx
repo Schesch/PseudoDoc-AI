@@ -38,7 +38,7 @@ export function Findings({items,state,dispatch,locale,disabled,onSearch,reveal,o
   <button className="hit-name" disabled={disabled} onClick={()=>onLocate(r.id)}><small>{place(r.page)}</small>{r.region?.text??u.unreadable}</button>
   <button aria-label={r.active?f.oneKeep:f.oneRedact} disabled={disabled} onClick={()=>dispatch({type:'graphic',id:r.id,choice:{mode:r.active?'keep':'remove',boxes:[]}})}>{r.active?<EyeOff size={17}/>:<Eye size={17}/>}</button>{r.conflict&&<p className="overlap-note">{d.overlap}</p>}
  </div>;
- return <aside className="findings" id="findings-panel" hidden={!open}>
+ return <aside className="findings" id="findings-panel">
   {children}<div className="findings-title"><h2>{t.hits}</h2></div>
   <p className="findings-count" data-testid="findings-count" data-count={counts.redacted}><span>{u.markCount.replace('{n}',String(counts.redacted))}</span><span>{f.visible.replace('{n}',String(counts.visible))}</span></p>
   <form className="manual-search" onSubmit={event=>{event.preventDefault();if(query.trim())setResults(onSearch(query));}}>
@@ -55,7 +55,7 @@ export function Findings({items,state,dispatch,locale,disabled,onSearch,reveal,o
   </details>}</div>
   <div hidden aria-hidden="true">{items.map(r=><span key={r.id} data-decision={describeDecision(r)}/>)}</div>
   <div className="hit-list" ref={list} data-testid="hit-list">{visible.map(group=><FindingGroup key={group.key} group={group} onlyVisible={filter==='exceptions'} rows={items} selected={state.selectedHitId} dispatch={dispatch} locale={locale} disabled={disabled} places={places} place={place} textAt={textAt} onLocate={onLocate} reveal={reveal}/>)}
-   {[false,true].map(sensitive=>{const entries=technical.filter(r=>(r.region?.reason==='sensitive')===sensitive);return entries.length>0&&<details className="technical-list" key={String(sensitive)}><summary>{sensitive?f.imageText:f.unclear} ({entries.length})</summary>{[...new Set(entries.map(r=>r.page))].map(p=><details key={p} data-technical-page={p}><summary>{place(p)} · {entries.filter(r=>r.page===p).length}</summary>{entries.filter(r=>r.page===p).map(technicalRow)}</details>)}</details>;})}
+   {[false,true].map(sensitive=>{const entries=technical.filter(r=>(r.region?.reason==='sensitive')===sensitive);return entries.length>0&&<details className="technical-list" key={String(sensitive)}><summary>{sensitive?f.imageText:f.unclear} ({entries.length})</summary>{[...new Set(entries.map(r=>r.page))].map(p=><details key={p} data-technical-page={p}><summary>{place(p)} | {entries.filter(r=>r.page===p).length}</summary>{entries.filter(r=>r.page===p).map(technicalRow)}</details>)}</details>;})}
    {showOther&&<CustomAreas state={state} locale={locale} disabled={disabled} dispatch={dispatch} onLocate={onLocate} place={place}/>}
    <GraphicsList reveal={reveal} items={graphicItems} locale={locale} dispatch={dispatch} onLocate={onLocate} preview={preview} disabled={disabled} place={place}/>
    {!visible.length&&!graphicItems.length&&!(showOther&&state.boxes.length)&&<p className="small">{d.empty}</p>}

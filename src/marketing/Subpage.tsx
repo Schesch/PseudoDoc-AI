@@ -14,10 +14,10 @@ function DownloadPage({ lang }: { lang: Locale }) {
   const mobile = useMobileDownload();
   const [win, setWin] = useState<boolean>();
   useEffect(() => setWin(new URLSearchParams(location.search).get('os') === 'windows'), []);
-  const { tag, macSha256, windowsPublished } = desktopRelease;
+  const { tag, macFile, macSha256, windowsPublished } = desktopRelease;
   const source = brand.sourceUrl;
   const macUrl = source && macSha256 && /^[a-f0-9]{64}$/.test(macSha256)
-    ? source + '/releases/download/' + tag + '/PseudoDoc-macOS-arm64.zip'
+    ? source + '/releases/download/' + tag + '/' + macFile
     : null;
   const download = win
     ? windowsPublished ? 'https://apps.microsoft.com/detail/9P6HWRW5HJGF' : null
@@ -65,7 +65,7 @@ function DownloadPage({ lang }: { lang: Locale }) {
                   <p>{win ? p.storeHelp : p.macHelp}</p>
                   <a className="button native-download" href={download}>
                     <Download size={18} />
-                    {win ? 'Windows · Microsoft Store' : 'macOS · Apple silicon (ZIP)'}
+                    {win ? 'Windows | Microsoft Store' : 'macOS | Apple silicon (DMG)'}
                   </a>
                   {!win && <p className="fine checksum">SHA-256 <code>{macSha256}</code></p>}
                 </>
@@ -81,7 +81,7 @@ function DownloadPage({ lang }: { lang: Locale }) {
             </div>
             {brand.sourceUrl && (
               <p className="fine">
-                <a href={brand.sourceUrl + '/tree/' + tag}>{p.release} · GitHub</a>
+                <a href={brand.sourceUrl + '/tree/' + tag}>{p.release}</a>
               </p>
             )}
             <section className="web-install">
@@ -143,11 +143,14 @@ export function Subpage({ lang, kind }: { lang: Locale; kind: Exclude<PageKind, 
         <>
           <h2>Desktop</h2>
           <p>{p.local}</p>
+          <p><strong>Windows · Microsoft Store</strong><br />{p.windowsPrivacy}</p>
+          <p><strong>macOS</strong><br />{p.macPrivacy}</p>
+          <p>{p.external}</p>
           <h2>Web</h2>
           {notices[lang].privacy.map((t) => (
             <p key={t}>{t}</p>
           ))}
-          <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare · {c.privacy}</a></p>
+          <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare | {c.privacy}</a></p>
           <a href={pagePath(lang, 'provider')}>{c.provider}</a>
         </>
       )}

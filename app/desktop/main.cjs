@@ -10,8 +10,12 @@ const mac = process.platform === 'darwin' && app.isPackaged;
 const windows = process.platform === 'win32';
 const native = mac || windows;
 const explorer = windows ? require('./explorer.cjs') : null;
-if (windows && !app.commandLine.hasSwitch('user-data-dir')) {
-  const local = join(process.env.LOCALAPPDATA, 'PseudoDoc');
+if (windows && (process.windowsStore || !app.commandLine.hasSwitch('user-data-dir'))) {
+  // Das MSIX erhält einen eigenen, von Windows verwalteten Speicher. Keine
+  // Dateien der früheren Testinstallation öffnen, verschieben oder löschen.
+  const local = process.windowsStore
+    ? join(process.env.LOCALAPPDATA, 'Packages', 'Dr.AlexLaimer.PseudoDocDesktop_srrfdtmnjzryc', 'LocalState')
+    : join(process.env.LOCALAPPDATA, 'PseudoDoc');
   require('node:fs').mkdirSync(local, { recursive: true });
   app.setPath('userData', local);
   app.setPath('sessionData', local);
@@ -73,6 +77,7 @@ async function writeNewFile(path, bytes) {
 }
 
 async function start() {
+  if (mac && !require('./install.cjs')(app, dialog)) return;
   const bridge = mac ? require('./services.node') : explorer;
   const allowed = await files();
   const ram = session.fromPartition('pseudodoc', { cache: false });

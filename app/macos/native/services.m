@@ -1,6 +1,43 @@
 #import <AppKit/AppKit.h>
 #import <node_api.h>
 #import <UserNotifications/UserNotifications.h>
+#import <stdio.h>
+
+// Nur das laufende Bundle kopieren, nie einen Pfad aus einem Dokument oder
+// Renderer. Die App wird erst nach der vollständigen Kopie sichtbar.
+static NSString *installIn(NSString *directory) {
+    NSFileManager *fm = NSFileManager.defaultManager;
+    NSURL *parent = [NSURL fileURLWithPath:directory isDirectory:YES];
+    NSURL *dest = [parent URLByAppendingPathComponent:@"PseudoDoc.app"];
+    if ([fm fileExistsAtPath:dest.path]) return @"exists";
+    NSString *name = [@".PseudoDoc-" stringByAppendingString:NSUUID.UUID.UUIDString];
+    NSURL *temp = [parent URLByAppendingPathComponent:name];
+    if (![fm createDirectoryAtURL:temp withIntermediateDirectories:NO
+                        attributes:@{NSFilePosixPermissions:@0700} error:nil]) return @"failed";
+    NSURL *copy = [temp URLByAppendingPathComponent:@"PseudoDoc.app"];
+    NSString *result = @"failed";
+    if ([fm copyItemAtURL:NSBundle.mainBundle.bundleURL toURL:copy error:nil]) {
+        // Auch bei gleichzeitigem Installationsversuch nichts ersetzen.
+        if (renamex_np(copy.fileSystemRepresentation, dest.fileSystemRepresentation, RENAME_EXCL) == 0)
+            result = @"installed";
+        else if (errno == EEXIST) result = @"exists";
+    }
+    [fm removeItemAtURL:temp error:nil];
+    return result;
+}
+
+static napi_value install(napi_env env, napi_callback_info info) {
+    napi_value arg, result;
+    size_t count = 1, size = 0;
+    char bytes[PATH_MAX+1];
+    napi_get_cb_info(env, info, &count, &arg, NULL, NULL);
+    NSString *status = @"failed";
+    if (count && napi_get_value_string_utf8(env, arg, bytes, sizeof(bytes), &size) == napi_ok &&
+        size > 0 && size < PATH_MAX && bytes[0] == '/' && strlen(bytes) == size)
+        status = installIn([NSString stringWithUTF8String:bytes]);
+    napi_create_string_utf8(env, status.UTF8String, NAPI_AUTO_LENGTH, &result);
+    return result;
+}
 
 // Der Dienst arbeitet nur auf dem übergebenen Pasteboard. Dokumente werden erst nach dem Modellstart gelesen.
 static NSMutableArray *jobs;
@@ -9,7 +46,7 @@ static id provider;
 @end
 @implementation PDService
 - (void)processSelection:(NSPasteboard *)board userData:(NSString *)action error:(NSString **)error {
-    if (![@[@"quick",@"alias",@"redact",@"text",@"edit"] containsObject:action] || jobs.count >= 32) {
+    if (![@[@"custom",@"alias",@"redact"] containsObject:action] || jobs.count >= 32) {
         *error = NSLocalizedString(@"Unavailable", nil);
         return;
     }
@@ -87,11 +124,12 @@ static napi_value init(napi_env env,napi_value exports) {
     NSApp.servicesProvider=provider;
     NSRegisterServicesProvider(provider,@"PseudoDoc");
     napi_property_descriptor methods[]={
+        {"install",NULL,install,NULL,NULL,NULL,napi_default,NULL},
         {"notifications",NULL,notifications,NULL,NULL,NULL,napi_default,NULL},
         {"next",NULL,next,NULL,NULL,NULL,napi_default,NULL},
         {"copyFiles",NULL,copyFiles,NULL,NULL,NULL,napi_default,NULL}
     };
-    napi_define_properties(env,exports,3,methods);
+    napi_define_properties(env,exports,sizeof(methods)/sizeof(methods[0]),methods);
     return exports;
 }
 NAPI_MODULE(services,init)

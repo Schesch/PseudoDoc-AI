@@ -10,7 +10,7 @@ const test = process.argv[2] ?? 'smoke';
 const exe = process.env.PSEUDODOC_TEST_STAGE === '1'
   ? join(readFileSync(join(here,'.work/stage.txt'), 'utf8').trim(), 'PseudoDoc.exe')
   : join(process.env.LOCALAPPDATA, 'Programs', 'PseudoDoc', 'PseudoDoc.exe');
-if (!['smoke','settings','projects','integrity','office','layout','complex','samples','screens','batch','isolation','menu','packaged'].includes(test))
+if (!['smoke','settings','projects','integrity','office','layout','complex','samples','screens','batch','isolation','menu','packaged','position','dense','roundtrip'].includes(test))
   throw Error('Unbekannter Test');
 if (['layout','office','complex'].includes(test)) {
   for (const name of ['layout','office']) {
@@ -38,10 +38,10 @@ registerHooks({
       change("join(here, 'out.nosync/PseudoDoc.app/Contents/MacOS/PseudoDoc')", JSON.stringify(exe));
       change('timeout: 30000', 'timeout: 60000');
       if (test === 'batch') {
-        // Node zählt lokale Named Pipes mit. Nur die acht im Test erzeugten und
+        // Node zählt lokale Named Pipes mit. Nur die sechs im Test erzeugten und
         // separat als Pipe verifizierten Verbindungen dürfen vorkommen.
         change('expect(urls.length + connects).toBe(0);',
-          'expect(urls.length).toBe(0); expect(connects).toBe(8);');
+          'expect(urls.length).toBe(0); expect(connects).toBe(6);');
       }
     } else if (url.endsWith('/samples.mjs')) {
       change("fileURLToPath(new URL('../.work/', import.meta.url))", JSON.stringify(join(here,'.work')));

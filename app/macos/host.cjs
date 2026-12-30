@@ -4,7 +4,7 @@ const { join, basename, extname, parse } = require('node:path');
 const fs = require('node:fs/promises');
 const { constants } = require('node:fs');
 const { randomUUID } = require('node:crypto');
-const actions = ['quick', 'text', 'edit', 'redact', 'alias'];
+const actions = ['custom', 'redact', 'alias'];
 const valid = (name) => /\.(pdf|docx|dotx|xml)$/i.test(name);
 function resultName(input, n) {
   const suffix =
@@ -339,6 +339,51 @@ module.exports = ({ win, bridge, trusted, writes, writeNewFile, sealed, locale }
         return true;
       }
       if (op === 'copy') return copy();
+      if (op === 'uninstall') {
+        if (quitting || !ready || active || busy || pending.length || writes.size || arg !== undefined)
+          return { error: true };
+        // Ausschließlich das gerade laufende Paket, niemals einen IPC-Pfad entfernen.
+        const bundle = join(process.execPath, '../../..');
+        if (!app.isPackaged || !bundle.endsWith('.app') ||
+            process.execPath !== join(bundle, 'Contents/MacOS/PseudoDoc') ||
+            app.getAppPath() !== join(bundle, 'Contents/Resources/app') ||
+            await fs.realpath(bundle) !== bundle) throw Error();
+        const cancel = t('Abbrechen', 'Annulla', 'Cancel');
+        const uninstall = t('Daten löschen und deinstallieren', 'Elimina i dati e disinstalla', 'Delete data and uninstall');
+        const choice = dialog.showMessageBoxSync(win, {
+          type: 'warning', buttons: [cancel, uninstall], defaultId: 0, cancelId: 0,
+          message: t('PseudoDoc deinstallieren?', 'Disinstallare PseudoDoc?', 'Uninstall PseudoDoc?'),
+          detail: t(
+            'Alle lokalen Projekte, Originalkopien, Bearbeitungen, Bibliotheken, Zuordnungen und Einstellungen werden endgültig gelöscht. Externe Originale, Exporte und Backups bleiben erhalten. Die App wird in den Papierkorb verschoben.',
+            'Tutti i progetti locali, le copie degli originali, le modifiche, le librerie, le associazioni e le impostazioni saranno eliminati definitivamente. Originali esterni, esportazioni e backup resteranno intatti. L’app sarà spostata nel Cestino.',
+            'All local projects, original copies, edits, libraries, mappings and settings will be permanently deleted. External originals, exports and backups are kept. The app will move to the Trash.',
+          ),
+        });
+        if (choice !== 1) return false;
+        quitting = true;
+        try {
+          if (app.getLoginItemSettings().openAtLogin) app.setLoginItemSettings({ openAtLogin: false });
+          await storage.erase();
+        } catch (error) {
+          quitting = false;
+          throw error;
+        }
+        try {
+          await shell.trashItem(bundle);
+        } catch {
+          dialog.showMessageBoxSync(win, {
+            type: 'warning',
+            message: t(
+              'Lokale Daten gelöscht. Bitte die App nach dem Beenden im Finder in den Papierkorb verschieben.',
+              'Dati locali eliminati. Dopo la chiusura sposta l’app nel Cestino con il Finder.',
+              'Local data deleted. After the app closes, move it to the Trash in Finder.',
+            ),
+          });
+        }
+        drained = true;
+        app.quit();
+        return true;
+      }
       if (op === 'clear') {
         folder = '';
         latest = [];
@@ -364,7 +409,7 @@ module.exports = ({ win, bridge, trusted, writes, writeNewFile, sealed, locale }
       if (
         op === 'write' &&
         !job.cancel &&
-        ['quick', 'redact', 'alias'].includes(job.action) &&
+        ['custom', 'redact', 'alias'].includes(job.action) &&
         Number.isInteger(arg.index) &&
         job.paths[arg.index]
       ) {

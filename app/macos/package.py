@@ -47,7 +47,7 @@ def configure(bundle, suffix=""):
     name = original.replace("Electron", "PseudoDoc", 1)
     (contents / "MacOS" / original).rename(contents / "MacOS" / name)
     info.update(CFBundleExecutable=name, CFBundleName=name, CFBundleDisplayName=name,
-                CFBundleIdentifier=identifier + suffix, CFBundleVersion="3",
+                CFBundleIdentifier=identifier + suffix, CFBundleVersion="4",
                 CFBundleShortVersionString=version.split("-")[0])
     if not suffix:
         register(info, contents / "Resources")

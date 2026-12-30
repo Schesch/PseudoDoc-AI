@@ -1,5 +1,5 @@
 /** Minimale PDF aus Objekten (Standardschrift, bekannte Positionen). */
-function pdf(objects) {
+export function pdf(objects) {
   let s = '%PDF-1.4\n';
   const offsets = [0];
   objects.forEach((b, i) => {
@@ -22,11 +22,25 @@ function pdf(objects) {
     '\n%%EOF\n';
   return Buffer.from(s);
 }
-export function digital({ annotated = false, lines = ['Qf-Testfaden KG liefert sieben Teile.', 'Die Lieferung ist bereit.'] } = {}) {
+export function digital({
+  annotated = false,
+  spacing = false,
+  link = 'note',
+  lines = ['Qf-Testfaden KG liefert sieben Teile.', 'Die Lieferung ist bereit.'],
+} = {}) {
   const content = [
     '30 475 25 4 re f',
     '30 466 14 3 re f',
-    ...lines.map((s, i) => 'BT /F 12 Tf 1 0 0 1 30 ' + (420 - i * 30) + ' Tm (' + s + ') Tj ET'),
+    ...lines.map(
+      (s, i) =>
+        'BT /F 12 Tf ' +
+        (spacing ? '0.35 Tc 93 Tz ' : '') +
+        '1 0 0 1 30 ' +
+        (420 - i * 30) +
+        ' Tm (' +
+        s +
+        ') Tj ET',
+    ),
   ].join('\n');
   return pdf([
     '<< /Type /Catalog /Pages 2 0 R >>',
@@ -36,7 +50,15 @@ export function digital({ annotated = false, lines = ['Qf-Testfaden KG liefert s
       ' >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
     '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream',
-    ...(annotated ? ['<< /Type /Annot /Subtype /Text /Rect [10 10 30 30] /Contents (Fiktiver Hinweis) >>'] : []),
+    ...(annotated
+      ? [
+          link !== 'note'
+            ? '<< /Type /Annot /Subtype /Link /Rect [20 420 55 440] /Border [0 0 ' +
+              (link === 'plain' ? '0' : '1') +
+              '] /A << /S /URI /URI (https://example.invalid/) >> >>'
+            : '<< /Type /Annot /Subtype /Text /Rect [10 10 30 30] /Contents (Fiktiver Hinweis) >>',
+        ]
+      : []),
   ]);
 }
 export async function file(p, button, files) {

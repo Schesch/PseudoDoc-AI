@@ -1,3 +1,4 @@
+import { paintedPage } from './painted';
 import { OPS, type PDFPageProxy } from 'pdfjs-dist';
 import { plan, type Sheet } from '../../pro/src/layout';
 import { equalPixels, makePdf, openPdf, pixels } from '../../pro/src/pdf';
@@ -41,7 +42,8 @@ async function graphics(page: PDFPageProxy, removed: Region[]) {
   // Bei einer Auswahl nur eindeutig getrennte Pfade im untransformierten
   // Koordinatensystem erhalten. Auch unsichtbare/überdeckte Pfade mitzählen.
   const height = page.view[3]!;
-  if (removed.length && (page.rotate || page.userUnit !== 1 || page.view[0] !== 0 || page.view[1] !== 0)) return;
+  if (removed.length && (page.rotate || page.userUnit !== 1 || page.view[0] !== 0 || page.view[1] !== 0))
+    return;
   let stroke = 1,
     miter = 10,
     comparisons = 0;
@@ -106,7 +108,9 @@ async function graphics(page: PDFPageProxy, removed: Region[]) {
       const pad = end === 'f' || end === 'f*' ? 1 : 1 + stroke * miter;
       if (
         (comparisons += removed.length) > 500000 ||
-        removed.some((b) => x0 - pad <= b.x + b.w && x1 + pad >= b.x && y0 - pad <= b.y + b.h && y1 + pad >= b.y)
+        removed.some(
+          (b) => x0 - pad <= b.x + b.w && x1 + pad >= b.x && y0 - pad <= b.y + b.h && y1 + pad >= b.y,
+        )
       )
         return;
       result.push(end);
@@ -153,7 +157,8 @@ async function backdrop(src: PDFPageProxy, areas: Area[], sheet: Sheet, removed:
     for (const [x, y, r, b] of rects)
       for (let row = y; row < b; row++) {
         const start = (row * image.width + x) * 3;
-        for (let pos = start; pos < start + (r - x) * 3; pos++) if (decoded[pos] !== 255) throw Error('verify');
+        for (let pos = start; pos < start + (r - x) * 3; pos++)
+          if (decoded[pos] !== 255) throw Error('verify');
       }
   };
   return image;
@@ -180,7 +185,12 @@ export async function decorate(
 }
 export async function reconstruct(src: PDFPageProxy, page: Page) {
   const g = page.geometry!;
-  if (page.scan || g.rows.some((r) => r.uncertain || r.angle) || g.width * g.height * 4 > 8000000) return;
+  if (page.scan || g.rows.some((r) => r.uncertain) || g.width * g.height * 4 > 8000000) return;
+  if (g.rows.some((r) => r.angle)) {
+    if (g.rows.some((r) => (r.angle ?? 0) % 90)) await measureRows(src, page);
+    return;
+  }
+  // Beide Vergleichsbilder mit exakt demselben, unveränderten Renderpfad erzeugen.
   const original = await pixels(src, 2);
   for (const mode of ['paths', 'mixed'] as const) {
     const sheet = plan(page, []);
@@ -197,4 +207,16 @@ export async function reconstruct(src: PDFPageProxy, page: Page) {
       /* Die Seite bleibt bis zum erfolgreichen Bildvergleich im bisherigen Ausgabemodus. */
     }
   }
+  await measureRows(src, page);
+}
+async function measureRows(src: PDFPageProxy, page: Page) {
+  const { result } = await paintedPage(src, page);
+  const g = page.geometry!;
+  if (!result) {
+    for (const row of g.rows) if ((row.angle ?? 0) % 90) row.uncertain = true;
+    return;
+  }
+  result.advances.forEach((v, i) => {
+    if (v) g.rows[i]!.advances = v;
+  });
 }

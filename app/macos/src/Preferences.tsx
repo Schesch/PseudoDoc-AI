@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { macDesktop } from '../../pro/src/desktop';
 import { ArrowUpRight, Check, LockKeyhole, SlidersHorizontal } from 'lucide-react';
 import { categories, categoryName, type Translate } from '../../pro/src/types';
 
@@ -137,7 +138,9 @@ export function Detection(props: RuleProps) {
           </p>
         </section>
         <section className="mx-card dark stack">
-          <h2>{t('Individuelle Modellentwicklung', 'Sviluppo personalizzato', 'Custom model development')}</h2>
+          <h2>
+            {t('Individuelle Modellentwicklung', 'Sviluppo personalizzato', 'Custom model development')}
+          </h2>
           <p>
             <AuthorLink />{' '}
             {t(
@@ -189,35 +192,39 @@ export function Settings({ o, t, set, projects, info, action }: Props) {
           <h2>{t('Schnellverarbeitung', 'Elaborazione rapida', 'Quick processing')}</h2>
           <small>
             {t(
-              'Für Dateien, die Sie im Finder über Rechtsklick → Dienste verarbeiten.',
-              'Per i file elaborati nel Finder con clic destro → Servizi.',
-              'For files processed in Finder via right-click → Services.',
+              'Im Finder unter Rechtsklick → Dienste verwendet „Benutzerdefiniert“ die eingestellten Kategorien.',
+              'Nel Finder con clic destro → Servizi. “Personalizzato” usa le categorie configurate.',
+              'In Finder via right-click → Services. “Custom” uses your configured categories.',
             )}
           </small>
           {field(
-            t('Profil', 'Profilo', 'Profile'),
+            macDesktop ? t('Kategorien', 'Categorie', 'Categories') : t('Profil', 'Profilo', 'Profile'),
             <select
-              value={o.linked ? 'linked' : o.fast.profile}
+              value={o.linked ? 'linked' : macDesktop ? 'custom' : o.fast.profile}
               onChange={(e) =>
                 set({
                   ...o,
                   linked: e.target.value === 'linked',
-                  fast: e.target.value === 'linked' ? o.fast : { ...o.fast, profile: e.target.value as Profile },
+                  fast:
+                    e.target.value === 'linked' ? o.fast : { ...o.fast, profile: e.target.value as Profile },
                 })
               }
             >
               <option value="linked">{t('Wie auf der Startseite', 'Come in Home', 'Same as Home')}</option>
-              {(['redact', 'alias', 'custom'] as Profile[]).map((p) => (
+              {((macDesktop ? ['custom'] : ['redact', 'alias', 'custom']) as Profile[]).map((p) => (
                 <option key={p} value={p}>
                   {profileName(p, t)}
                 </option>
               ))}
             </select>,
           )}
-          {!o.linked && o.fast.profile === 'custom' && (
-            <Categories r={o.fast} set={(fast) => set({ ...o, fast })} t={t} />
+          {!o.linked && (macDesktop || o.fast.profile === 'custom') && (
+            <Categories r={{ ...o.fast, profile: 'custom' }} set={(fast) => set({ ...o, fast })} t={t} />
           )}
-          {toggle('global', t('Globale Bibliothek verwenden', 'Usa biblioteca globale', 'Use global library'))}
+          {toggle(
+            'global',
+            t('Globale Bibliothek verwenden', 'Usa biblioteca globale', 'Use global library'),
+          )}
           {field(
             t('Projektbibliothek', 'Biblioteca progetto', 'Project library'),
             <select value={o.source} onChange={(e) => set({ ...o, source: e.target.value })}>
@@ -232,8 +239,14 @@ export function Settings({ o, t, set, projects, info, action }: Props) {
               )}
             </select>,
           )}
-          {toggle('preview', t('Vor dem Speichern Ergebnis zeigen', 'Mostra anteprima', 'Preview before saving'))}
-          {toggle('reveal', t('Ergebnisordner öffnen', 'Apri la cartella dei risultati', 'Open results folder'))}
+          {toggle(
+            'preview',
+            t('Vor dem Speichern Ergebnis zeigen', 'Mostra anteprima', 'Preview before saving'),
+          )}
+          {toggle(
+            'reveal',
+            t('Ergebnisordner öffnen', 'Apri la cartella dei risultati', 'Open results folder'),
+          )}
         </section>
         <section className="mx-card stack">
           <h2>{t('Ausgabeordner', 'Cartella di destinazione', 'Destination')}</h2>
@@ -278,10 +291,14 @@ export function Settings({ o, t, set, projects, info, action }: Props) {
         <section className="mx-card stack">
           <h2>{t('Weitere Optionen', 'Altre opzioni', 'More options')}</h2>
           {toggle(
-            'raster',
-            t('Bildausgabe als Ersatz erlauben', 'Consenti immagini come alternativa', 'Allow image fallback'),
+            'imageFallback',
             t(
-              'Nur wenn der Text nicht nachgebaut werden kann. Diese Seiten verlieren die Textsuche.',
+              'Bildausgabe als Ersatz erlauben',
+              'Consenti immagini come alternativa',
+              'Allow image fallback',
+            ),
+            t(
+              'Nur bei Bedarf. Der Originaltext dieser Seiten ist danach nicht mehr durchsuchbar.',
               'Le pagine interessate non saranno ricercabili.',
               'Affected pages will no longer be searchable.',
             ),
@@ -300,7 +317,10 @@ export function Settings({ o, t, set, projects, info, action }: Props) {
       <aside className="stack">
         <section className="mx-card stack">
           <h2>macOS</h2>
-          {toggle('services', t('Finder-Aufträge annehmen', 'Accetta richieste Finder', 'Accept Finder jobs'))}
+          {toggle(
+            'services',
+            t('Finder-Aufträge annehmen', 'Accetta richieste Finder', 'Accept Finder jobs'),
+          )}
           <small>
             {t(
               'macOS steuert die Sichtbarkeit im Menü „Dienste“.',
@@ -348,9 +368,33 @@ export function Settings({ o, t, set, projects, info, action }: Props) {
               'Local originals and projects have no additional app encryption. System backups may include them.',
             )}
           </p>
+          <small className="mx-note">
+            {macDesktop
+              ? t(
+                  'Zum Löschen aller lokalen App-Daten hier deinstallieren. Beim Verschieben der App im Finder bleiben die Daten erhalten.',
+                  'Disinstalla da qui per eliminare i dati locali. Spostare l’app nel Finder lascia i dati sul Mac.',
+                  'Uninstall here to delete local app data. Moving the app in Finder leaves the data on your Mac.',
+                )
+              : info.store
+                ? t(
+                    'Bei der Deinstallation löscht Windows alle lokalen Daten dieser Store-App. Projekte und Bibliotheken vorher sichern. Externe Dateien bleiben erhalten.',
+                    'La disinstallazione elimina tutti i dati locali dell’app dello Store. Salva prima progetti e librerie. I file esterni restano intatti.',
+                    'Uninstalling deletes all local data for this Store app. Back up projects and libraries first. External files are kept.',
+                  )
+                : t(
+                    'Vor der Deinstallation der MSI-Version hier alle lokalen Daten löschen.',
+                    'Elimina qui i dati locali prima di disinstallare la versione MSI.',
+                    'Delete local data here before uninstalling the MSI version.',
+                  )}
+          </small>
           <button className="secondary danger" onClick={() => action('clear')}>
             {t('Alle lokalen Daten löschen', 'Elimina tutti i dati locali', 'Delete all local data')}
           </button>
+          {macDesktop && (
+            <button className="secondary danger" onClick={() => action('uninstall')}>
+              {t('PseudoDoc deinstallieren …', 'Disinstalla PseudoDoc …', 'Uninstall PseudoDoc…')}
+            </button>
+          )}
         </section>
       </aside>
     </div>

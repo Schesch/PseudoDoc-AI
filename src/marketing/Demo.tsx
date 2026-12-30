@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
-import type { Locale } from '../i18n/editor';
+import { categoryName, type Locale } from '../i18n/editor';
 import { sampleText } from '../i18n/sample';
 import findings from '../generated/demo-findings.json';
 import { copy } from './copy';
@@ -101,8 +101,10 @@ function Example({
           .map((m) => raw.slice(m.start, m.end)),
       ),
     ];
-    const label = hit.kind === 'firm' ? c.company : d.labels[hit.kind][0];
-    return '[' + label + ' ' + (values.indexOf(raw.slice(hit.start, hit.end)) + 1) + ']';
+    const mapped: Partial<Record<Kind, string>> = { person: 'PERSON', firm: 'ORGANIZATION', address: 'ADDRESS' };
+    const key = mapped[hit.kind];
+    const label = key ? categoryName(key, lang) : d.labels[hit.kind][0];
+    return '[' + label + '\u00a0' + (values.indexOf(raw.slice(hit.start, hit.end)) + 1) + ']';
   }
   function sheet(result: boolean) {
     let pos = 0;
@@ -150,7 +152,7 @@ function Example({
                     aria-pressed={active}
                     aria-label={
                       raw.slice(hit.start, hit.end) +
-                      ' · ' +
+                      ' | ' +
                       (active && mode !== 0 ? (mode === 2 ? c.alias : d.marked) : d.visible)
                     }
                     onClick={() => toggle(hit)}
@@ -168,7 +170,7 @@ function Example({
   const counts = (Object.keys(d.labels) as Kind[]).flatMap((k) => {
     const n = marks.filter((m) => m.kind === k).length;
     const label = k === 'firm' && index !== 0 ? c.company : d.labels[k][n === 1 ? 0 : 1];
-    return n ? [n + ' ' + label] : [];
+    return n ? [n + '\u00a0' + label] : [];
   });
   return (
     <>
@@ -206,7 +208,7 @@ function Example({
 }
 export function Demo({ lang }: { lang: Locale }) {
   const c = copy[lang],
-    [mobile, setMobile] = useState<Pane>('result'),
+    [mobile, setMobile] = useState<Pane>('review'),
     [index, setIndex] = useState(0),
     [mode, setMode] = useState(1);
   return (

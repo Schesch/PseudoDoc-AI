@@ -79,7 +79,7 @@ export function WordViewer({doc,state,dispatch,locale,disabled,onSearch,onLocate
    }}>
    <article className="word-sheet" style={{zoom}}>
     {displayed.map(({section,index})=><section key={section.id} data-section={index} data-story={section.id} className="word-section">
-     {section.kind!=='body'&&<h2 tabIndex={-1}>{section.kind==='footnote'?t.footnotes+' · '+section.noteId:section.kind==='endnote'?t.endnotes+' · '+section.noteId:areaLabel(section,visibleSections,locale)}</h2>}
+     {section.kind!=='body'&&<h2 tabIndex={-1}>{section.kind==='footnote'?t.footnotes+' | '+section.noteId:section.kind==='endnote'?t.endnotes+' | '+section.noteId:areaLabel(section,visibleSections,locale)}</h2>}
      {section.flow.map((flow,i)=>flow.kind==='paragraph'?paragraph(index,flow.block):
       <div className="word-table-scroll" key={'table:'+i}><table><tbody>{flow.rows.map((row,j)=><tr key={j}>{row.map((cell,k)=><td key={k} colSpan={Number(flow.cellLayout?.[j]?.[k]?.[0]?.children.find(n=>n.name==='gridSpan')?.attributes.val??1)}>{cell.map(block=>paragraph(index,block))}</td>)}</tr>)}</tbody></table></div>)}
     </section>)}

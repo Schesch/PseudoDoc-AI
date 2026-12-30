@@ -38,7 +38,8 @@ await launch(null, async ({ page, click, saveAs, snap, requests }) => {
     ['a4', join(work, 'A4.pdf')],
     ['gradient', join(work, 'Farbverlauf.pdf')],
     ['custom', join(work, 'Sonderschrift.pdf')],
-    ['skew', join(work, 'Gekippt.pdf')],
+    ['tilt', join(work, 'Gekippt.pdf')],
+    ['skew', join(work, 'Geschert.pdf')],
     ['scan', join(work, 'Scan.pdf')],
   ]) {
     const initial = await hash(input),
@@ -62,7 +63,7 @@ await launch(null, async ({ page, click, saveAs, snap, requests }) => {
         await click('Exportieren');
         await expect(popup).toContainText('Position nicht sicher bestimmbar');
         await expect(popup.locator('button.primary')).toBeDisabled();
-        console.log('0,49 Grad blockiert');
+        console.log('Ungesicherte Scherung blockiert');
         continue;
       }
       await snap(kind);
@@ -90,7 +91,9 @@ await launch(null, async ({ page, click, saveAs, snap, requests }) => {
         await click('Exportieren');
         if (kind === 'custom') {
           const check = popup.locator('.mx-setting input');
-          await expect(check).not.toBeChecked();
+          await expect(check).toBeChecked();
+          await check.uncheck();
+          await expect(popup.locator('button.primary')).toBeDisabled();
           await snap('fallback');
           const delta = await check.evaluate((el) => {
             const span = el.nextElementSibling;

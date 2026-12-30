@@ -2,6 +2,7 @@ import { desktop } from './desktop';
 import { pieces } from './recognition';
 import type { Area, Font, GraphicRect, Hit, Page, Row } from './types';
 export interface Ink extends Row {
+  scaleX?: number;
   kind: 'text' | 'bar';
   text: string;
   width: number;
@@ -45,6 +46,34 @@ export function widthOf(value: string, font: Font, size: number) {
     cssFont(font) +
     '"';
   return ruler.measureText(value).width;
+}
+// Kurze Felder bleiben als vergrößerbarer Vektortext lesbar. Den vollständigen
+// Platzhalter in der vorhandenen Fläche setzen, ohne Nachbartext zu verschieben.
+export function fitAlias(label: string, x: number, baseline: number, width: number, height: number): Ink[] {
+  const split = label.lastIndexOf(' ');
+  const lines =
+    width < label.length * 2.2 && split > 0 && height >= 7
+      ? [label.slice(0, split), label.slice(split + 1)]
+      : [label];
+  const size = Math.min(
+    height / lines.length,
+    Math.max(5, width / (0.6 * Math.max(...lines.map((s) => s.length)))),
+  );
+  if (!(size >= 2 && width > 0)) throw Error('alias-fit');
+  return lines.map((text, i) => {
+    const scaleX = Math.min(1, width / widthOf(text, 'Courier-Bold', size));
+    if (scaleX < 0.05) throw Error('alias-fit');
+    return {
+      kind: 'text',
+      text,
+      x,
+      y: baseline - (lines.length - 1 - i) * size,
+      font: 'Courier-Bold',
+      width,
+      size,
+      scaleX,
+    };
+  });
 }
 export function geometry(page: Page, i: number): Row {
   if (page.geometry) return page.geometry.rows[i]!;
@@ -105,14 +134,29 @@ export function plan(page: Page, hits: Hit[], areas: Area[] = []): Sheet {
           continue;
         }
         const size = Math.min(row.size, width / Math.max(1, widthOf(s.label, 'Courier-Bold', 1)));
-        if (size < (desktop ? 5 : 2)) throw Error('alias-fit');
-        out.push({ ...row, x, width, size, font: 'Courier-Bold', color: undefined, kind: 'text', text: s.label });
+        if (desktop && size < 5) {
+          out.push(...fitAlias(s.label, x, row.y, width, row.size));
+          continue;
+        }
+        if (size < 2) throw Error('alias-fit');
+        out.push({
+          ...row,
+          x,
+          width,
+          size,
+          font: 'Courier-Bold',
+          color: undefined,
+          kind: 'text',
+          text: s.label,
+        });
       }
       return out;
     };
     // M3: Zeilen, die ein gezeichneter Bereich schneidet, rücken nicht nach (sonst glitte Text unter den Balken).
     const H = page.geometry?.height ?? 740,
-      crossed = areas.some((a) => row.y + row.size * 0.2 > a.y * H && row.y - row.size * 0.8 < (a.y + a.h) * H);
+      crossed = areas.some(
+        (a) => row.y + row.size * 0.2 > a.y * H && row.y - row.size * 0.8 < (a.y + a.h) * H,
+      );
     let parts = build(!desktop && !crossed);
     // ponytail: passt die nachgerückte Zeile nicht auf die Seite, gilt die frühere Einpassung in die Originalbreite.
     if (!crossed && parts.some((k) => k.x + k.width > pageWidth - 12)) parts = build(false);

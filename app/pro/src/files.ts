@@ -1,3 +1,4 @@
+import { AnnotationType } from 'pdfjs-dist';
 import { desktop, SaveError } from './desktop';
 import type { TextItem } from 'pdfjs-dist/types/src/display/api';
 import { readWord } from '../../macos/src/word-input';
@@ -69,7 +70,8 @@ export async function exportDocument(doc: Doc, hits: Hit[]) {
         true,
       ),
     );
-    if (reread.sections.length !== 1 || reread.sections[0]!.text !== expected.join('\n')) throw Error('word-check');
+    if (reread.sections.length !== 1 || reread.sections[0]!.text !== expected.join('\n'))
+      throw Error('word-check');
     return bytes;
   }
   const sheets = doc.pages.map((p, i) =>
@@ -170,7 +172,11 @@ async function readDocument(file: File): Promise<Doc> {
     const w = await (desktop ? readWord(bytes) : readDocx(bytes, new AbortController().signal));
     // Nur den Befund des bereits größen- und CRC-geprüften Word-Pakets verwenden.
     doc.sourceMeta = w.removed.includes('metadata') ? ['wordMetadata'] : [];
-    doc.pages = w.sections.map((section) => ({ scan: false, lines: section.blocks.map((b) => b.text) }));
+    doc.pages = w.sections.map((section) => ({
+      wordSectionId: section.id,
+      scan: false,
+      lines: section.blocks.map((b) => b.text),
+    }));
     doc.protectedExport =
       desktop ||
       (w.sections.length === 1 &&
@@ -222,7 +228,21 @@ async function readDocument(file: File): Promise<Doc> {
         total += v.width * v.height;
         if (total > 12_000_000 || v.width < 1 || v.height < 1 || v.width * v.height > 4_000_000)
           throw Error('resources');
-        if ((await src.getAnnotations()).length) throw Error('pdf-annotation');
+        // Randlose Linkflächen ohne eigene Darstellung werden beim Neuaufbau verworfen.
+        const annotations = await src.getAnnotations();
+        if (
+          annotations.some(
+            (a) =>
+              !desktop ||
+              a.annotationType !== AnnotationType.LINK ||
+              a.hasAppearance ||
+              a.borderStyle?.width !== 0 ||
+              a.actions ||
+              a.action ||
+              a.attachment,
+          )
+        )
+          throw Error('pdf-annotation');
         const content = await src.getTextContent(),
           items = content.items.filter((item): item is TextItem => 'str' in item && !!item.str);
         const art = await sourceGraphics(src);
@@ -254,12 +274,15 @@ async function readDocument(file: File): Promise<Doc> {
               if (desktop) {
                 const [vx, vy] = v.convertToViewportPoint(x!, y!);
                 const rawAngle = ((Math.atan2(-b!, a!) * 180) / Math.PI + v.rotation + 360) % 360;
-                const angle = Math.round(rawAngle) % 360;
+                const axis = Math.round(rawAngle / 90) * 90;
+                // Bei leicht gedrehten Zeilen den exakten Winkel behalten.
+                // Die Bildausgabe verlangt dafür zusätzlich eine Zeichenzuordnung.
+                const angle = Math.abs(rawAngle - axis) <= 1e-6 ? axis % 360 : rawAngle;
                 const size = Math.hypot(c!, d!) * v.scale;
                 const displayWidth = item.width * v.scale;
                 const uncertain =
-                  Math.abs(rawAngle - Math.round(rawAngle)) > 1e-6 ||
-                  angle % 90 !== 0 ||
+                  (angle % 90 !== 0 && Math.min(angle, 360 - angle) > 2) ||
+                  !(a! * d! - b! * c! > 0) ||
                   !Number.isFinite(size) ||
                   size <= 0 ||
                   !displayWidth ||
@@ -313,22 +336,25 @@ async function readDocument(file: File): Promise<Doc> {
             bounds.some((r) =>
               art.boxes.some(
                 (b) =>
-                  r.x < b.x + b.w && r.x + r.w > b.x && r.y < v.height - b.y && r.y + r.h > v.height - b.y - b.h,
+                  r.x < b.x + b.w &&
+                  r.x + r.w > b.x &&
+                  r.y < v.height - b.y &&
+                  r.y + r.h > v.height - b.y - b.h,
               ),
             )
           )
             compatible = false;
         }
         doc.pages.push(page);
-        const rendered = await pixels(src);
-        if (!desktop) doc.previews!.push(rendered.toDataURL('image/png'));
+        const rendered = !desktop || compatible ? await pixels(src) : undefined;
+        if (!desktop) doc.previews!.push(rendered!.toDataURL('image/png'));
         if (compatible) {
           // Nur wenn der komplette unveränderte Seitenaufbau aus sichtbarem Text pixelgleich ist.
           try {
             const probe = openPdf(makePdf([plan(page, [])]));
             try {
               const rebuilt = await probe.promise;
-              if (!equalPixels(rendered, await pixels(await rebuilt.getPage(1)))) compatible = false;
+              if (!equalPixels(rendered!, await pixels(await rebuilt.getPage(1)))) compatible = false;
             } finally {
               await probe.destroy();
             }
@@ -359,6 +385,7 @@ async function readDocument(file: File): Promise<Doc> {
       .join(' ')
       .toLowerCase(),
     count = (re: RegExp) => all.match(re)?.length ?? 0;
-  doc.language = count(/\b(il|della|che|per|di|una)\b/g) > count(/\b(der|die|und|das|mit|ist)\b/g) ? 'IT' : 'DE';
+  doc.language =
+    count(/\b(il|della|che|per|di|una)\b/g) > count(/\b(der|die|und|das|mit|ist)\b/g) ? 'IT' : 'DE';
   return doc;
 }

@@ -1,5 +1,5 @@
-PseudoDoc Desktop · 0.3.0-alpha.2 · AGPL-3.0-or-later
-Source: https://github.com/Schesch/PseudoDoc-AI/tree/v0.3.0-alpha.2
+PseudoDoc Desktop · 0.3.0-alpha.3 · AGPL-3.0-or-later
+Source: https://github.com/Schesch/PseudoDoc-AI/tree/v0.3.0-alpha.3
 Model: https://huggingface.co/Sesch/PseudoDoc-AI · Apache-2.0
 
 PseudoDoc AI · Copyright 2026 Dr. Alex Laimer

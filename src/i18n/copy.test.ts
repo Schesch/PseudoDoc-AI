@@ -7,3 +7,8 @@ it('verwendet in der Oberflächensprache keine Gedankenstriche als Satzzeichen',
   'src/marketing/copy.ts','src/marketing/demo-copy.ts','src/marketing/pages.ts','src/marketing/notices.ts','scripts/render-pages.tsx'];
  for(const file of files)expect(readFileSync(file,'utf8'),file).not.toMatch(/ [–—-] /u);
 });
+
+it('verwendet den senkrechten Strich als Trennzeichen', () => {
+  for (const file of ['src/marketing/copy.ts', 'src/marketing/pages.ts', 'src/i18n/ux.ts'])
+    expect(readFileSync(file, 'utf8'), file).not.toContain(' · ');
+});

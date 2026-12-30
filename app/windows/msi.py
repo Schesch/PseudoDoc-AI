@@ -10,11 +10,9 @@ work = here / ".work"
 new = et.SubElement
 upgrade = uuid.UUID("2194e8d1-1fd5-49c7-8fd1-60364862c180")
 verbs = [
-    ("quick", "Schnellverarbeitung", "Elaborazione rapida", "Quick processing"),
+    ("custom", "Benutzerdefiniert", "Personalizzato", "Custom"),
     ("alias", "Pseudonymisieren", "Pseudonimizza", "Pseudonymise"),
     ("redact", "Schwärzen", "Oscura", "Redact"),
-    ("text", "Für KI als Text kopieren", "Copia come testo per IA", "Copy as text for AI"),
-    ("edit", "In PseudoDoc bearbeiten", "Modifica in PseudoDoc", "Edit in PseudoDoc"),
 ]
 
 

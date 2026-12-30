@@ -8,7 +8,7 @@ const { realpathSync, lstatSync } = require('node:fs');
 const fs = require('node:fs/promises');
 
 const helper = join(dirname(process.execPath), 'PseudoDoc.Explorer.exe');
-const actions = ['quick', 'alias', 'redact', 'text', 'edit'];
+const actions = ['custom', 'alias', 'redact'];
 const valid = (path) => /^[a-z]:\\/i.test(path) && !/[:*?"<>|\x00-\x1f/]/.test(path.slice(2))
   && win32.normalize(path) === path && !/(?:^|\\)(?:con|nul|prn|aux|com[1-9]|lpt[1-9])(?:\.|\\|$)/i.test(path);
 const supported = (name) => /\.(pdf|docx|dotx|xml)$/i.test(name);

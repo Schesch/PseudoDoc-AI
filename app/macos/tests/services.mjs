@@ -20,11 +20,9 @@ execFileSync('clang', ['-framework', 'AppKit', '-fobjc-arc', join(here, 'native/
 const checkBoard = join(work, 'check');
 execFileSync('clang', ['-framework', 'AppKit', '-fobjc-arc', join(here, 'native/check.m'), '-o', checkBoard]);
 const actions = [
-  'Schnellverarbeitung',
+  'Benutzerdefiniert',
   'Pseudonymisieren',
   'Schwärzen',
-  'Für KI als Text kopieren',
-  'In PseudoDoc bearbeiten',
 ];
 const names = (await readdir(dir))
   .filter((n) => n.startsWith('Test '))
@@ -32,7 +30,7 @@ const names = (await readdir(dir))
   .map((n) => join(dir, n));
 assert.equal(names.length, 10);
 const invoke = (index, paths) =>
-  promisify(execFile)(binary, ['PseudoDoc – ' + actions[index], ...paths], { timeout: 32000 });
+  promisify(execFile)(binary, ['PseudoDoc: ' + actions[index], ...paths], { timeout: 32000 });
 await launch(null, async ({ app, page, click, profile, snap, requests }) => {
   const out = join(profile, 'results');
   await mkdir(out);
@@ -64,17 +62,9 @@ await launch(null, async ({ app, page, click, profile, snap, requests }) => {
     await expect(footer).toContainText(n + ' / ' + paths.length + ' verarbeitet', { timeout: 45000 });
     const list = await readdir(out);
     console.log(actions[i], n, '/', paths.length, Date.now() - start, 'ms', list.length, 'folders');
-    if (i < 3 && n > 0) assert.equal((await readdir(join(out, list.sort().at(-1)))).length, n);
-    if (i === 3 && n > 0) {
-      await footer.click();
-      await expect(page.locator('dialog')).toContainText('In die Zwischenablage kopiert');
-      await page.keyboard.press('Escape');
-      const text = execFileSync('/usr/bin/pbpaste').toString();
-      assert.equal(text.match(/Dokument \d\d/g)?.length, n);
-      assert.doesNotMatch(text, /Waldhain|Test \d|Lindenallee/);
-    }
+    if (n > 0) assert.equal((await readdir(join(out, list.sort().at(-1)))).length, n);
   };
-  for (const i of [0, 1, 2, 3]) {
+  for (const i of [0, 1, 2]) {
     await run(i, [names[0]]);
     if (i === 1) await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
     await run(i, names);
@@ -149,11 +139,6 @@ await launch(null, async ({ app, page, click, profile, snap, requests }) => {
   await expect(footer).toContainText('Abgebrochen');
   assert.equal(await files(), size);
   await page.locator('label').filter({ hasText: 'Vor dem Speichern Ergebnis zeigen' }).locator('input').uncheck();
-  await run(4, [names[1]]);
-  await snap('word');
-  await run(4, names);
-  await page.locator('.mx-head [title=Zurück]').click();
-  await snap('finder-project');
   await run(1, names);
   await footer.click();
   await click('Dateien kopieren');

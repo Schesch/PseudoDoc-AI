@@ -62,7 +62,7 @@ import {
   type Term,
   type Translate,
 } from './types';
-import logo from '../../../src/brand/pseudodoc-logo.svg';
+import logoOnDark from '../../../src/brand/pseudodoc-logo-on-dark.svg';
 import { downloadName } from '../../../src/export/download-name';
 type View = 'home' | 'project' | 'document' | 'library' | 'recognition';
 type Popup = {
@@ -753,10 +753,7 @@ export function App() {
       )}
       <aside className={'sidebar ' + (sidebar ? 'shown' : '')}>
         <div className="brand">
-          <span className="brand-symbol">
-            <img src={logo} alt="" />
-          </span>
-          <strong>PseudoDoc</strong>
+          <img src={logoOnDark} alt="PseudoDoc" height="28" />
           {!desktop && <span className="pro">V2</span>}
         </div>
         <div className="nav-label">{t('Arbeitsbereich', 'Spazio di lavoro', 'Workspace')}</div>

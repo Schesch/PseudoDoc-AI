@@ -51,6 +51,7 @@ function Home({ lang, onDownload }: DownloadProps) {
             <p className="lead">{c.intro}</p>
             <p className="availability">{c.free}</p>
             <Downloads lang={lang} onDownload={onDownload} />
+            <p className="preview-note">{c.previewNote}</p>
             <a href={editor} className="button browser-action">
               {c.openEditor}
               {arrow}
@@ -68,7 +69,7 @@ function Home({ lang, onDownload }: DownloadProps) {
         <section id="privacy">
           <p className="kicker">{c.privacy}</p>
           <h2>{c.privacyTitle}</h2>
-          <p>{c.privacyBody}</p>
+          <ul>{c.privacyPoints.map(point => <li key={point}>{point}</li>)}</ul>
           <a className="link" href={pagePath(lang, 'privacy')}>
             {c.details}
             {arrow}
@@ -139,6 +140,7 @@ function Home({ lang, onDownload }: DownloadProps) {
       <section className="closing">
         <div className="wrap">
           <h2>{c.end}</h2>
+          <p>{c.endNote}</p>
           <Downloads lang={lang} onDownload={onDownload} />
           <a href={editor} className="button browser-action">
             {c.try}
@@ -185,7 +187,7 @@ export function Landing({ lang, kind = 'home' }: { lang: Locale; kind?: PageKind
     }
     document.querySelector<HTMLDialogElement>('#desktop-download')?.showModal();
   };
-  const logo = (
+  const logo = (tone: 'light' | 'dark') => (
     <a
       className="brand-home"
       href={home}
@@ -207,7 +209,7 @@ export function Landing({ lang, kind = 'home' }: { lang: Locale; kind?: PageKind
         window.scrollTo({ top: 0, behavior: 'instant' });
       }}
     >
-      <BrandLockup />
+      <BrandLockup tone={tone} />
     </a>
   );
   return (
@@ -225,7 +227,7 @@ export function Landing({ lang, kind = 'home' }: { lang: Locale; kind?: PageKind
           }
         }}
       >
-        {logo}
+        {logo('light')}
         <button
           ref={menuButton}
           className="menu-button"
@@ -287,7 +289,7 @@ export function Landing({ lang, kind = 'home' }: { lang: Locale; kind?: PageKind
       <footer className="dark">
         <div className="wrap">
           <div>
-            {logo}
+            {logo('dark')}
             <p>{c.footer}</p>
           </div>
           <nav>

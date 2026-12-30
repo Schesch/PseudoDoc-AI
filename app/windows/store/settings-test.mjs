@@ -63,9 +63,9 @@ const result = await esbuild.build({
     import {Settings} from '../macos/src/Preferences';
     import {defaults,translator} from '../macos/src/core';
     const root = createRoot(document.querySelector('main'));
-    window.showSettings = (locale,login) => root.render(<Settings o={{...defaults(),locale}}
+    window.showSettings = (locale,login,store=true) => root.render(<Settings o={{...defaults(),locale}}
       t={translator(locale)} projects={[]} set={()=>{}} action={()=>{}}
-      info={{login,notifications:-1,destination:'C:/Test',writable:true,dir:'C:/Test',size:0}}/>);
+      info={{login,store,notifications:-1,destination:'C:/Test',writable:true,dir:'C:/Test',size:0}}/>);
   `},
   bundle:true, platform:'browser', write:false, jsx:'automatic', format:'iife', target:'es2022',
   plugins:[windows], loader:{'.svg':'dataurl'}, define:{
@@ -99,8 +99,14 @@ try {
         assert.equal(await page.locator('.mx-settings').evaluate(el=>el.scrollWidth <= el.clientWidth+2),true);
         const card=field.locator('xpath=ancestor::section[1]');
         assert.match(await card.innerText(),/PseudoDoc/);
+        const note = page.locator('.mx-note').filter({hasText:/Store/});
+        assert.equal(await note.count(), 1);
+        assert.doesNotMatch(await page.innerText('body'), /PseudoDoc deinstallieren|Disinstalla PseudoDoc|Uninstall PseudoDoc|Finder/);
+        if (status === false) await note.locator('xpath=ancestor::section[1]').screenshot({path:join(here,'.work','storage-'+width+'-'+locale+'.png')});
         if (status !== false) await card.screenshot({path:join(here,'.work','autostart-'+width+'-'+locale+'-'+status+'.png')});
       }
+      await page.evaluate(lang => window.showSettings(lang, false, false), locale);
+      await page.locator('.mx-note').filter({hasText:/MSI/}).waitFor({state:'visible', timeout:3000});
       console.log(locale,width,'aktiv, aus, unbekannt');
     }
   }

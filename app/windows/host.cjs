@@ -239,7 +239,7 @@ module.exports = ({ win, bridge, trusted, writes, writeNewFile, sealed, locale }
           if (saved.version !== 1 || typeof saved.dir !== 'string' || !bridge.valid(saved.dir)) throw Error();
           dir = saved.dir;
         }
-        return { ...snapshot, ...await destination(), notifications: -1, login: await bridge.loginState() };
+        return { ...snapshot, store: !!process.windowsStore, ...await destination(), notifications: -1, login: await bridge.loginState() };
       }
       if (op === 'save') return storage.save(arg.data, arg.seq);
       if (op === 'ready') { settings = arg; menu(); void pump(); return true; }
@@ -276,7 +276,7 @@ module.exports = ({ win, bridge, trusted, writes, writeNewFile, sealed, locale }
       if (!job || job.id !== arg?.id) return { error: true };
       if (op === 'progress') { progress = String(arg.label).slice(0,90); menu(); return !job.cancel; }
       if (op === 'cancel') { stop(); return true; }
-      if (op === 'write' && !job.cancel && ['quick','alias','redact'].includes(job.action)
+      if (op === 'write' && !job.cancel && ['custom','quick','alias','redact'].includes(job.action)
           && Number.isInteger(arg.index) && job.paths[arg.index]) {
         const pendingWrite = output(job, basename(job.paths[arg.index]), arg.bytes);
         writes.add(pendingWrite);

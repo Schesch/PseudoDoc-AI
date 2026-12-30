@@ -347,7 +347,7 @@ type KnownName = { name: string; category: Category; roster: boolean };
 const projectCatalog = new WeakMap<Project, KnownName[]>();
 function predictions(doc: Doc, model: Model, page: number) {
   const found = doc.modelResults?.[model]?.[page] ?? [];
-  return process.env.PSEUDODOC_PLATFORM === 'windows' && model === 'gliner'
+  return desktop && model === 'gliner'
     ? rosterFindings(doc.pages[page]!.lines, found)
     : found;
 }
@@ -406,11 +406,11 @@ function findings(doc: Doc, page: number, p: Project, office: Term[]): Finding[]
         found.push({
           ...s,
           category: term.category,
-          sources: process.env.PSEUDODOC_PLATFORM === 'windows' && term.roster ? ['project', 'rule'] : ['project'],
+          sources: desktop && term.roster ? ['project', 'rule'] : ['project'],
         });
   // Organisationsregeln nach allen automatischen Quellen, vor eigenen Markierungen (die unverändert bleiben).
   const adjusted = organizationRules(text, found);
-  found.splice(0, found.length, ...(process.env.PSEUDODOC_PLATFORM === 'windows' ? resolveRosterConflicts(adjusted) : adjusted));
+  found.splice(0, found.length, ...(desktop ? resolveRosterConflicts(adjusted) : adjusted));
   for (const [key, h] of Object.entries(doc.manual)) if (key.startsWith(page + '/')) found.push(h);
   const unique = new Map<string, Finding>();
   for (const h of found) {
@@ -534,6 +534,11 @@ export const modeOf = (doc: Doc, key: string, e: Entity, f?: Finding): Mode =>
       ? 'redact'
       : 'keep'
     : e.mode);
+// Desktop vergibt eigene Platzhalter. Das dreisprachige Register des Prototyps
+// ist dort ungenutzt und bei großen Tabellen besonders teuer.
+export function desktopFindings(doc: Doc, pool: Project) {
+  return doc.pages.flatMap((_, page) => findings(doc, page, pool, []).map((f) => ({ ...f, page })));
+}
 export function hitsFor(doc: Doc, p: Project, office: Term[]): Hit[] {
   const labels = new Map<string, Entity>();
   return doc.pages.flatMap((_, page) =>

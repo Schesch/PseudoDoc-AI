@@ -40,8 +40,8 @@ for (const lines of [
 assert.deepEqual(rosterFindings(['Teilnahmeliste','Große Teller','Kleine Tassen','Rote Stühle'],[]),[]);
 
 process.env.PSEUDODOC_DESKTOP = '1';
-process.env.PSEUDODOC_PLATFORM = 'windows';
-const { emptyProject, indexProject, hitsFor, pieces } = await import('../pro/src/recognition');
+process.env.PSEUDODOC_PLATFORM ??= 'windows';
+const { desktopFindings, emptyProject, indexProject, hitsFor, pieces } = await import('../pro/src/recognition');
 function document(id: string, lines: string[], model: Finding[]): Doc {
   return {
     id, name: id + '.docx', language: 'de', format: 'DOCX', attached: true, protectedExport: true,
@@ -61,10 +61,23 @@ for (const [title, first, second, company] of [
   const direct = document('direct', lines, [person, org(text)]);
   const list = document('list', lines, [person]);
   const other = document('other', [company, second], [org(company)]);
+  const people = [first, second, 'Elia Nebelwald'];
+  const names = document('names', [title, ...people], [person]);
+  const base = { ...emptyProject('Test', '', 'south'), docs: [names] };
+  const items = desktopFindings(names, base);
+  assert.deepEqual(items.map(h => [h.page, h.start, h.end, h.category, h.text]), people.map(value => {
+    const { start, end } = name(names.pages[0]!.lines.join('\n'), value);
+    return [0, start, end, 'person', value];
+  }), title);
+  const unconfirmed = document('unconfirmed', [title, ...people], []);
+  assert.deepEqual(desktopFindings(unconfirmed, { ...base, docs: [unconfirmed] }), []);
   for (const docs of [[direct], [list, other], [other, list]]) {
-    const project = indexProject({ ...emptyProject('Test', '', 'south'), docs }, []);
+    const pool = { ...base, docs };
+    const project = indexProject(pool, []);
     for (const doc of docs) {
       const hits = hitsFor(doc, project, []);
+      const positions = ({ start, end, category, sources }: Finding) => [start, end, category, sources];
+      assert.deepEqual(desktopFindings(doc, pool).map(positions), hits.map(positions));
       const output = pieces(doc.pages[0]!.lines.join('\n'), hits).filter(x => x.mode === 'plain').map(x => x.text).join('');
       assert.equal(output.includes(company), false, title + ' / ' + doc.id);
       assert.equal(output.includes('Gemeinde Bozen'), false);
@@ -74,4 +87,4 @@ for (const [title, first, second, company] of [
     }
   }
 }
-console.log('Listenregel v2, Einzelspannen, Gegenbeispiele und Organisationsschutz in DE/IT/EN/gemischt geprüft.');
+console.log(process.env.PSEUDODOC_PLATFORM, 'Listenregel v2, Einzelspannen, Gegenbeispiele und Organisationsschutz in DE/IT/EN/gemischt geprüft.');

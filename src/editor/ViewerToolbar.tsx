@@ -7,12 +7,13 @@ import type {Action,State} from './state';
 import {ViewMode} from './ViewMode';
 
 export type ViewerTool='select'|'rectangle';
-const levels=[.6,.8,1,1.2,1.5,2];
-export function ViewerToolbar({state,dispatch,locale,disabled,tool,onTool,onSearch,zoom,setZoom}:{
+const standardLevels=[.6,.8,1,1.2,1.5,2];
+export function ViewerToolbar({state,dispatch,locale,disabled,tool,onTool,onSearch,zoom,fitZoom,setZoom}:{
  state:State;dispatch:Dispatch<Action>;locale:Locale;disabled:boolean;
- onSearch:()=>void;tool:ViewerTool;onTool:(tool:ViewerTool)=>void;zoom?:number;setZoom?:(value:number)=>void;
+ onSearch:()=>void;tool:ViewerTool;onTool:(tool:ViewerTool)=>void;zoom?:number;fitZoom?:number;setZoom?:(value:number)=>void;
 }){
  const t=editorText[locale],c=directText[locale],g=businessText[locale],page=state.currentPage;
+ const levels=[...new Set([...standardLevels,...(fitZoom?[fitZoom]:[]),...(zoom?[zoom]:[])])].sort((a,b)=>a-b);
  function chooseTool(value:ViewerTool){if(state.view!=='marks')dispatch({type:'view',view:'marks'});onTool(value);}
  return <div className="viewer-toolbar">
   <div className="tool-actions">
@@ -32,7 +33,7 @@ export function ViewerToolbar({state,dispatch,locale,disabled,tool,onTool,onSear
   </div>
   {zoom!==undefined&&setZoom&&<div className="zoom-controls">
    <button aria-label={g.minus} disabled={disabled||zoom<=levels[0]!} onClick={()=>setZoom(levels.filter(v=>v<zoom).at(-1)??zoom)}><Minus/></button>
-   <select aria-label={t.zoom} value={zoom} disabled={disabled} onChange={e=>setZoom(Number(e.target.value))}>{[...new Set([...levels,zoom])].sort((a,b)=>a-b).map(v=><option value={v} key={v}>{Math.round(v*100)} %</option>)}</select>
+   <select aria-label={t.zoom} value={zoom} disabled={disabled} onChange={e=>setZoom(Number(e.target.value))}>{levels.map(v=><option value={v} key={v}>{Math.round(v*100)} %</option>)}</select>
    <button aria-label={g.plus} disabled={disabled||zoom>=levels.at(-1)!} onClick={()=>setZoom(levels.find(v=>v>zoom)??zoom)}><Plus/></button>
   </div>}
   <ViewMode state={state} dispatch={dispatch} locale={locale} disabled={disabled}/>

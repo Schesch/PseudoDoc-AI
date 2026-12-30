@@ -137,24 +137,6 @@ kbd,
   padding: 0 6px 0 5px;
   min-height: 33px;
 }
-.brand strong {
-  font-family: Hubot, sans-serif;
-  font-size: 22px;
-  font-weight: 640;
-  letter-spacing: -0.055em;
-}
-.brand-symbol {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: #353a44;
-  display: grid;
-  place-items: center;
-}
-.brand-symbol img {
-  width: 32px;
-  height: 32px;
-}
 .pro {
   font: 600 9px var(--mono);
   letter-spacing: 0.1em;
@@ -1438,15 +1420,8 @@ dialog::backdrop {
   .brand {
     gap: 5px;
   }
-  .brand strong {
-    font-size: 18px;
-  }
   .pro {
     font-size: 7px;
-  }
-  .brand-symbol {
-    width: 29px;
-    height: 29px;
   }
   .sidebar nav button,
   .side-open {
@@ -1695,14 +1670,6 @@ dialog::backdrop {
 @media (min-width: 881px) and (max-width: 1150px) {
   .brand {
     gap: 6px;
-  }
-  .brand strong {
-    font-size: 19px;
-  }
-  .brand-symbol,
-  .brand-symbol img {
-    width: 29px;
-    height: 29px;
   }
   .pro {
     font-size: 8px;

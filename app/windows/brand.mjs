@@ -1,3 +1,4 @@
+import { brandIcon } from '../../scripts/brand-icon.mjs';
 // Das signaturfreie interne Paket erhält App-Symbol und Versionsfelder.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -5,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 const require = createRequire(new URL('./.work/package.json', import.meta.url));
 const { NtExecutable, NtExecutableResource, Resource, Data } = await import(pathToFileURL(require.resolve('resedit')));
 const { Resvg } = require('@resvg/resvg-js');
-const svg = readFileSync(new URL('../../src/brand/pseudodoc-logo.svg', import.meta.url));
+const svg = brandIcon(readFileSync(new URL('../../src/brand/pseudodoc-symbol.svg', import.meta.url), 'utf8'));
 const sizes = [16, 24, 32, 48, 64, 128, 256];
 const table = Buffer.alloc(6 + sizes.length * 16);
 table.writeUInt16LE(1, 2);

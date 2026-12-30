@@ -27,7 +27,8 @@ export function contactUrl(_language: BrandLanguage): string {
 
 // Nur nach Prüfung des öffentlichen Downloads bzw. der Store-Installation aktivieren.
 export const desktopRelease = {
-  tag: 'v0.3.0-alpha.2',
-  macSha256: '13d40c0ad79f730db5b97770647026110e5b47a9ce7373a2a5c7ca90ceeb3ca0' as string | null,
+  tag: 'v0.3.0-alpha.3',
+  macFile: 'PseudoDoc-0.3.0-alpha.3-macOS-arm64.dmg',
+  macSha256: '0b85d7b6b97e2cb8e893c08b58c73100dd4424ca6b593a9a5c41183a91b59f90' as string | null,
   windowsPublished: false,
 };

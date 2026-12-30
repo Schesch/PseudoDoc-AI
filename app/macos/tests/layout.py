@@ -98,6 +98,11 @@ if len(sys.argv)==1:
     c.rotate(0.49)
     c.drawString(0,0,"Lieferung "*8+"Kontakt Nora Waldhain")
     c.showPage();c.save()
+    c=Canvas(str(folder/'Geschert.pdf'),pagesize=(720,480),invariant=True)
+    c.translate(25,210)
+    c.skew(9,0)
+    c.drawString(0,0,"Lieferung Kontakt Nora Waldhain")
+    c.showPage();c.save()
     c=Canvas(str(folder/'Scan.pdf'),pagesize=(300,340),invariant=True)
     c.rect(20,30,150,100,stroke=1,fill=1);c.showPage();c.save()
 else:
@@ -133,6 +138,12 @@ else:
         text=subprocess.check_output(['pdftotext',directory/(name+'.pdf'),'-'])
         assert b'Waldhain' not in text and b'Lieferung' in text,name
     assert not subprocess.check_output(['pdftotext',directory/'custom.pdf','-']).strip()
+    assert not subprocess.check_output(['pdftotext',directory/'tilt.pdf','-']).strip()
+    tilted=render(directory/'tilt.pdf',1)
+    assert tilted.width==1440 and tilted.height==960
+    assert tilted.crop((50,510,200,542)).getextrema()[0][0]<50
+    # Der letzte Name liegt wegen der Drehung einige Pixel über der ursprünglichen Grundlinie.
+    assert tilted.crop((1000,516,1142,532)).getbbox() is None
     custom=render(directory/'custom.pdf',1)
     assert custom.crop((64,568,208,584)).getbbox() is None
     offer=subprocess.check_output(['pdftotext',directory/'offer.pdf','-']).decode()

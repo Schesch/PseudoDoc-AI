@@ -71,5 +71,23 @@ module.exports = function storage(home, writeNewFile) {
       .catch(() => ({ error: true }));
     return queue;
   }
-  return { load, save, flush: () => queue };
+  async function erase() {
+    blocked = true;
+    try {
+      await queue;
+      const folder = await fs.lstat(dir);
+      if (!folder.isDirectory() || folder.uid !== process.getuid()) throw Error();
+      // Keine rekursive Löschung. Im Ordner können bewusst abgelegte Dateien liegen.
+      for (const path of [draft, join(home, 'output-folder.json'), file]) {
+        await fs.unlink(path).catch((error) => {
+          if (error.code !== 'ENOENT') throw error;
+        });
+      }
+      size = 0;
+    } catch (error) {
+      blocked = false;
+      throw error;
+    }
+  }
+  return { load, save, erase, flush: () => queue };
 };

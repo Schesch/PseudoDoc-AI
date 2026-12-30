@@ -1,3 +1,4 @@
+import { brandIcon } from '../../scripts/brand-icon.mjs';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -67,7 +68,7 @@ for (const [id, f] of [
 }
 const icon =
   'data:image/svg+xml;base64,' +
-  (await readFile(join(base, '../../src/brand/pseudodoc-logo.svg'))).toString('base64');
+  Buffer.from(brandIcon(await read('../../src/brand/pseudodoc-symbol.svg'))).toString('base64');
 const csp =
   "default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const html =

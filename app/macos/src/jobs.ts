@@ -1,5 +1,14 @@
 import type { Translate } from '../../pro/src/types';
-import { folder, processBatch, reason, textFor, type Data, type Entry, type Folder, type Failure } from './core';
+import {
+  folder,
+  processBatch,
+  reason,
+  textFor,
+  type Data,
+  type Entry,
+  type Folder,
+  type Failure,
+} from './core';
 import { produce } from './output';
 import { call, type NativeJob, type Summary } from './shared';
 
@@ -36,7 +45,8 @@ export async function runJob(job: NativeJob, snapshot: Data, t: Translate, handl
       single,
     );
     const base = edit || o.linked ? o.main : o.fast;
-    const scheme = action === 'alias' || action === 'redact' ? { ...base, profile: action } : base;
+    const scheme =
+      action === 'custom' || action === 'alias' || action === 'redact' ? { ...base, profile: action } : base;
     if (!edit && o.source) {
       const source = snapshot.projects.find((x) => x.id === o.source && !x.single);
       if (!source) throw Error('missing');
@@ -54,7 +64,7 @@ export async function runJob(job: NativeJob, snapshot: Data, t: Translate, handl
         await report('produce', i);
         try {
           if (action !== 'text') {
-            const bytes = await produce(d, o.raster);
+            const bytes = await produce(d, o.imageFallback);
             await report('produce', i);
             if (o.preview && !(await handler.preview(d, bytes))) {
               await call('cancel', { id });
@@ -79,7 +89,11 @@ export async function runJob(job: NativeJob, snapshot: Data, t: Translate, handl
           prepared.delete(d);
           if (text)
             texts.push(
-              t('Dokument', 'Documento', 'Document') + ' ' + String(count + 1).padStart(2, '0') + '\n\n' + text,
+              t('Dokument', 'Documento', 'Document') +
+                ' ' +
+                String(count + 1).padStart(2, '0') +
+                '\n\n' +
+                text,
             );
           count++;
           p.docs.push(action === 'text' ? d : { ...d, exported: d.revision });

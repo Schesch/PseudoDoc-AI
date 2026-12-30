@@ -34,11 +34,12 @@ export function AuthorLink({
 export interface NativeJob {
   total?: number;
   id: string;
-  action: 'quick' | 'alias' | 'redact' | 'text' | 'edit';
+  action: 'custom' | 'quick' | 'alias' | 'redact' | 'text' | 'edit';
   error?: string;
   inputs: Input[];
 }
 export type NativeStatus = {
+  store?: boolean;
   notifications: number;
   error?: boolean;
   data: Data;
@@ -103,9 +104,9 @@ export function problem(code: string, t: Translate) {
       'Remove PDF forms and annotations first.',
     ),
     raster: t(
-      'Komplexe PDF. Bildausgabe aktivieren oder eine einfachere Vorlage verwenden.',
-      'PDF complesso. Abilitare l’uscita come immagine o semplificare il documento.',
-      'Complex PDF. Enable image output or simplify the source.',
+      'Für diese PDF ist die Bildausgabe erforderlich. Sie lässt sich hier aktivieren.',
+      'Questo PDF richiede l’uscita come immagine. Puoi attivarla qui.',
+      'This PDF requires image output. Enable it here.',
     ),
     model: t(
       'Erkennung nicht verfügbar. App neu starten und die lokale KI prüfen.',

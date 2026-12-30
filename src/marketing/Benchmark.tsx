@@ -12,7 +12,7 @@ const scores = [
 ] as const;
 export function Benchmark({ lang }: { lang: Locale }) {
   const c = copy[lang];
-  const fmt = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmt = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
   const total = scores[6];
   return (
     <section id="ai" className="benchmark dark">
@@ -26,6 +26,7 @@ export function Benchmark({ lang }: { lang: Locale }) {
           </p>
         </div>
         <div>
+          <p className="table-note">{c.tableNote}</p>
           <table>
             <thead>
               <tr>

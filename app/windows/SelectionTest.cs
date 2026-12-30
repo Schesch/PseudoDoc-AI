@@ -50,7 +50,7 @@ internal static class SelectionTest {
                 ((IContextMenu2)menu).HandleMenuMsg(0x117, sub, (IntPtr)i);
                 Console.WriteLine(Label(popup,i) + " / " + GetMenuItemCount(sub));
                 for (int j = 0; j < GetMenuItemCount(sub); j++) Console.WriteLine(Label(sub,j));
-                if (GetMenuItemCount(sub) == 5) return;
+                if (GetMenuItemCount(sub) == 3) return;
             }
             throw new Exception("PseudoDoc-Untermenü unvollständig.");
         } finally { DestroyMenu(popup); }
@@ -69,7 +69,7 @@ internal static class SelectionTest {
             }
             return;
         }
-        int index = Array.IndexOf(new[] {"quick", "alias", "redact", "text", "edit"}, args[0]);
+        int index = Array.IndexOf(new[] {"custom", "alias", "redact"}, args[0]);
         if ((index < 0 && args[0] != "menu") || args.Length < 2) throw new ArgumentException();
         var pidls = new IntPtr[args.Length - 1];
         try {

@@ -1,6 +1,6 @@
 import type { Finding } from '../pro/src/types';
 
-// Windows-Regel v2. Nur ein expliziter Listentitel mit mindestens drei direkt
+// Desktop-Regel v2. Nur ein expliziter Listentitel mit mindestens drei direkt
 // folgenden Namenszeilen und mindestens einer exakten Modellbestätigung.
 const heading = /^(?:Teilnahmeliste|Teilnehmerliste|Anwesenheitsliste|Elenco (?:dei )?partecipanti|Lista (?:dei )?partecipanti|Attendance list|Participant list|List of participants)(?:\s+(?:der|des|für|del|della|per|for|of)\s+.{1,90})?\s*:?$/iu;
 const token = /^(?:\p{Lu}[’'])?\p{Lu}[\p{Ll}\p{M}]{1,39}(?:[-’']\p{Lu}[\p{Ll}\p{M}]{1,39})?$/u;

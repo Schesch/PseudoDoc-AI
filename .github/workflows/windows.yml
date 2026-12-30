@@ -56,7 +56,7 @@ jobs:
           PSEUDODOC_TEST_STAGE: '1'
         run: |
           $failed = @()
-          foreach ($check in 'smoke','settings','projects','integrity','isolation','screens','batch','menu','office','complex','layout') {
+          foreach ($check in 'smoke','settings','projects','integrity','isolation','screens','batch','menu','office','complex','position','dense','roundtrip','layout') {
             Write-Host "Running $check"
             node app/windows/check.mjs $check
             if ($LASTEXITCODE) { $failed += $check }

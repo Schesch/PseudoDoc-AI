@@ -95,7 +95,9 @@ export function Library({
     conflict: t('Konflikt', 'Conflitto', 'Conflict'),
     invalid: t('Fehler', 'Errore', 'Error'),
   };
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(
+    office.some((term) => normalize(term.name) === 'alperia') ? '' : 'Alperia',
+  );
   const replace = (term: Term, name: string) => {
     if (!name.trim() || terms.some((x) => x.id !== term.id && normalize(x.name) === normalize(name))) {
       error(status.conflict);
@@ -160,9 +162,16 @@ export function Library({
           className="mx-line wrap"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!draft.trim() || terms.length >= 1000 || terms.some((x) => normalize(x.name) === normalize(draft)))
+            if (
+              !draft.trim() ||
+              terms.length >= 1000 ||
+              terms.some((x) => normalize(x.name) === normalize(draft))
+            )
               return error(status.conflict);
-            change([...terms, { id: uuid(), name: draft.trim(), category: 'person' }]);
+            change([
+              ...terms,
+              { id: uuid(), name: draft.trim(), category: normalize(draft) === 'alperia' ? 'org' : 'person' },
+            ]);
             setDraft('');
             query('');
           }}
@@ -171,6 +180,8 @@ export function Library({
             required
             maxLength={100}
             value={draft}
+            aria-label={value}
+            onFocus={(event) => event.target.select()}
             placeholder={value}
             onChange={(e) => setDraft(e.target.value)}
           />
@@ -214,7 +225,9 @@ export function Library({
                   type="checkbox"
                   aria-label={v.name}
                   checked={marks.includes(v.id)}
-                  onChange={(e) => select(e.target.checked ? [...marks, v.id] : marks.filter((k) => k !== v.id))}
+                  onChange={(e) =>
+                    select(e.target.checked ? [...marks, v.id] : marks.filter((k) => k !== v.id))
+                  }
                 />
                 <input
                   maxLength={100}
@@ -238,7 +251,9 @@ export function Library({
                 <select
                   aria-label={mode}
                   value={v.mode ?? ''}
-                  onChange={(e) => replace({ ...v, mode: (e.target.value || undefined) as Term['mode'] }, v.name)}
+                  onChange={(e) =>
+                    replace({ ...v, mode: (e.target.value || undefined) as Term['mode'] }, v.name)
+                  }
                 >
                   <option value="">{t('Vorgabe', 'Predefinito', 'Default')}</option>
                   {modes.map((m) => (
@@ -282,7 +297,10 @@ export function Library({
                 className="primary"
                 disabled={!picked.length || terms.length + picked.length > 1000}
                 onClick={() => {
-                  change([...terms, ...rows.flatMap((r) => (r.value && picked.includes(r.line) ? [r.value] : []))]);
+                  change([
+                    ...terms,
+                    ...rows.flatMap((r) => (r.value && picked.includes(r.line) ? [r.value] : [])),
+                  ]);
                   close();
                 }}
               >

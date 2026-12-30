@@ -12,14 +12,22 @@ import sys
 work=Path(__file__).resolve().parents[1]/'.work'
 work.mkdir(exist_ok=True)
 if len(sys.argv)>1:
-    for name in ['Vertrag','Vorlage','Tabelle','Abschnitte']:
+    cases = ['Vertrag','Vorlage','Tabelle','Abschnitte']
+    if Path(sys.argv[1]).name.startswith('office-'):
+        cases += ['Umbruch','Liste']
+    for name in cases:
         path=Path(sys.argv[1])/(name+'.docx')
         doc=Document(path)
         with ZipFile(path) as z:
             xml=b''.join(z.read(k) for k in z.namelist() if k.endswith(('.xml','.rels')))
             assert b'Waldhain' not in xml and b'Lieferung' in xml
             assert b'template.main' not in xml and b'customXml' not in xml
-        if name=='Tabelle':
+        if name=='Liste':
+            assert [p.text for p in doc.paragraphs][-2:]==['████ Lieferung', '2. Lieferung']
+            assert b'w:numPr' not in xml
+        elif name=='Umbruch':
+            assert doc.paragraphs[-1].text=='Kontakt ████\n Ende'
+        elif name=='Tabelle':
             assert len(doc.tables[0].rows)==16
             assert doc.tables[0].cell(0,0)._tc is doc.tables[0].cell(2,1)._tc
             assert doc.tables[0].cell(0,0).vertical_alignment==WD_CELL_VERTICAL_ALIGNMENT.CENTER
@@ -77,3 +85,13 @@ sec=doc.add_section(WD_SECTION.CONTINUOUS)
 sec._sectPr.find(qn('w:cols')).set(qn('w:num'),'1')
 doc.add_paragraph('Anlage zur Lieferung')
 doc.save(work/'Abschnitte.docx')
+
+doc=sample()
+p=doc.add_paragraph('Kontakt Nora')
+p.add_run().add_break()
+p.add_run('Waldhain Ende').bold=True
+doc.save(work/'Umbruch.docx')
+doc=sample()
+doc.add_paragraph('Lieferung', style='List Number')
+doc.add_paragraph('Lieferung', style='List Number')
+doc.save(work/'Liste.docx')

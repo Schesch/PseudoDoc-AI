@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       released_app:
-        description: Test the signed Mac ZIP linked by the download page
+        description: Test the signed Mac DMG linked by the download page
         type: boolean
         default: false
 permissions:
@@ -29,28 +29,43 @@ jobs:
       - run: npm install --global pnpm@10.30.3
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit -p app/macos/tsconfig.json
+      - run: node --test app/macos/tests/install.mjs
       - name: Build and verify local development app
         if: ${{ !inputs.released_app }}
         run: |
           node app/desktop/fetch-model.mjs
           python3 -B app/macos/package.py
           codesign --verify --deep --strict app/macos/out.nosync/PseudoDoc.app
-      - name: Download the published ZIP and verify the checksum, Apple ticket and Gatekeeper
+      - name: Download the published DMG and verify the checksum, Apple ticket and Gatekeeper
         if: ${{ inputs.released_app }}
         run: |
-          read -r tag checksum < <(node --input-type=module -e 'import {desktopRelease as d} from "./src/brand/config.ts"; console.log(d.tag, d.macSha256)')
+          read -r tag file checksum < <(node --input-type=module -e 'import {desktopRelease as d} from "./src/brand/config.ts"; console.log(d.tag, d.macFile, d.macSha256)')
           [[ "$tag" =~ ^v[0-9][a-zA-Z0-9.-]+$ && "$checksum" =~ ^[a-f0-9]{64}$ ]]
-          zip="$RUNNER_TEMP/PseudoDoc-macOS-arm64.zip"
-          curl -fsSL --retry 3 --proto '=https' "https://github.com/Schesch/PseudoDoc-AI/releases/download/$tag/PseudoDoc-macOS-arm64.zip" -o "$zip"
-          echo "$checksum  $zip" | shasum -a 256 -c -
+          [[ "$file" == "PseudoDoc-${tag#v}-macOS-arm64.dmg" ]]
+          dmg="$RUNNER_TEMP/$file"
+          curl -fsSL --retry 3 --proto '=https' "https://github.com/Schesch/PseudoDoc-AI/releases/download/$tag/$file" -o "$dmg"
+          echo "$checksum  $dmg" | shasum -a 256 -c -
+          hdiutil verify "$dmg"
+          xcrun stapler validate "$dmg"
+          spctl --assess --type open --context context:primary-signature --verbose=4 "$dmg"
           mkdir -p app/macos/.work app/macos/out.nosync
-          ditto -x -k "$zip" app/macos/out.nosync
+          volume=$(mktemp -d "$RUNNER_TEMP/pseudodoc.XXXXXX")
+          hdiutil attach -nobrowse -readonly -noautoopen -mountpoint "$volume" "$dmg"
+          trap 'hdiutil detach "$volume"' EXIT
           app=app/macos/out.nosync/PseudoDoc.app
+          ditto "$volume/PseudoDoc.app" "$app"
           codesign --verify --deep --strict "$app"
           xcrun stapler validate "$app"
           spctl --assess --type execute --verbose=4 "$app"
+          PSEUDODOC_TEST_APP="$volume/PseudoDoc.app" PSEUDODOC_CHECK_TICKET=1 node app/macos/tests/install-copy.mjs
       - run: command -v pdftotext && command -v pdftoppm || brew install poppler
       - run: pnpm exec playwright install --only-shell chromium
+      - name: Check the disk image and install to a temporary Applications folder
+        if: ${{ !inputs.released_app }}
+        run: |
+          python3 -m pip install dmgbuild==1.6.7 ds-store==1.3.4 mac-alias==2.2.4
+          python3 -B app/macos/dmg.py app/macos/out.nosync/PseudoDoc.app "$RUNNER_TEMP/PseudoDoc.dmg"
+          node app/macos/tests/install-copy.mjs
       - run: |
           python3 -m pip install --only-binary=:all: Pillow==13.0.0 reportlab==5.1.3 python-docx==1.2.0
       - name: Prepare and check the synthetic inputs for layout and AppKit tests
@@ -69,6 +84,9 @@ jobs:
           node app/macos/tests/integrity.mjs
       - name: Check layout, Word structures, PDF text and pixels
         run: |
+          node app/macos/tests/position.mjs
+          node app/macos/tests/dense.mjs
+          node app/macos/tests/roundtrip.mjs
           node app/macos/tests/complex.mjs
           node app/macos/tests/layout.mjs
           layouts=(app/macos/.work/layout-*/)

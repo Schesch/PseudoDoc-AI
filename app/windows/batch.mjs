@@ -44,7 +44,13 @@ await launch(profile, async ({ app, page, click, snap, requests }) => {
   let n = 0;
   async function run(action, selected, status) {
     const start = Date.now();
-    await send(action, selected);
+    // Text und Bearbeiten bleiben im Dateimenü der App.
+    if (['text', 'edit'].includes(action)) {
+      await app.evaluate(({ Menu, dialog }, [id, filePaths]) => {
+        dialog.showOpenDialog = async () => ({ canceled: false, filePaths });
+        Menu.getApplicationMenu().getMenuItemById('batch-' + id).click();
+      }, [action, selected]);
+    } else await send(action, selected);
     await page.waitForFunction(count => window.received.length >= count, ++n);
     await expect(result).toContainText(status, {timeout:90000});
     console.log(action,status,Date.now()-start,'ms');
@@ -66,7 +72,7 @@ await launch(profile, async ({ app, page, click, snap, requests }) => {
     await result.click();
     await snap('batch-success');
     await page.keyboard.press('Escape');
-    await run('quick',paths.slice(0,1),'1 / 1');
+    await run('custom',paths.slice(0,1),'1 / 1');
     await run('text',paths,'10 / 10');
     const text = await app.evaluate(({clipboard}) => clipboard.readText());
     assert.equal(text.match(/Dokument \d\d/g)?.length,10);
@@ -77,12 +83,12 @@ await launch(profile, async ({ app, page, click, snap, requests }) => {
     await result.click();
     await snap('batch-partial');
     await page.keyboard.press('Escape');
-    await run('quick',Array(21).fill(paths[0]),'0 / 21');
+    await run('custom',Array(21).fill(paths[0]),'0 / 21');
     await expect(dialog).toContainText('20 Dateien');
     await page.keyboard.press('Escape');
     const big = join(profile,'gross.pdf');
     await writeFile(big,Buffer.alloc(8100000));
-    await run('quick',Array(5).fill(big),'0 / 5');
+    await run('custom',Array(5).fill(big),'0 / 5');
     await expect(dialog).toContainText('40 MB');
     await page.keyboard.press('Escape');
     await expect(page.locator('.mx-row')).toHaveCount(0);
@@ -90,7 +96,7 @@ await launch(profile, async ({ app, page, click, snap, requests }) => {
     await page.locator('label').filter({ hasText:'Vor dem Speichern' }).locator('input').check();
     await click('Start');
     const before = await readdir(output);
-    await send('quick',paths.slice(0,2));
+    await send('custom',paths.slice(0,2));
     await dialog.locator('.mx-paper img').first().waitFor();
     await snap('batch-cancel');
     await dialog.getByText('Abbrechen').click();
@@ -105,7 +111,9 @@ await launch(profile, async ({ app, page, click, snap, requests }) => {
     await snap('batch-project');
     assert.deepEqual(requests,[]);
     const transports = await app.evaluate(() => globalThis.transports);
-    assert.deepEqual(transports,Array(n).fill('Pipe'));
+    // Zwei der acht Aufträge kommen direkt aus dem Dateimenü.
+    assert.equal(n,8);
+    assert.deepEqual(transports,Array(6).fill('Pipe'));
     console.log('Verbindungstyp je Auftrag',transports);
     console.log('Teilfehler, Grenzen, Abbruch, gemeinsames Projekt und Ausgaben geprüft.');
   } finally { console.log('Aufträge',await page.evaluate(() => window.received)); }

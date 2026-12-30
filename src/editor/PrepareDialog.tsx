@@ -7,6 +7,8 @@ import { newTextKey, checkedTextBytes, prepareText, textWithMasks, type Prepared
 
 const messages = {
   de: {
+    prepareShort: "Für KI",
+    blockHint: "█ = geschwärzt, zum Beispiel Text in Bildern.",
     save: 'Als TXT speichern',
     title: 'Für KI vorbereiten',
     alias: 'Pseudonymisieren',
@@ -20,6 +22,8 @@ const messages = {
     mapping: 'Zuordnung anzeigen',
   },
   it: {
+    prepareShort: "Per l’IA",
+    blockHint: "█ = oscurato, per esempio testo nelle immagini.",
     save: 'Salva come TXT',
     title: 'Prepara per IA',
     alias: 'Pseudonimizza',
@@ -33,6 +37,8 @@ const messages = {
     mapping: 'Mostra corrispondenze',
   },
   en: {
+    prepareShort: "For AI",
+    blockHint: "█ = redacted, for example text in images.",
     save: 'Save as TXT',
     title: 'Prepare for AI',
     alias: 'Pseudonymise',
@@ -109,7 +115,8 @@ export function PrepareDialog({
         }}
       >
         <Sparkles size={17} />
-        <span>{c.title}</span>
+        <span className="prepare-full">{c.title}</span>
+        <span className="prepare-short">{c.prepareShort}</span>
       </button>
       <dialog
         ref={modal}
@@ -149,6 +156,7 @@ export function PrepareDialog({
               </button>
             </div>
             <pre tabIndex={0}>{text}</pre>
+            {alias && text.includes('█') && <p>{c.blockHint}</p>}
             {alias && !!preview.mapping.size && (
               <details>
                 <summary>{c.mapping}</summary>

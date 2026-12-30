@@ -11,7 +11,8 @@ import {
   Settings2,
   ShieldCheck,
 } from 'lucide-react';
-import logo from '../../../src/brand/pseudodoc-logo.svg';
+import logoOnDark from '../../../src/brand/pseudodoc-logo-on-dark.svg';
+import logo from '../../../src/brand/pseudodoc-symbol.svg';
 import { warmImageCodecs } from '../../../src/docx/media';
 import { downloadName } from '../../../src/export/download-name';
 import { acceptPrivate, prepareModels } from '../../pro/src/live';
@@ -164,6 +165,11 @@ function App({ initial, storage }: { initial: Data; storage: NativeStatus }) {
   }
   async function settings(kind: string) {
     try {
+      if (kind === 'uninstall') {
+        if (locked || status !== 'saved') issues([{ name: 'PseudoDoc', error: 'busy' }]);
+        else await call('uninstall');
+        return;
+      }
       if (kind === 'clear') {
         if (locked) issues([{ name: 'Finder', error: 'busy' }]);
         else dialog({ kind: 'clear' });
@@ -250,7 +256,7 @@ function App({ initial, storage }: { initial: Data; storage: NativeStatus }) {
     for (const [i, d] of p.docs.entries()) {
       stage(phaseName('produce', t) + ' · ' + (i + 1) + ' / ' + p.docs.length);
       try {
-        const bytes = await produce(d, o.raster);
+        const bytes = await produce(d, o.imageFallback);
         await download(
           bytes,
           downloadName(d.name, d.format === 'PDF' ? 'pdf' : 'docx'),
@@ -362,10 +368,7 @@ function App({ initial, storage }: { initial: Data; storage: NativeStatus }) {
     <div className={'mx-app mac-desktop' + (doc ? ' editing' : '')}>
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-symbol">
-            <img src={logo} alt="" />
-          </span>
-          <strong>PseudoDoc</strong>
+          <img src={logoOnDark} alt="PseudoDoc" height="28" />
         </div>
         <nav>
           {(Object.keys(labels) as View[]).map((k) => {
@@ -437,7 +440,7 @@ function App({ initial, storage }: { initial: Data; storage: NativeStatus }) {
             office={data.office}
             t={t}
             rules={o.main}
-            raster={o.raster}
+            raster={o.imageFallback}
             status={state}
             back={() => setDoc('')}
             update={update}
@@ -478,7 +481,6 @@ function App({ initial, storage }: { initial: Data; storage: NativeStatus }) {
           </main>
         )}
         <footer className="mx-line">
-          <span>{t('Nur für Testdokumente', 'Solo documenti di prova', 'Test documents only')}</span>
           {job ? (
             <>
               {progress}
@@ -510,7 +512,7 @@ function App({ initial, storage }: { initial: Data; storage: NativeStatus }) {
           t={t}
           d={output}
           close={() => preview(undefined)}
-          initial={o.raster}
+          initial={o.imageFallback}
           saved={() => {
             saved(output);
             preview(undefined);
@@ -555,7 +557,7 @@ function App({ initial, storage }: { initial: Data; storage: NativeStatus }) {
           t={t}
           d={pending.d}
           prepared={pending.bytes}
-          initial={o.raster}
+          initial={o.imageFallback}
           close={() => decide(false)}
           saved={() => decide(true)}
         />
@@ -587,7 +589,7 @@ async function start() {
     const { data, ...info } = await call<NativeStatus>('load');
     root.render(
       <App
-        initial={{ ...data, preferences: data.preferences ?? defaults() }}
+        initial={{ ...data, preferences: { ...defaults(), ...data.preferences } }}
         storage={{ ...info, data: blank() }}
       />,
     );

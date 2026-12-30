@@ -41,7 +41,13 @@ try {
   let n = 0;
   async function run(mode, list, expected) {
     const started = Date.now();
-    command(mode,list);
+    // Text und Bearbeiten bleiben im Dateimenü der App.
+    if (['text', 'edit'].includes(mode)) {
+      await app.evaluate(({ Menu, dialog }, [id, filePaths]) => {
+        dialog.showOpenDialog = async () => ({ canceled: false, filePaths });
+        Menu.getApplicationMenu().getMenuItemById('batch-' + id).click();
+      }, [mode, list]);
+    } else command(mode,list);
     await page.waitForFunction(count => window.jobs.length >= count, ++n, {timeout:30000});
     console.log(mode,await page.evaluate(() => window.jobs.at(-1)));
     await expect(result).toContainText(expected, {timeout:90000});
@@ -66,7 +72,7 @@ try {
     assert.doesNotMatch(text,/Waldhain/);
   }
   await page.keyboard.press('Escape');
-  await run('quick',files.slice(0,1),'1 / 1');
+  await run('custom',files.slice(0,1),'1 / 1');
   await run('redact',files.slice(0,2),'2 / 2');
   await run('text',files,'10 / 10');
   const clip = await app.evaluate(({clipboard}) => clipboard.readText());
@@ -78,7 +84,7 @@ try {
   await result.click();
   await snap('partial');
   await page.keyboard.press('Escape');
-  await run('quick',Array(21).fill(files[0]),'0 / 21');
+  await run('custom',Array(21).fill(files[0]),'0 / 21');
   await expect(popup).toContainText('20 Dateien');
   await snap('limit');
   await page.keyboard.press('Escape');
